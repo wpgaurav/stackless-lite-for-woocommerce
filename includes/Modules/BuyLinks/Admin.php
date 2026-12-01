@@ -35,6 +35,7 @@ final class Admin
             'action' => self::AJAX,
             'nonce' => wp_create_nonce(self::AJAX),
             'copied' => __('Link copied.', 'stackless-lite'),
+            'ready' => __('Link ready.', 'stackless-lite'),
             'copyFailed' => __('Copy failed. Select the link and copy it yourself.', 'stackless-lite'),
             'error' => __('The link could not be made. Save the product and try again.', 'stackless-lite'),
         ]);
@@ -49,17 +50,18 @@ final class Admin
         }
         $required = Links::signingRequired();
         $override = (string) $product->get_meta(Module::META_BUY_NOW, true);
+        // Links to drafts only work for store managers, so the link tools wait for publishing.
+        $live = $product->get_status() === 'publish';
+        $off = disabled(!$live, true, false);
         wp_nonce_field('stackless_buy_links_product', 'stackless_buy_links_nonce');
-        echo '<div class="stackless-bl" data-stackless-bl data-product="' . (int) $product->get_id() . '">';
-        if ($product->get_status() !== 'publish') {
-            echo '<p class="description">' . esc_html__('Publish the product before sharing its link. Links to drafts only work for store managers.', 'stackless-lite') . '</p>';
-        }
+        echo '<div class="stackless-bl" data-stackless-bl data-product="' . (int) $product->get_id() . '"' . ($live ? '' : ' data-bl-draft') . '>';
+        $help = \Stackless\Admin\Documentation::helpIcon('buy_links', __('Buy links', 'stackless-lite'));
         if ($product->is_type(['grouped', 'external'])) {
-            echo '<p>' . esc_html__('Grouped and external products cannot be bought through a link.', 'stackless-lite') . '</p></div>';
+            echo '<div class="stackless-bl__head"><p class="stackless-bl__note">' . esc_html__('Grouped and external products cannot be bought through a link.', 'stackless-lite') . '</p>' . $help . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Documentation.
             return;
         }
         if ($product->is_type('variable')) {
-            echo '<p><label for="stackless-bl-variation">' . esc_html__('Variation', 'stackless-lite') . '</label><select id="stackless-bl-variation" class="widefat" data-bl-variation><option value="">' . esc_html__('Choose a variation', 'stackless-lite') . '</option>';
+            echo '<p><label for="stackless-bl-variation">' . esc_html__('Variation', 'stackless-lite') . '</label><select id="stackless-bl-variation" class="widefat" data-bl-variation' . $off . '><option value="">' . esc_html__('Choose a variation', 'stackless-lite') . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- disabled() output.
             foreach ($product->get_children() as $childId) {
                 $child = wc_get_product($childId);
                 if ($child instanceof \WC_Product_Variation) {
@@ -68,22 +70,35 @@ final class Admin
             }
             echo '</select></p>';
         }
+        echo '<div class="stackless-bl__head"><button type="button" class="button button-primary stackless-bl__copy-main" data-bl-quick' . $off . '>' . esc_html__('Copy buy link', 'stackless-lite') . '</button>' . $help . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- disabled() output; escaped in Documentation.
+        if (!$live) {
+            echo '<p class="description stackless-bl__note">' . esc_html__('Buy links work once the product is published.', 'stackless-lite') . '</p>';
+        }
+        echo '<details class="stackless-bl__more"><summary>' . esc_html__('Customize link', 'stackless-lite') . '</summary><fieldset class="stackless-bl__fields"' . $off . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- disabled() output.
+        echo '<legend class="screen-reader-text">' . esc_html__('Link options', 'stackless-lite') . '</legend>';
         echo '<p><label for="stackless-bl-qty">' . esc_html__('Quantity', 'stackless-lite') . '</label><input type="number" id="stackless-bl-qty" class="small-text" min="1" max="' . (int) LinkParser::MAX_QTY . '" value="1" data-bl-qty></p>';
-        echo '<p><label for="stackless-bl-extra">' . esc_html__('Also add', 'stackless-lite') . '</label><select id="stackless-bl-extra" class="wc-product-search" multiple data-action="woocommerce_json_search_products_and_variations" data-exclude="' . (int) $product->get_id() . '" data-placeholder="' . esc_attr__('Other products (optional)', 'stackless-lite') . '" style="width:100%" data-bl-extra></select></p>';
+        echo '<p><label for="stackless-bl-extra">' . esc_html__('Also add', 'stackless-lite') . '</label><select id="stackless-bl-extra" class="wc-product-search" multiple data-action="woocommerce_json_search_products_and_variations" data-exclude="' . (int) $product->get_id() . '" data-placeholder="' . esc_attr__('Other products (optional)', 'stackless-lite') . '" style="width:100%" data-bl-extra' . $off . '></select></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- disabled() output.
         echo '<p><label for="stackless-bl-coupon">' . esc_html__('Coupon', 'stackless-lite') . '</label><input type="text" id="stackless-bl-coupon" class="widefat" maxlength="200" data-bl-coupon placeholder="' . esc_attr__('Optional', 'stackless-lite') . '"></p>';
         echo '<p><label for="stackless-bl-clear">' . esc_html__('Existing cart', 'stackless-lite') . '</label><select id="stackless-bl-clear" class="widefat" data-bl-clear><option value="">' . esc_html__('Store default', 'stackless-lite') . '</option><option value="1">' . esc_html__('Empty it first', 'stackless-lite') . '</option><option value="0">' . esc_html__('Keep it', 'stackless-lite') . '</option></select></p>';
         echo '<p><label for="stackless-bl-to">' . esc_html__('Open', 'stackless-lite') . '</label><select id="stackless-bl-to" class="widefat" data-bl-to><option value="">' . esc_html__('Store default', 'stackless-lite') . '</option><option value="checkout">' . esc_html__('Checkout', 'stackless-lite') . '</option><option value="cart">' . esc_html__('Cart', 'stackless-lite') . '</option></select></p>';
         echo '<p><label><input type="checkbox" data-bl-sign' . checked(true, true, false) . disabled($required, true, false) . '> ' . esc_html__('Sign the link so it cannot be edited', 'stackless-lite') . '</label></p>';
         echo '<p data-bl-exp-row><label for="stackless-bl-exp">' . esc_html__('Expires (optional)', 'stackless-lite') . '</label><input type="date" id="stackless-bl-exp" class="widefat" data-bl-exp min="' . esc_attr(wp_date('Y-m-d')) . '"></p>';
         echo '<p><button type="button" class="button" data-bl-generate>' . esc_html__('Make link', 'stackless-lite') . '</button></p>';
+        echo '</fieldset></details>';
         echo '<div class="stackless-bl-result" data-bl-result hidden><label for="stackless-bl-url" class="screen-reader-text">' . esc_html__('Buy link', 'stackless-lite') . '</label><input type="text" id="stackless-bl-url" class="widefat code" readonly data-bl-url><button type="button" class="button button-small" data-bl-copy>' . esc_html__('Copy', 'stackless-lite') . '</button></div>';
         echo '<p class="stackless-bl-status" role="status" aria-live="polite" data-bl-status></p>';
+        $this->buyNowField($override);
+        echo '</div>';
+    }
+
+    /** The per-product Buy now override: a product setting, saved with the product even on drafts. */
+    private function buyNowField(string $override): void
+    {
         echo '<hr><p><label for="stackless-bl-buy-now">' . esc_html__('Buy now button', 'stackless-lite') . '</label><select id="stackless-bl-buy-now" name="stackless_buy_links_buy_now" class="widefat">';
         foreach (['' => __('Store default', 'stackless-lite'), 'yes' => __('Show on this product', 'stackless-lite'), 'no' => __('Hide on this product', 'stackless-lite')] as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($override, $value, false) . '>' . esc_html($label) . '</option>';
         }
         echo '</select></p>';
-        echo '<p class="stackless-docs-field">' . \Stackless\Admin\Documentation::helpLinks('buy_links', __('Buy link help', 'stackless-lite')) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Documentation.
     }
 
     public function saveProduct($product): void

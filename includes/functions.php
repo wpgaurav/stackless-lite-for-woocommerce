@@ -320,6 +320,51 @@ function stackless_switch_currency(string $currency, string $source = 'api')
     return apply_filters('stackless_switch_currency', false, $currency, $source);
 }
 
+/**
+ * Exact per-currency prices saved on a product or variation (the price book), as
+ * [ 'EUR' => [ 'regular' => '18', 'sale' => '', 'signup_fee' => '' ], ... ]. Empty when the module is off.
+ *
+ * @return array<string, array{regular: string, sale: string, signup_fee: string}>
+ */
+function stackless_product_currency_prices(\WC_Product $product): array
+{
+    return (array) apply_filters('stackless_product_currency_prices', [], $product);
+}
+
+/**
+ * Merge exact prices into a product's price book (not saved: the caller saves the product).
+ * Currencies that are not enabled keep their saved entries; a blank entry removes the currency.
+ * Returns the currencies whose sale price was dropped for not being below the regular price.
+ *
+ * @param array<string, array<string, string>> $entries currency => [regular, sale, signup_fee]
+ * @return string[]
+ */
+function stackless_set_product_currency_prices(\WC_Product $product, array $entries): array
+{
+    return (array) apply_filters('stackless_set_product_currency_prices', [], $product, $entries);
+}
+
+/**
+ * What a product without an exact price does in another currency: 'convert' (at the rate),
+ * 'hide' or 'block'. Always 'convert' when the module is off.
+ */
+function stackless_currency_missing_price_mode(): string
+{
+    return (string) apply_filters('stackless_currency_missing_price_mode', 'convert');
+}
+
+/**
+ * The payment gateways (from $gateway_ids) that may take payments in $currency, preferred first.
+ * Returns $gateway_ids unchanged when the Currency Gateways module is off.
+ *
+ * @param string[] $gateway_ids
+ * @return string[]
+ */
+function stackless_gateways_for_currency(string $currency, array $gateway_ids): array
+{
+    return array_values((array) apply_filters('stackless_currency_allowed_gateways', $gateway_ids, $currency));
+}
+
 /** A subscription signup fee in $currency (price book first, then conversion). */
 function stackless_currency_signup_fee(float $fee, \WC_Product $product, string $currency = ''): float
 {

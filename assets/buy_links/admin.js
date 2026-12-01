@@ -11,6 +11,11 @@ jQuery(function ($) {
     var output = box.querySelector('[data-bl-url]');
     var sign = box.querySelector('[data-bl-sign]');
     var expRow = box.querySelector('[data-bl-exp-row]');
+    var generate = box.querySelector('[data-bl-generate]');
+    var quick = box.querySelector('[data-bl-quick]');
+    if (!status || !sign || !generate) {
+        return; // Grouped and external products: no link tools.
+    }
     function say(text) {
         status.textContent = text || '';
     }
@@ -20,8 +25,25 @@ jQuery(function ($) {
     sign.addEventListener('change', syncExpiry);
     syncExpiry();
 
-    box.querySelector('[data-bl-generate]').addEventListener('click', function () {
-        var button = this;
+    function copy(done, failed) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(output.value).then(done, failed);
+            return;
+        }
+        output.select();
+        try {
+            if (document.execCommand('copy')) {
+                done();
+            } else {
+                failed();
+            }
+        } catch (e) {
+            failed();
+        }
+    }
+
+    /** Makes the link from the Customize link fields (their defaults when untouched). */
+    function make(button, then) {
         var variation = box.querySelector('[data-bl-variation]');
         var extra = $(box.querySelector('[data-bl-extra]')).val() || [];
         button.disabled = true;
@@ -42,9 +64,7 @@ jQuery(function ($) {
             if (response && response.success) {
                 output.value = response.data.url;
                 result.hidden = false;
-                say(response.data.message);
-                output.focus();
-                output.select();
+                then(response.data.message);
             } else {
                 say((response && response.data && response.data.message) || cfg.error);
             }
@@ -53,24 +73,31 @@ jQuery(function ($) {
         }).always(function () {
             button.disabled = false;
         });
+    }
+
+    generate.addEventListener('click', function () {
+        make(this, function (message) {
+            say(message);
+            output.focus();
+            output.select();
+        });
     });
 
+    if (quick) {
+        quick.addEventListener('click', function () {
+            make(this, function (message) {
+                copy(function () {
+                    say(message && message !== cfg.ready ? message + ' ' + cfg.copied : cfg.copied);
+                }, function () {
+                    output.focus();
+                    output.select();
+                    say(cfg.copyFailed);
+                });
+            });
+        });
+    }
+
     box.querySelector('[data-bl-copy]').addEventListener('click', function () {
-        var done = function () { say(cfg.copied); };
-        var failed = function () { output.select(); say(cfg.copyFailed); };
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(output.value).then(done, failed);
-            return;
-        }
-        output.select();
-        try {
-            if (document.execCommand('copy')) {
-                done();
-            } else {
-                failed();
-            }
-        } catch (e) {
-            failed();
-        }
+        copy(function () { say(cfg.copied); }, function () { output.select(); say(cfg.copyFailed); });
     });
 });

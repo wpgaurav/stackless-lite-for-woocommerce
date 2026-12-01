@@ -72,7 +72,7 @@ final class Module extends \Stackless\Core\Module
             add_filter('render_block_woocommerce/mini-cart', [$this, 'queueBlockAssets']);
         }
 
-        add_action('woocommerce_product_options_general_product_data', [$this, 'renderProductField']);
+        add_action('woocommerce_product_options_advanced', [$this, 'renderProductField']);
         add_action('woocommerce_admin_process_product_object', [$this, 'saveProductField']);
     }
 

@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for WooCommerce 2.2.1\n"
+"Project-Id-Version: Stackless Lite for WooCommerce 2.3.0\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T05:12:24+00:00\n"
+"POT-Creation-Date: 2026-12-01T05:33:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-lite\n"
 
 #. Plugin Name of the plugin
-#: stackless-lite.php:3
+#: stackless-lite.php
 msgid "Stackless Lite for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: stackless-lite.php:4
+#: stackless-lite.php
 msgid "https://gauravtiwari.org/product/stackless-lite-for-woocommerce/"
 msgstr ""
 
 #. Description of the plugin
-#: stackless-lite.php:5
+#: stackless-lite.php
 msgid "Free store tools for WooCommerce: wishlist, saved carts, back-in-stock alerts, quantity limits, buy links, pay what you like, checkout tweaks and catalog labels. Switch on only what you use."
 msgstr ""
 
 #. Author of the plugin
-#: stackless-lite.php:7
+#: stackless-lite.php
 msgid "Gaurav Tiwari"
 msgstr ""
 
 #. Author URI of the plugin
-#: stackless-lite.php:8
+#: stackless-lite.php
 msgid "https://gauravtiwari.org"
 msgstr ""
 
@@ -45,14 +45,162 @@ msgid "Documentation"
 msgstr ""
 
 #: includes/Admin/Documentation.php:82
+#: includes/Admin/Documentation.php:194
 msgid "How this works"
 msgstr ""
 
 #: includes/Admin/Documentation.php:88
+#: includes/Admin/Documentation.php:200
 msgid "Step-by-step guide"
 msgstr ""
 
-#: includes/Admin/Documentation.php:133
+#: includes/Admin/Documentation.php:168
+#: includes/Modules/BuyLinks/Admin.php:58
+#: includes/Modules/BuyLinks/Module.php:48
+msgid "Buy links"
+msgstr ""
+
+#: includes/Admin/Documentation.php:168
+msgid "A link that fills the cart with this product and opens checkout, with an optional coupon and a signature so it cannot be edited."
+msgstr ""
+
+#: includes/Admin/Documentation.php:169
+#: includes/Modules/HidePriceUntilLogin/Module.php:605
+msgid "Hide price until login"
+msgstr ""
+
+#: includes/Admin/Documentation.php:169
+msgid "Hides this product's price and buying from guests, with a login link in place of the price."
+msgstr ""
+
+#: includes/Admin/Documentation.php:170
+msgid "External products"
+msgstr ""
+
+#: includes/Admin/Documentation.php:170
+msgid "How this product's outbound link opens and is counted. External products can never be added to the cart."
+msgstr ""
+
+#: includes/Admin/Documentation.php:171
+#: includes/Modules/QuantityLimits/Module.php:526
+#: includes/Modules/QuantityLimits/Module.php:595
+msgid "Quantity limits"
+msgstr ""
+
+#: includes/Admin/Documentation.php:171
+msgid "Minimum, maximum and step quantities for this product, enforced in the cart and at checkout."
+msgstr ""
+
+#: includes/Admin/Documentation.php:172
+msgid "Product details"
+msgstr ""
+
+#: includes/Admin/Documentation.php:172
+msgid "A specifications table on the product page. Empty boxes fill in from WooCommerce data and also feed product schema."
+msgstr ""
+
+#: includes/Admin/Documentation.php:173
+#: includes/Modules/BuyLinks/Module.php:70
+#: includes/Modules/CustomCartText/Module.php:57
+#: includes/Modules/HidePriceUntilLogin/Module.php:83
+msgid "Button text"
+msgstr ""
+
+#: includes/Admin/Documentation.php:173
+msgid "Renames the add to cart button for this product only."
+msgstr ""
+
+#: includes/Admin/Documentation.php:174
+#: includes/Admin/SettingsPage.php:214
+#: includes/Lite/ProCatalog.php:21
+#: includes/Modules/BraintreeGateway/Gateway.php:151
+#: includes/Modules/BuyLinks/Admin.php:83
+#: includes/Modules/BuyLinks/Module.php:59
+#: includes/Modules/ExtraEnhancements/Module.php:68
+#: includes/Modules/ExtraEnhancements/ProductCheckout.php:212
+#: includes/Modules/MollieGateway/Gateway.php:135
+#: includes/Modules/SquareGateway/Gateway.php:132
+#: includes/Modules/StripeGateway/Admin.php:253
+#: includes/Modules/StripeGateway/Module.php:254
+#: includes/Modules/StripeGateway/Module.php:299
+msgid "Checkout"
+msgstr ""
+
+#: includes/Admin/Documentation.php:174
+msgid "Which payment methods can pay for this product, and where buyers land after paying."
+msgstr ""
+
+#: includes/Admin/Documentation.php:175
+#: includes/Modules/PayWhatYouLike/Cart.php:600
+#: includes/Modules/PayWhatYouLike/Module.php:58
+#: includes/Modules/PayWhatYouLike/ProductSettings.php:125
+#: includes/Modules/PayWhatYouLike/ProductSettings.php:145
+msgid "Pay what you like"
+msgstr ""
+
+#: includes/Admin/Documentation.php:175
+msgid "Buyers choose what to pay, within the minimum and optional maximum you set."
+msgstr ""
+
+#: includes/Admin/Documentation.php:176
+msgid "Stock urgency"
+msgstr ""
+
+#: includes/Admin/Documentation.php:176
+msgid "Shows an \"Only 3 left\" style label when this product's stock runs low."
+msgstr ""
+
+#: includes/Admin/Documentation.php:177
+msgid "Sold count"
+msgstr ""
+
+#: includes/Admin/Documentation.php:177
+msgid "Shows an \"X sold\" badge once sales pass the threshold, using WooCommerce's own sales counter."
+msgstr ""
+
+#: includes/Admin/Documentation.php:178
+#: includes/Modules/ServiceProducts/Module.php:143
+#: includes/Modules/ServiceProducts/Module.php:154
+msgid "Service"
+msgstr ""
+
+#: includes/Admin/Documentation.php:178
+msgid "No shipping, plus instructions and an optional booking link the customer gets after paying."
+msgstr ""
+
+#: includes/Admin/Documentation.php:179
+#: includes/Modules/FreePriceText/Module.php:47
+#: includes/Modules/FreePriceText/Module.php:284
+msgid "Free price text"
+msgstr ""
+
+#: includes/Admin/Documentation.php:179
+msgid "Text shown instead of the price when this product costs nothing."
+msgstr ""
+
+#: includes/Admin/Documentation.php:180
+#: includes/Modules/PolarGateway/Copies.php:67
+#: includes/Modules/PolarGateway/Module.php:18
+#: includes/Modules/PolarGateway/Module.php:42
+msgid "Polar"
+msgstr ""
+
+#: includes/Admin/Documentation.php:180
+msgid "Links this product to a Polar product, so Polar's hosted checkout can sell it with sales tax and VAT handled for you."
+msgstr ""
+
+#. translators: %s: section name, such as "Subscriptions"
+#: includes/Admin/Documentation.php:192
+#, php-format
+msgid "Help: %s"
+msgstr ""
+
+#. translators: %s: section name, such as "Subscriptions"
+#: includes/Admin/Documentation.php:192
+msgid "Help"
+msgstr ""
+
+#: includes/Admin/Documentation.php:262
 #: includes/Admin/SettingsPage.php:73
 #: includes/Admin/SettingsPage.php:279
 #: includes/Core/WebhookSetup.php:51
@@ -105,7 +253,7 @@ msgstr ""
 
 #: includes/Admin/SettingsPage.php:98
 #: includes/Admin/SettingsPage.php:259
-#: includes/Admin/SettingsPage.php:475
+#: includes/Admin/SettingsPage.php:484
 #: includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr ""
@@ -162,21 +310,6 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:213
 #: includes/Modules/PayPalGateway/Gateway.php:149
 msgid "Payments"
-msgstr ""
-
-#: includes/Admin/SettingsPage.php:214
-#: includes/Lite/ProCatalog.php:21
-#: includes/Modules/BraintreeGateway/Gateway.php:151
-#: includes/Modules/BuyLinks/Admin.php:75
-#: includes/Modules/BuyLinks/Module.php:59
-#: includes/Modules/ExtraEnhancements/Module.php:68
-#: includes/Modules/ExtraEnhancements/ProductCheckout.php:212
-#: includes/Modules/MollieGateway/Gateway.php:135
-#: includes/Modules/SquareGateway/Gateway.php:132
-#: includes/Modules/StripeGateway/Admin.php:253
-#: includes/Modules/StripeGateway/Module.php:254
-#: includes/Modules/StripeGateway/Module.php:299
-msgid "Checkout"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:215
@@ -269,15 +402,15 @@ msgstr ""
 msgid "How to set up %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:465
+#: includes/Admin/SettingsPage.php:472
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:475
+#: includes/Admin/SettingsPage.php:484
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:482
+#: includes/Admin/SettingsPage.php:491
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 
@@ -1076,7 +1209,7 @@ msgstr ""
 
 #. translators: %s: module name
 #: includes/Lite/Upgrade.php:99
-#: includes/Modules/ProductEnhancements/Admin.php:36
+#: includes/Modules/ProductEnhancements/Admin.php:38
 #: includes/Modules/ProductEnhancements/Module.php:55
 #: includes/Modules/ProductEnhancements/Module.php:206
 #: includes/Modules/ProductEnhancements/Module.php:208
@@ -2975,7 +3108,7 @@ msgid "Your card is already being saved. Wait a moment, then reload the page."
 msgstr ""
 
 #: includes/Modules/BuyLinks/Admin.php:22
-#: includes/Modules/BuyLinks/Admin.php:79
+#: includes/Modules/BuyLinks/Admin.php:88
 msgid "Buy link"
 msgstr ""
 
@@ -2985,136 +3118,145 @@ msgid "Link copied."
 msgstr ""
 
 #: includes/Modules/BuyLinks/Admin.php:38
-msgid "Copy failed. Select the link and copy it yourself."
+#: includes/Modules/BuyLinks/Admin.php:171
+msgid "Link ready."
 msgstr ""
 
 #: includes/Modules/BuyLinks/Admin.php:39
+msgid "Copy failed. Select the link and copy it yourself."
+msgstr ""
+
+#: includes/Modules/BuyLinks/Admin.php:40
 msgid "The link could not be made. Save the product and try again."
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:55
-msgid "Publish the product before sharing its link. Links to drafts only work for store managers."
-msgstr ""
-
-#: includes/Modules/BuyLinks/Admin.php:58
+#: includes/Modules/BuyLinks/Admin.php:60
 msgid "Grouped and external products cannot be bought through a link."
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:62
+#: includes/Modules/BuyLinks/Admin.php:64
 msgid "Variation"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:62
+#: includes/Modules/BuyLinks/Admin.php:64
 msgid "Choose a variation"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:71
+#: includes/Modules/BuyLinks/Admin.php:73
+msgid "Copy buy link"
+msgstr ""
+
+#: includes/Modules/BuyLinks/Admin.php:75
+msgid "Buy links work once the product is published."
+msgstr ""
+
+#: includes/Modules/BuyLinks/Admin.php:77
+msgid "Customize link"
+msgstr ""
+
+#: includes/Modules/BuyLinks/Admin.php:78
+msgid "Link options"
+msgstr ""
+
+#: includes/Modules/BuyLinks/Admin.php:79
 msgid "Quantity"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:72
+#: includes/Modules/BuyLinks/Admin.php:80
 msgid "Also add"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:72
+#: includes/Modules/BuyLinks/Admin.php:80
 msgid "Other products (optional)"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:73
+#: includes/Modules/BuyLinks/Admin.php:81
 msgid "Coupon"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:73
+#: includes/Modules/BuyLinks/Admin.php:81
 msgid "Optional"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:74
+#: includes/Modules/BuyLinks/Admin.php:82
 msgid "Existing cart"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:74
-#: includes/Modules/BuyLinks/Admin.php:75
 #: includes/Modules/BuyLinks/Admin.php:82
+#: includes/Modules/BuyLinks/Admin.php:83
+#: includes/Modules/BuyLinks/Admin.php:98
 #: includes/Modules/ExternalProduct/Module.php:414
 msgid "Store default"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:74
+#: includes/Modules/BuyLinks/Admin.php:82
 msgid "Empty it first"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:74
+#: includes/Modules/BuyLinks/Admin.php:82
 msgid "Keep it"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:75
+#: includes/Modules/BuyLinks/Admin.php:83
 msgid "Open"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:75
+#: includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/BuyLinks/Module.php:59
 #: includes/Modules/StripeGateway/Module.php:298
 msgid "Cart"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:76
+#: includes/Modules/BuyLinks/Admin.php:84
 msgid "Sign the link so it cannot be edited"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:77
+#: includes/Modules/BuyLinks/Admin.php:85
 msgid "Expires (optional)"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:78
+#: includes/Modules/BuyLinks/Admin.php:86
 msgid "Make link"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:79
+#: includes/Modules/BuyLinks/Admin.php:88
 msgid "Copy"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:81
+#: includes/Modules/BuyLinks/Admin.php:97
 #: includes/Modules/BuyLinks/Module.php:67
 msgid "Buy now button"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:82
+#: includes/Modules/BuyLinks/Admin.php:98
 msgid "Show on this product"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:82
+#: includes/Modules/BuyLinks/Admin.php:98
 msgid "Hide on this product"
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:86
-msgid "Buy link help"
-msgstr ""
-
-#: includes/Modules/BuyLinks/Admin.php:110
+#: includes/Modules/BuyLinks/Admin.php:125
 msgid "You cannot make links for this product."
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:114
+#: includes/Modules/BuyLinks/Admin.php:129
 #: includes/Modules/ExternalProduct/Module.php:328
-#: includes/Modules/PolarGateway/Catalog.php:387
+#: includes/Modules/PolarGateway/Catalog.php:405
 msgid "Product not found."
 msgstr ""
 
-#: includes/Modules/BuyLinks/Admin.php:121
+#: includes/Modules/BuyLinks/Admin.php:136
 msgid "Choose a variation first."
 msgstr ""
 
 #. translators: %d: number of products left out
-#: includes/Modules/BuyLinks/Admin.php:155
+#: includes/Modules/BuyLinks/Admin.php:170
 #, php-format
 msgid "%d product was left out: variable, grouped and external products need a specific variation or cannot be linked."
 msgid_plural "%d products were left out: variable, grouped and external products need a specific variation or cannot be linked."
 msgstr[0] ""
 msgstr[1] ""
-
-#: includes/Modules/BuyLinks/Admin.php:156
-msgid "Link ready."
-msgstr ""
 
 #: includes/Modules/BuyLinks/Module.php:25
 msgid "Buy Links"
@@ -3122,10 +3264,6 @@ msgstr ""
 
 #: includes/Modules/BuyLinks/Module.php:30
 msgid "Shareable links that fill the cart and open checkout, with coupons, multiple products and tamper-proof signatures, plus an optional Buy now button."
-msgstr ""
-
-#: includes/Modules/BuyLinks/Module.php:48
-msgid "Buy links"
 msgstr ""
 
 #. translators: 1: example URL, 2: example parameters
@@ -3188,12 +3326,6 @@ msgstr ""
 
 #: includes/Modules/BuyLinks/Module.php:69
 msgid "Also on simple products in shop and category grids"
-msgstr ""
-
-#: includes/Modules/BuyLinks/Module.php:70
-#: includes/Modules/CustomCartText/Module.php:57
-#: includes/Modules/HidePriceUntilLogin/Module.php:83
-msgid "Button text"
 msgstr ""
 
 #: includes/Modules/BuyLinks/Module.php:70
@@ -5409,11 +5541,6 @@ msgid "Show custom text such as \"Free\" instead of a zero price on product page
 msgstr ""
 
 #: includes/Modules/FreePriceText/Module.php:47
-#: includes/Modules/FreePriceText/Module.php:284
-msgid "Free price text"
-msgstr ""
-
-#: includes/Modules/FreePriceText/Module.php:47
 msgid "Products with a price of exactly zero show this text instead. Products with no price at all are left alone, because WooCommerce cannot sell them."
 msgstr ""
 
@@ -5675,10 +5802,6 @@ msgstr ""
 
 #: includes/Modules/HidePriceUntilLogin/Module.php:478
 msgid "Please log in to buy this product."
-msgstr ""
-
-#: includes/Modules/HidePriceUntilLogin/Module.php:605
-msgid "Hide price until login"
 msgstr ""
 
 #: includes/Modules/HidePriceUntilLogin/Module.php:607
@@ -8222,13 +8345,6 @@ msgstr ""
 msgid "%1$s: %2$s (minimum %3$s)"
 msgstr ""
 
-#: includes/Modules/PayWhatYouLike/Cart.php:600
-#: includes/Modules/PayWhatYouLike/Module.php:58
-#: includes/Modules/PayWhatYouLike/ProductSettings.php:125
-#: includes/Modules/PayWhatYouLike/ProductSettings.php:145
-msgid "Pay what you like"
-msgstr ""
-
 #: includes/Modules/PayWhatYouLike/Cart.php:678
 msgid "Whether the buyer chooses what to pay for this item."
 msgstr ""
@@ -8508,47 +8624,59 @@ msgstr ""
 msgid "Yearly"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:299
+#: includes/Modules/PolarGateway/Catalog.php:312
 msgid "Polar product (live)"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:299
+#: includes/Modules/PolarGateway/Catalog.php:312
 msgid "Polar product (sandbox)"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:302
+#: includes/Modules/PolarGateway/Catalog.php:315
 msgid "Automatic"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:303
+#: includes/Modules/PolarGateway/Catalog.php:316
 msgid "Create in Polar"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:306
+#: includes/Modules/PolarGateway/Catalog.php:321
 msgid "Polar billing"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:311
-msgid "Leave empty and Polar products are created automatically on first sale. A linked product must use the same billing schedule as this product; prices always come from WooCommerce."
+#: includes/Modules/PolarGateway/Catalog.php:323
+msgid "Polar creates this product at the first sale"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:323
+#: includes/Modules/PolarGateway/Catalog.php:325
+msgid "Leave empty and Polar creates the product at the first sale. A linked product must bill on the same schedule as this one; prices always come from WooCommerce."
+msgstr ""
+
+#: includes/Modules/PolarGateway/Catalog.php:338
+msgid "Payment provider: Polar product"
+msgstr ""
+
+#: includes/Modules/PolarGateway/Catalog.php:341
 msgid "Polar product help"
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:376
+#: includes/Modules/PolarGateway/Catalog.php:341
+msgid "How Polar products work"
+msgstr ""
+
+#: includes/Modules/PolarGateway/Catalog.php:394
 msgid "You are not allowed to edit products."
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:391
+#: includes/Modules/PolarGateway/Catalog.php:409
 msgid "Give the product a price above zero first."
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:396
+#: includes/Modules/PolarGateway/Catalog.php:414
 msgid "Add the Polar access token for this environment first."
 msgstr ""
 
-#: includes/Modules/PolarGateway/Catalog.php:400
+#: includes/Modules/PolarGateway/Catalog.php:418
 msgid "Polar does not support the store currency."
 msgstr ""
 
@@ -8586,12 +8714,6 @@ msgstr ""
 #: includes/Modules/PolarGateway/Checkout.php:202
 #, php-format
 msgid "First payment discounted by %1$s in Polar (one-time discount %2$s); renewals bill the full price."
-msgstr ""
-
-#: includes/Modules/PolarGateway/Copies.php:67
-#: includes/Modules/PolarGateway/Module.php:18
-#: includes/Modules/PolarGateway/Module.php:42
-msgid "Polar"
 msgstr ""
 
 #: includes/Modules/PolarGateway/Eligibility.php:52
@@ -8834,62 +8956,62 @@ msgstr ""
 msgid "Polar subscription is now %s."
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:77
+#: includes/Modules/ProductEnhancements/Admin.php:104
 msgid "Product type"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:82
+#: includes/Modules/ProductEnhancements/Admin.php:109
 msgid "Picks which details to show. Grey values come from WooCommerce data and fill in automatically when you leave a box empty."
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:89
+#: includes/Modules/ProductEnhancements/Admin.php:116
 msgid "Details table"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:90
+#: includes/Modules/ProductEnhancements/Admin.php:117
 msgid "Show the details table on the product page"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:111
+#: includes/Modules/ProductEnhancements/Admin.php:138
 msgid "Hide"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:125
+#: includes/Modules/ProductEnhancements/Admin.php:152
 msgid "Extra details"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:126
+#: includes/Modules/ProductEnhancements/Admin.php:153
 msgid ""
 "Care | Machine wash cold\n"
 "Certified | OEKO-TEX"
 msgstr ""
 
 #. translators: %d: maximum number of rows
-#: includes/Modules/ProductEnhancements/Admin.php:130
+#: includes/Modules/ProductEnhancements/Admin.php:157
 #, php-format
 msgid "One per line as \"Name | Value\". Up to %d rows, shown after the fields above."
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:143
+#: includes/Modules/ProductEnhancements/Admin.php:170
 msgid "Not set"
 msgstr ""
 
 #. translators: %s: validation message
-#: includes/Modules/ProductEnhancements/Admin.php:178
+#: includes/Modules/ProductEnhancements/Admin.php:205
 #, php-format
 msgid "Product details: %s"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:203
+#: includes/Modules/ProductEnhancements/Admin.php:230
 msgid "Product details for this variation"
 msgstr ""
 
-#: includes/Modules/ProductEnhancements/Admin.php:204
+#: includes/Modules/ProductEnhancements/Admin.php:231
 msgid "Leave blank to use the product's value. The field list follows the product type set in the Details tab; update the product after changing it."
 msgstr ""
 
 #. translators: 1: variation ID, 2: validation message
-#: includes/Modules/ProductEnhancements/Admin.php:251
+#: includes/Modules/ProductEnhancements/Admin.php:278
 #, php-format
 msgid "Variation #%1$d details: %2$s"
 msgstr ""
@@ -9381,11 +9503,6 @@ msgstr ""
 #: includes/Modules/QuantityLimits/Module.php:65
 #: includes/Modules/QuantityLimits/Module.php:291
 msgid "\"{product}\" is sold in multiples of {step}."
-msgstr ""
-
-#: includes/Modules/QuantityLimits/Module.php:526
-#: includes/Modules/QuantityLimits/Module.php:595
-msgid "Quantity limits"
 msgstr ""
 
 #: includes/Modules/QuantityLimits/Module.php:526
@@ -10541,11 +10658,6 @@ msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:70
 msgid "Instructions for your service appear here as soon as your payment is confirmed."
-msgstr ""
-
-#: includes/Modules/ServiceProducts/Module.php:143
-#: includes/Modules/ServiceProducts/Module.php:154
-msgid "Service"
 msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:144

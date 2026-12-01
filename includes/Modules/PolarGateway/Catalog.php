@@ -291,10 +291,23 @@ final class Catalog
         ];
     }
 
+    /** "once", or "month:1" style for the product's subscription schedule ('' when Polar's create can't express it). */
+    public static function billingFor(\WC_Product $product): string
+    {
+        if (!stackless_is_subscription_product($product)) {
+            return 'once';
+        }
+        $terms = apply_filters('stackless_subscription_product_terms', [], $product);
+        $period = is_array($terms) ? (string) ($terms['period'] ?? '') : '';
+        $interval = is_array($terms) ? (int) ($terms['interval'] ?? 0) : 0;
+        $value = $period . ':' . $interval;
+        return in_array($value, self::BILLING_CHOICES, true) ? $value : '';
+    }
+
     private static function fieldsHtml(\WC_Product $product, string $nameSuffix, string $wrapperClass): void
     {
         $id = $product->get_id();
-        $default = stackless_is_subscription_product($product) ? 'month:1' : 'once';
+        $default = self::billingFor($product);
         echo '<div class="stackless-polar-product ' . esc_attr($wrapperClass) . '" data-product-id="' . esc_attr((string) $id) . '">';
         foreach (['live' => __('Polar product (live)', 'stackless-lite'), 'sandbox' => __('Polar product (sandbox)', 'stackless-lite')] as $mode => $label) {
             echo '<p class="form-field form-row">';
@@ -303,12 +316,13 @@ final class Catalog
             echo '<button type="button" class="button stackless-polar-product__create" data-mode="' . esc_attr($mode) . '">' . esc_html__('Create in Polar', 'stackless-lite') . '</button>';
             echo '</p>';
         }
-        echo '<p class="form-field form-row"><label>' . esc_html__('Polar billing', 'stackless-lite') . '</label><select class="stackless-polar-product__billing">';
-        foreach (self::billingOptions() as $value => $text) {
-            echo '<option value="' . esc_attr($value) . '"' . selected($value, $default, false) . '>' . esc_html($text) . '</option>';
-        }
-        echo '</select> <span class="description stackless-polar-product__status"></span></p>';
-        echo '<p class="form-field form-row description">' . esc_html__('Leave empty and Polar products are created automatically on first sale. A linked product must use the same billing schedule as this product; prices always come from WooCommerce.', 'stackless-lite') . '</p>';
+        // Follows the product's own schedule (admin.js re-reads it live); never saved, only used by "Create in Polar".
+        $options = self::billingOptions();
+        echo '<p class="form-field form-row stackless-polar-product__billing-row"><label>' . esc_html__('Polar billing', 'stackless-lite') . '</label>';
+        echo '<input type="hidden" class="stackless-polar-product__billing" value="' . esc_attr($default) . '">';
+        echo '<span class="stackless-polar-product__billing-text" data-labels="' . esc_attr((string) wp_json_encode($options)) . '" data-unsupported="' . esc_attr__('Polar creates this product at the first sale', 'stackless-lite') . '">' . esc_html($options[$default] ?? __('Polar creates this product at the first sale', 'stackless-lite')) . '</span>';
+        echo ' <span class="description stackless-polar-product__status"></span></p>';
+        echo '<p class="form-field form-row stackless-polar-product__note"><span class="description">' . esc_html__('Leave empty and Polar creates the product at the first sale. A linked product must bill on the same schedule as this one; prices always come from WooCommerce.', 'stackless-lite') . '</span></p>';
         echo '</div>';
     }
 
@@ -318,10 +332,14 @@ final class Catalog
         if (!$product_object instanceof \WC_Product || $product_object->is_type('variable') || $product_object->is_type('grouped') || $product_object->is_type('external')) {
             return;
         }
-        echo '<div class="options_group show_if_simple">';
+        // Gateway IDs aren't pricing: they live, collapsed, under Checkout (General when that tab is off).
+        $linked = (string) $product_object->get_meta(self::META_PREFIX . 'live') !== '' || (string) $product_object->get_meta(self::META_PREFIX . 'sandbox') !== '';
+        echo '<div class="options_group show_if_simple stackless-provider-ids" data-stackless-panel="stackless_checkout_options">';
+        echo '<details class="stackless-more"' . ($linked ? ' open' : '') . '><summary>' . esc_html__('Payment provider: Polar product', 'stackless-lite') . '</summary>';
         self::fieldsHtml($product_object, '', '');
-        echo \Stackless\Admin\Documentation::helpField('polar_gateway', __('Polar product help', 'stackless-lite')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Documentation.
-        echo '</div>';
+        // The "?" sits after the fields, so it never covers a button in the first row.
+        echo '<div class="stackless-provider-ids__help">' . \Stackless\Admin\Documentation::helpIcon('polar_gateway', __('Polar product help', 'stackless-lite')) . ' <span class="description">' . esc_html__('How Polar products work', 'stackless-lite') . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Documentation.
+        echo '</details></div>';
     }
 
     public static function renderVariationFields($loop, $variationData, $variation): void

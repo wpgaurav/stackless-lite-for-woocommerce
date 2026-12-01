@@ -461,9 +461,18 @@ final class SettingsPage
         echo '<input type="hidden" name="stackless_module" value="' . esc_attr($module->id()) . '">';
         \WC_Admin_Settings::output_fields($module->settingsFields());
         do_action('stackless_settings_after_' . $module->id());
-        echo '<div class="stackless-form__actions">';
-        submit_button(__('Save changes', 'stackless-lite'), 'primary', 'submit', false);
-        echo '</div></form></div>';
+        /**
+         * Whether a module's settings form shows "Save changes". Return false for a screen with nothing to save.
+         *
+         * @param bool   $show
+         * @param string $module Module id.
+         */
+        if (apply_filters('stackless_settings_show_save', true, $module->id())) {
+            echo '<div class="stackless-form__actions">';
+            submit_button(__('Save changes', 'stackless-lite'), 'primary', 'submit', false);
+            echo '</div>';
+        }
+        echo '</form></div>';
     }
 
     /* ------------------------------ License --------------------------- */

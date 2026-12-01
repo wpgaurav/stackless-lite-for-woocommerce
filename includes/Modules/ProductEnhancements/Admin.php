@@ -12,6 +12,8 @@ final class Admin
     public const FIELD = 'stackless_product_enhancements';
     public const FIELD_VARIATION = 'stackless_product_enhancements_variation';
     private const HANDLE = 'stackless-product_enhancements-admin';
+    /** Software Licensing's "License keys" box (and meta key) on the product screen. */
+    private const LICENSE_BOX = '_stackless_sl_enabled';
 
     public function register(): void
     {
@@ -49,6 +51,24 @@ final class Admin
         }
         wp_enqueue_script(self::HANDLE, STACKLESS_PLUGIN_URL . 'assets/product_enhancements/admin.js', ['jquery'], STACKLESS_VERSION, true);
         wp_enqueue_style(self::HANDLE, STACKLESS_PLUGIN_URL . 'assets/product_enhancements/admin.css', [], STACKLESS_VERSION);
+        // A product with no saved details follows its Virtual, Downloadable and license key
+        // boxes until the merchant picks a type by hand.
+        wp_add_inline_script(self::HANDLE, 'jQuery(function($){var panel=$("#stackless_product_details_panel[data-suggest-preset]"),select=$("#stackless_pe_preset");if(!panel.length||!select.length){return;}var touched=false;select.on("change.stacklessSuggest",function(e){if(e.originalEvent){touched=true;}});var pick=function(){if(touched){return;}var preset=$("#' . esc_js(self::LICENSE_BOX) . '").is(":checked")?"software":($("#_downloadable").is(":checked")||$("#_virtual").is(":checked")?"digital":"physical");if(select.find("option[value=\""+preset+"\"]").length&&select.val()!==preset){select.val(preset).trigger("change");}};$(document.body).on("change","#_virtual, #_downloadable, #' . esc_js(self::LICENSE_BOX) . '",pick);});');
+    }
+
+    /**
+     * The details type a product with nothing saved starts with: software when it sells
+     * license keys, digital when it is downloadable or virtual, else Repository's guess.
+     */
+    public static function suggestedPreset(\WC_Product $product, string $fallback = 'physical'): string
+    {
+        if ($product->get_meta(self::LICENSE_BOX) === 'yes') {
+            return 'software';
+        }
+        if ($product->is_downloadable() || $product->is_virtual()) {
+            return 'digital';
+        }
+        return $fallback;
     }
 
     public function panel(): void
@@ -56,6 +76,13 @@ final class Admin
         global $product_object;
         $product = $product_object instanceof \WC_Product ? $product_object : new \WC_Product_Simple();
         $data = Repository::get($product);
+        // Nothing saved yet: start from what the product is, and follow the Virtual,
+        // Downloadable and license key boxes until the merchant picks a type (admin.js inline).
+        $stored = $product->get_meta(Repository::META);
+        $suggest = !is_array($stored) || $stored === [];
+        if ($suggest) {
+            $data['preset'] = self::suggestedPreset($product, $data['preset']);
+        }
         $fields = Fields::all();
         $presets = Fields::presets();
         $auto = $product->get_id() ? AutoFill::values($product) : [];
@@ -67,7 +94,7 @@ final class Admin
             }
         }
 
-        echo '<div id="stackless_product_details_panel" class="panel woocommerce_options_panel hidden stackless-pe-panel">';
+        echo '<div id="stackless_product_details_panel" class="panel woocommerce_options_panel hidden stackless-pe-panel"' . ($suggest ? ' data-suggest-preset' : '') . '>';
         echo \Stackless\Admin\Documentation::helpField('product_enhancements'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
         echo '<div class="options_group">';
         woocommerce_wp_select([

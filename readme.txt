@@ -5,8 +5,8 @@ Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.9
-WC tested up to: 11.2
-Stable tag: 2.2.1
+WC tested up to: 11.3
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,12 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.3.0 =
+* Improved: product editor help. Each section has a "?" button that opens a short explanation and its documentation links, in place of rows of links.
+* Improved: the Buy link box in the product sidebar has a "Copy buy link" button and folds its options under "Customize link"; on drafts it explains that links work once the product is published.
+* Improved: Polar billing on the product editor follows the product's own schedule instead of a separate, unsaved choice, and the Polar product IDs sit in a collapsed "Payment provider" section.
+* Improved: the Details tab starts as digital or software for virtual and downloadable products, and quantity limit and free price text fields line up with the rest of the editor.
 
 = 2.2.1 =
 * Fixed: subscription coupons that only discount the first payment now work with Polar and Dodo Payments. The difference is sent as a one-time discount on the first charge, limited to that product and one use, so renewals return to the full price. Signup fees are still refused, since both providers bill one price every cycle.

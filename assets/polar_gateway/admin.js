@@ -10,6 +10,42 @@ jQuery(function ($) {
 		return;
 	}
 
+	var choices = ['once', 'day:1', 'week:1', 'month:1', 'month:3', 'month:6', 'year:1'];
+
+	// Polar billing follows the product's own schedule, read live from the subscription fields.
+	function billing($box) {
+		var $variation = $box.closest('.woocommerce_variation');
+		var on, period, interval;
+		if ($variation.length) {
+			on = $variation.find('.stackless-variation-sub-toggle').is(':checked');
+			period = $variation.find('[name^="stackless_sub_period"]').val();
+			interval = $variation.find('[name^="stackless_sub_interval"]').val();
+		} else {
+			on = $('#_stackless_subscription').is(':checked');
+			period = $('#_stackless_sub_period').val();
+			interval = $('#_stackless_sub_interval').val();
+		}
+		var value = on ? (period || 'month') + ':' + (parseInt(interval, 10) || 1) : 'once';
+		return choices.indexOf(value) === -1 ? '' : value;
+	}
+
+	function refresh($box) {
+		var value = billing($box);
+		var $text = $box.find('.stackless-polar-product__billing-text');
+		var labels = $text.data('labels') || {};
+		$box.find('.stackless-polar-product__billing').val(value);
+		$text.text(value && labels[value] ? labels[value] : $text.data('unsupported'));
+		$box.find('.stackless-polar-product__create').prop('disabled', value === '');
+	}
+
+	function refreshAll() {
+		$('.stackless-polar-product').each(function () { refresh($(this)); });
+	}
+
+	refreshAll();
+	$(document).on('change input', '#_stackless_subscription, #_stackless_sub_period, #_stackless_sub_interval, input[name="stackless_pricing_mode"], .stackless-variation-sub-toggle, [name^="stackless_sub_period"], [name^="stackless_sub_interval"]', refreshAll);
+	$('#woocommerce-product-data').on('woocommerce_variations_loaded woocommerce_variations_added', refreshAll);
+
 	$(document).on('click', '.stackless-polar-product__create', function (event) {
 		event.preventDefault();
 		var $button = $(this);
@@ -19,6 +55,7 @@ jQuery(function ($) {
 		var $status = $box.find('.stackless-polar-product__status');
 		var $input = $box.find('.stackless-polar-product__id[data-mode="' + mode + '"]');
 
+		refresh($box);
 		if (!productId) {
 			$status.text(cfg.i18n.saveFirst);
 			return;
