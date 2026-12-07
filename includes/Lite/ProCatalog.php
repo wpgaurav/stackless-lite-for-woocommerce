@@ -7,6 +7,10 @@ defined('ABSPATH') || exit;
 /**
  * What Stackless (the full plugin) adds to Lite, as static text for the Dashboard cards and the
  * read-only details screens. Descriptions only: no Pro code, settings or data live here.
+ *
+ * Titles and summaries are the Stackless module names and Dashboard descriptions word for word,
+ * so the cards read the same in both plugins and share their translations. Groups, icons and
+ * order follow the Stackless Dashboard ("recurring" is its Subscriptions group).
  */
 final class ProCatalog
 {
@@ -22,10 +26,23 @@ final class ProCatalog
             'sales' => __('Sales & invoices', 'stackless-lite'),
             'currency' => __('Currency', 'stackless-lite'),
             'access' => __('Access & licensing', 'stackless-lite'),
+            'catalog' => __('Catalog', 'stackless-lite'),
             'store' => __('Store tools', 'stackless-lite'),
             'admin' => __('Admin', 'stackless-lite'),
         ];
     }
+
+    /** Icon of each group (assets/icons), as on the Stackless Dashboard. */
+    public const GROUP_ICONS = [
+        'recurring' => 'repeat',
+        'checkout' => 'shopping-cart-plus',
+        'sales' => 'receipt',
+        'currency' => 'world',
+        'access' => 'shield-lock',
+        'catalog' => 'tag-starred',
+        'store' => 'building-store',
+        'admin' => 'settings',
+    ];
 
     /**
      * slug => title, group, icon (assets/icons), summary, features, docs (path under DOCS).
@@ -39,7 +56,7 @@ final class ProCatalog
                 'title' => __('Subscriptions', 'stackless-lite'),
                 'group' => 'recurring',
                 'icon' => 'repeat',
-                'summary' => __('Recurring billing on simple and variable products, with automatic or invoiced renewals and a customer portal.', 'stackless-lite'),
+                'summary' => __('Recurring billing on simple and variable products: trials, signup fees, mixed carts, renewals, dunning and plan switching.', 'stackless-lite'),
                 'features' => [
                     __('Daily, weekly, monthly or yearly plans with free trials, signup fees and fixed-length terms', 'stackless-lite'),
                     __('Mixed carts: several subscriptions and one-time products in one checkout', 'stackless-lite'),
@@ -51,10 +68,10 @@ final class ProCatalog
                 'docs' => 'subscriptions/subscription-products/',
             ],
             'wcs-migration' => [
-                'title' => __('WooCommerce Subscriptions Migration', 'stackless-lite'),
+                'title' => __('WooCommerce Subscriptions migration', 'stackless-lite'),
                 'group' => 'recurring',
                 'icon' => 'transfer-in',
-                'summary' => __('Move your WooCommerce Subscriptions subscriptions into Stackless with their dates, prices and past orders.', 'stackless-lite'),
+                'summary' => __('Move subscriptions from WooCommerce Subscriptions with their dates, orders and saved Stripe and PayPal payment methods.', 'stackless-lite'),
                 'features' => [
                     __('Scan first, then import after switching WooCommerce Subscriptions off, so nothing renews twice', 'stackless-lite'),
                     __('Saved Stripe and PayPal payment methods carry over on the same accounts', 'stackless-lite'),
@@ -63,22 +80,22 @@ final class ProCatalog
                 'docs' => 'subscriptions/migrate-from-woocommerce-subscriptions/',
             ],
             'billing-health' => [
-                'title' => __('Billing Health', 'stackless-lite'),
+                'title' => __('Billing health', 'stackless-lite'),
                 'group' => 'recurring',
                 'icon' => 'heart-rate-monitor',
-                'summary' => __('Failed and stuck renewals, missing schedules and payment provider problems on one screen.', 'stackless-lite'),
+                'summary' => __('Failed and stuck renewals, missing schedules and payment provider problems on one screen, with safe fixes and a log of every fix.', 'stackless-lite'),
                 'features' => [
                     __('On-hold and overdue subscriptions, stuck charges and webhook failures', 'stackless-lite'),
                     __('Safe fixes with a log of every fix, plus a Site Health test', 'stackless-lite'),
-                    __('Why customers cancelled lately', 'stackless-lite'),
+                    __('Why customers canceled lately', 'stackless-lite'),
                 ],
                 'docs' => 'subscriptions/billing-health/',
             ],
             'subscription-save-offers' => [
-                'title' => __('Subscription Save Offers', 'stackless-lite'),
+                'title' => __('Subscription save offers', 'stackless-lite'),
                 'group' => 'recurring',
                 'icon' => 'heart',
-                'summary' => __('Ask why customers cancel and make 1 offer that fits the reason, before the subscription ends.', 'stackless-lite'),
+                'summary' => __('Ask customers why they cancel, make 1 offer that fits, report the save rate and send an optional win-back email.', 'stackless-lite'),
                 'features' => [
                     __('A renewal discount, a pause, a skipped payment, a cheaper or yearly plan, or your own message', 'stackless-lite'),
                     __('Declining cancels with no more questions; every attempt is logged with the save rate by reason', 'stackless-lite'),
@@ -87,21 +104,21 @@ final class ProCatalog
                 'docs' => 'subscriptions/save-offers/',
             ],
             'checkout-builder' => [
-                'title' => __('Checkout Builder', 'stackless-lite'),
+                'title' => __('Checkout builder', 'stackless-lite'),
                 'group' => 'checkout',
                 'icon' => 'layout-columns',
-                'summary' => __('Five ready-made checkout layouts in your colours, previewed and switched on without an editor.', 'stackless-lite'),
+                'summary' => __('Five ready-made checkout layouts in your colors, previewed and switched on without an editor. Works with both checkouts.', 'stackless-lite'),
                 'features' => [
                     __('Five layouts for the Checkout block and the classic checkout', 'stackless-lite'),
-                    __('Your brand colours, with a live preview before you switch', 'stackless-lite'),
+                    __('Your brand colors, with a live preview before you switch', 'stackless-lite'),
                 ],
                 'docs' => 'checkout-and-sales/checkout-builder/',
             ],
             'on-page-checkout' => [
-                'title' => __('On-page Checkout', 'stackless-lite'),
+                'title' => __('On-page checkout', 'stackless-lite'),
                 'group' => 'checkout',
                 'icon' => 'browser-check',
-                'summary' => __('Plan cards and your checkout on any page, so buyers choose and pay without leaving it.', 'stackless-lite'),
+                'summary' => __('Plan cards and a checkout on any page with a block or shortcode, so buyers pay without leaving it.', 'stackless-lite'),
                 'features' => [
                     __('A block and a shortcode for any page', 'stackless-lite'),
                     __('Each plan gets its own cart, so the store cart is left alone', 'stackless-lite'),
@@ -110,10 +127,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/on-page-checkout/',
             ],
             'modal-checkout' => [
-                'title' => __('Modal Checkout', 'stackless-lite'),
+                'title' => __('Modal checkout', 'stackless-lite'),
                 'group' => 'checkout',
                 'icon' => 'app-window',
-                'summary' => __('Buy buttons and checkout links open your checkout in a modal on the same page.', 'stackless-lite'),
+                'summary' => __('Buy buttons and checkout links open the checkout in a modal on the same page, with optional payment method classes. Needs On-page checkout.', 'stackless-lite'),
                 'features' => [
                     __('Turn it on with a class, a link hash, or for every Add to cart and checkout link', 'stackless-lite'),
                     __('Classes that limit the payment methods a modal offers, enforced on the server', 'stackless-lite'),
@@ -121,10 +138,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/modal-checkout/',
             ],
             'checkout-recovery' => [
-                'title' => __('Checkout Recovery', 'stackless-lite'),
+                'title' => __('Checkout recovery', 'stackless-lite'),
                 'group' => 'checkout',
                 'icon' => 'mail-forward',
-                'summary' => __('Emails that bring shoppers back to a checkout they left, with their cart restored.', 'stackless-lite'),
+                'summary' => __('Emails shoppers who leave checkout, with a signed link that refills their cart, an optional coupon and recovered revenue reports.', 'stackless-lite'),
                 'features' => [
                     __('Up to three reminders, with an optional coupon in the last one', 'stackless-lite'),
                     __('Only with consent, with one-click unsubscribe', 'stackless-lite'),
@@ -133,10 +150,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/checkout-recovery/',
             ],
             'vat-numbers' => [
-                'title' => __('VAT Numbers', 'stackless-lite'),
+                'title' => __('VAT numbers', 'stackless-lite'),
                 'group' => 'checkout',
                 'icon' => 'file-certificate',
-                'summary' => __('A VAT number field with EU VIES checks and reverse charge for business buyers.', 'stackless-lite'),
+                'summary' => __('A VAT number field on both checkouts, checked with VIES, with the EU reverse charge and the proof saved on the order.', 'stackless-lite'),
                 'features' => [
                     __('Works on the Checkout block and the classic checkout', 'stackless-lite'),
                     __('Validated numbers and their proof are kept on the order', 'stackless-lite'),
@@ -145,10 +162,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/vat-numbers/',
             ],
             'cart-goals' => [
-                'title' => __('Cart Goals', 'stackless-lite'),
+                'title' => __('Cart goals', 'stackless-lite'),
                 'group' => 'checkout',
                 'icon' => 'truck-delivery',
-                'summary' => __('A progress bar toward spend goals in the cart and checkout.', 'stackless-lite'),
+                'summary' => __('A progress bar toward up to 3 spend goals in the cart, with free shipping or a discount once the cart gets there.', 'stackless-lite'),
                 'features' => [
                     __('Up to 3 goals with free shipping or a discount as the reward', 'stackless-lite'),
                     __('Rewards added and removed automatically, checked on the server', 'stackless-lite'),
@@ -157,10 +174,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/cart-goals/',
             ],
             'order-bumps' => [
-                'title' => __('Order Bumps', 'stackless-lite'),
+                'title' => __('Order bumps', 'stackless-lite'),
                 'group' => 'sales',
                 'icon' => 'shopping-cart-plus',
-                'summary' => __('One-click add-on offers at checkout.', 'stackless-lite'),
+                'summary' => __('One-click add-on offers at checkout, shown by cart rules, priced on the server, with take rates per bump.', 'stackless-lite'),
                 'features' => [
                     __('Shown by cart rules such as products, categories and cart total', 'stackless-lite'),
                     __('Discounted prices calculated on the server', 'stackless-lite'),
@@ -170,10 +187,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/order-bumps/',
             ],
             'post-purchase-offers' => [
-                'title' => __('Post-purchase Offers', 'stackless-lite'),
+                'title' => __('Post-purchase offers', 'stackless-lite'),
                 'group' => 'sales',
                 'icon' => 'hand-click',
-                'summary' => __('One-click offers on the thank-you page, charged to the payment method the customer just used.', 'stackless-lite'),
+                'summary' => __('A one-click offer on the thank-you page, charged to the card saved with the order, or a payment link when there is none.', 'stackless-lite'),
                 'features' => [
                     __('Offers shown by rules, priced on the server, with take rates', 'stackless-lite'),
                     __('Charged only on the customer\'s click, never twice', 'stackless-lite'),
@@ -182,23 +199,23 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/post-purchase-offers/',
             ],
             'sale-campaigns' => [
-                'title' => __('Sale Campaigns', 'stackless-lite'),
+                'title' => __('Sale campaigns', 'stackless-lite'),
                 'group' => 'sales',
                 'icon' => 'tag',
-                'summary' => __('Scheduled sales that start and end by themselves, with sale prices, a badge and a countdown to the real end.', 'stackless-lite'),
+                'summary' => __('Schedule sales that start and end by themselves, with sale prices, a badge and a countdown to the real end, and regular prices back on time.', 'stackless-lite'),
                 'features' => [
                     __('A percentage or fixed amount off the whole store, chosen categories or chosen products', 'stackless-lite'),
                     __('Regular prices back on time, because product prices are never changed', 'stackless-lite'),
                     __('A countdown block and shortcode, and an optional announcement bar', 'stackless-lite'),
-                    __('Works with the Cart and Checkout blocks, the classic checkout and Multi-Currency', 'stackless-lite'),
+                    __('Works with the Cart and Checkout blocks, the classic checkout and Multi-currency checkout', 'stackless-lite'),
                 ],
                 'docs' => 'checkout-and-sales/sale-campaigns/',
             ],
             'gift-cards' => [
-                'title' => __('Gift Cards and Store Credit', 'stackless-lite'),
+                'title' => __('Gift cards and store credit', 'stackless-lite'),
                 'group' => 'sales',
                 'icon' => 'gift-card',
-                'summary' => __('Sell gift cards and keep store credit for customers.', 'stackless-lite'),
+                'summary' => __('Sell gift cards that email a code, keep store credit per customer, redeem partial balances and refund to store credit.', 'stackless-lite'),
                 'features' => [
                     __('Gift card products that email a code to the recipient', 'stackless-lite'),
                     __('Store credit balances with a full history', 'stackless-lite'),
@@ -207,10 +224,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/gift-cards-and-store-credit/',
             ],
             'custom-invoices' => [
-                'title' => __('Custom Invoices', 'stackless-lite'),
+                'title' => __('Custom invoices', 'stackless-lite'),
                 'group' => 'sales',
                 'icon' => 'file-invoice',
-                'summary' => __('Invoice customers for products or custom items with a branded invoice and a secure pay link.', 'stackless-lite'),
+                'summary' => __('Branded, numbered invoices with a secure pay link, for products or custom items. Recurring billing, deposits and reminders.', 'stackless-lite'),
                 'features' => [
                     __('Numbered, printable invoices in six layouts', 'stackless-lite'),
                     __('Recurring invoices, deposits with automatic balance invoices and due-date reminders', 'stackless-lite'),
@@ -220,10 +237,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/custom-invoices/',
             ],
             'request-a-quote' => [
-                'title' => __('Request a Quote', 'stackless-lite'),
+                'title' => __('Request a quote', 'stackless-lite'),
                 'group' => 'sales',
                 'icon' => 'message-2-dollar',
-                'summary' => __('Customers ask for a quote from any page or product, and accept your proposal online.', 'stackless-lite'),
+                'summary' => __('Let customers ask for a quote. Reply with a proposal they accept online; accepting issues the invoice for payment.', 'stackless-lite'),
                 'features' => [
                     __('A quote form for any page or product', 'stackless-lite'),
                     __('Reply with a proposal the customer accepts online', 'stackless-lite'),
@@ -232,10 +249,10 @@ final class ProCatalog
                 'docs' => 'checkout-and-sales/request-a-quote/',
             ],
             'coupon-affiliates' => [
-                'title' => __('Coupon Affiliates', 'stackless-lite'),
+                'title' => __('Coupon affiliates', 'stackless-lite'),
                 'group' => 'sales',
-                'icon' => 'tag',
-                'summary' => __('Customers and partners earn a commission on every paid order that uses their coupon.', 'stackless-lite'),
+                'icon' => 'receipt',
+                'summary' => __('Customers and partners earn commission on paid orders that use their coupon, with a refund hold and manual payouts.', 'stackless-lite'),
                 'features' => [
                     __('Personal codes from My Account, or any coupon you assign', 'stackless-lite'),
                     __('A refund hold and automatic reversal on refunds and cancellations', 'stackless-lite'),
@@ -244,10 +261,10 @@ final class ProCatalog
                 'docs' => '',
             ],
             'multi-currency' => [
-                'title' => __('Multi-Currency Checkout', 'stackless-lite'),
+                'title' => __('Multi-currency checkout', 'stackless-lite'),
                 'group' => 'currency',
                 'icon' => 'world',
-                'summary' => __('Sell in several currencies with one settlement currency per cart and order.', 'stackless-lite'),
+                'summary' => __('One currency per cart and order, with exact product prices per currency, live or manual rates, markup and rounding.', 'stackless-lite'),
                 'features' => [
                     __('Exact prices per product and per variation in each currency', 'stackless-lite'),
                     __('Manual or Frankfurter exchange rates, with markup and rounding', 'stackless-lite'),
@@ -257,10 +274,10 @@ final class ProCatalog
                 'docs' => 'multi-currency/multi-currency/',
             ],
             'currency-selector' => [
-                'title' => __('Storefront Currency Selector', 'stackless-lite'),
+                'title' => __('Storefront currency selector', 'stackless-lite'),
                 'group' => 'currency',
                 'icon' => 'currency-dollar',
-                'summary' => __('Let shoppers pick their currency.', 'stackless-lite'),
+                'summary' => __('Let shoppers pick their currency with a shortcode, a block or a selector above checkout. The cart is repriced on the server.', 'stackless-lite'),
                 'features' => [
                     __('A shortcode, a block, or a selector above the checkout payment methods', 'stackless-lite'),
                     __('Switching reprices the cart on the server', 'stackless-lite'),
@@ -268,10 +285,10 @@ final class ProCatalog
                 'docs' => 'multi-currency/currency-selector/',
             ],
             'currency-gateways' => [
-                'title' => __('Currency-Aware Payment Gateways', 'stackless-lite'),
+                'title' => __('Currency-aware payment gateways', 'stackless-lite'),
                 'group' => 'currency',
                 'icon' => 'arrows-exchange',
-                'summary' => __('Choose which payment gateways handle each currency.', 'stackless-lite'),
+                'summary' => __('Choose which payment gateways handle each currency and which shows first. Others are removed at checkout.', 'stackless-lite'),
                 'features' => [
                     __('Pick the gateways, and the one shown first, per currency', 'stackless-lite'),
                     __('Unsupported gateways are removed at checkout and rejected on the server', 'stackless-lite'),
@@ -279,10 +296,10 @@ final class ProCatalog
                 'docs' => 'multi-currency/currency-gateways/',
             ],
             'software-licensing' => [
-                'title' => __('Software Licensing', 'stackless-lite'),
+                'title' => __('Software licensing', 'stackless-lite'),
                 'group' => 'access',
                 'icon' => 'key',
-                'summary' => __('Sell plugins and themes with license keys and automatic updates from your own store.', 'stackless-lite'),
+                'summary' => __('Sell plugins and themes with license keys, site activation limits, a license API and automatic updates from your store.', 'stackless-lite'),
                 'features' => [
                     __('License keys per order item or subscription', 'stackless-lite'),
                     __('Site activation limits that customers manage from My Account', 'stackless-lite'),
@@ -292,10 +309,10 @@ final class ProCatalog
                 'docs' => 'software-and-access/software-licensing/',
             ],
             'page-access' => [
-                'title' => __('Page Access', 'stackless-lite'),
+                'title' => __('Page access', 'stackless-lite'),
                 'group' => 'access',
                 'icon' => 'lock',
-                'summary' => __('Unlock chosen pages for customers who buy a product.', 'stackless-lite'),
+                'summary' => __('Unlock chosen pages for customers who buy a product. Subscriptions keep access while active.', 'stackless-lite'),
                 'features' => [
                     __('Published pages show an access notice to everyone else', 'stackless-lite'),
                     __('Private pages stay hidden from everyone except buyers', 'stackless-lite'),
@@ -305,10 +322,10 @@ final class ProCatalog
                 'docs' => 'software-and-access/page-access/',
             ],
             'purchase-rules' => [
-                'title' => __('Purchase Rules', 'stackless-lite'),
+                'title' => __('Purchase rules', 'stackless-lite'),
                 'group' => 'access',
                 'icon' => 'shield-lock',
-                'summary' => __('Choose who can buy a product, and from which countries.', 'stackless-lite'),
+                'summary' => __('Limit who can buy a product by role, tag, earlier purchases or once per customer, and lock products to countries.', 'stackless-lite'),
                 'features' => [
                     __('Limit buyers by role, FluentCRM tag or WP Fusion tag, or to one purchase each', 'stackless-lite'),
                     __('Country lock by visitor location from Cloudflare and other CDN headers', 'stackless-lite'),
@@ -317,11 +334,48 @@ final class ProCatalog
                 ],
                 'docs' => 'software-and-access/purchase-rules/',
             ],
+            'frequently-bought-together' => [
+                'title' => __('Frequently bought together', 'stackless-lite'),
+                'group' => 'catalog',
+                'icon' => 'shopping-cart-plus',
+                'summary' => __('Shows the product with up to 3 companions, a combined total and one button that adds the checked items.', 'stackless-lite'),
+                'features' => [
+                    __('Your picks per product first, then products from paid order history', 'stackless-lite'),
+                    __('An optional set discount that comes off when an item leaves the cart', 'stackless-lite'),
+                    __('Automatic placement on the product page, a block and a shortcode', 'stackless-lite'),
+                ],
+                'docs' => 'catalog/frequently-bought-together/',
+            ],
+            'product-feeds' => [
+                'title' => __('Product feeds', 'stackless-lite'),
+                'group' => 'catalog',
+                'icon' => 'rss',
+                'summary' => __('A Google Merchant Center feed for free listings and Shopping ads, rebuilt when products change, with every product it leaves out and why.', 'stackless-lite'),
+                'features' => [
+                    __('A Google Merchant Center feed for free listings and Shopping ads', 'stackless-lite'),
+                    __('A ChatGPT product feed for shopping in ChatGPT', 'stackless-lite'),
+                    __('Rebuilt when products change, with every product it leaves out and why', 'stackless-lite'),
+                    __('Optional checkout on Google for the products you opt in', 'stackless-lite'),
+                ],
+                'docs' => 'catalog/google-product-feed/',
+            ],
+            'wholesale-pricing' => [
+                'title' => __('Wholesale pricing', 'stackless-lite'),
+                'group' => 'catalog',
+                'icon' => 'building-warehouse',
+                'summary' => __('Role prices and quantity breaks per product, variation, category or store-wide, priced on the server and shown as a tier table.', 'stackless-lite'),
+                'features' => [
+                    __('Role prices and quantity breaks per product, variation or category', 'stackless-lite'),
+                    __('A tier table on the product page', 'stackless-lite'),
+                    __('Works with Hide price until login and Multi-currency checkout', 'stackless-lite'),
+                ],
+                'docs' => 'catalog/wholesale-pricing/',
+            ],
             'product-addons' => [
-                'title' => __('Fields & Paid Add-ons', 'stackless-lite'),
+                'title' => __('Fields & paid add-ons', 'stackless-lite'),
                 'group' => 'store',
                 'icon' => 'puzzle',
-                'summary' => __('Product add-ons with prices, and checkout fields with optional fees.', 'stackless-lite'),
+                'summary' => __('Product add-ons with per-item or one-off prices, and checkout fields with optional fees. Works on both checkouts.', 'stackless-lite'),
                 'features' => [
                     __('Checkbox, dropdown, text and number add-ons', 'stackless-lite'),
                     __('Per-item or one-off add-on prices', 'stackless-lite'),
@@ -330,35 +384,24 @@ final class ProCatalog
                 ],
                 'docs' => 'store-tools/product-addons/',
             ],
-            'frequently-bought-together' => [
-                'title' => __('Frequently Bought Together', 'stackless-lite'),
+            'quick-download' => [
+                'title' => __('Quick Download', 'stackless-lite'),
                 'group' => 'store',
-                'icon' => 'shopping-cart-plus',
-                'summary' => __('The product with up to 3 companions, a combined total and one button that adds the checked items.', 'stackless-lite'),
+                'icon' => 'download',
+                'summary' => __('Free downloadable products download without a cart or checkout, with an optional form first. Listed under Download leads.', 'stackless-lite'),
                 'features' => [
-                    __('Your picks per product first, then products from paid order history', 'stackless-lite'),
-                    __('An optional set discount that comes off when an item leaves the cart', 'stackless-lite'),
-                    __('Automatic placement on the product page, a block and a shortcode', 'stackless-lite'),
+                    __('Ask for name, email or mobile number in a popup or on a download page, with a Skip link', 'stackless-lite'),
+                    __('Short-lived signed links through WooCommerce\'s own file delivery', 'stackless-lite'),
+                    __('A leads screen with CSV export; leads never become customers or orders', 'stackless-lite'),
+                    __('FluentCRM lists, tags and automation triggers, with double opt-in', 'stackless-lite'),
                 ],
-                'docs' => 'catalog/frequently-bought-together/',
-            ],
-            'wholesale-pricing' => [
-                'title' => __('Wholesale Pricing', 'stackless-lite'),
-                'group' => 'store',
-                'icon' => 'building-warehouse',
-                'summary' => __('Prices by customer role and quantity tiers.', 'stackless-lite'),
-                'features' => [
-                    __('Role prices and quantity breaks per product, variation or category', 'stackless-lite'),
-                    __('A tier table on the product page', 'stackless-lite'),
-                    __('Works with Hide Price Until Login and multi-currency', 'stackless-lite'),
-                ],
-                'docs' => 'catalog/wholesale-pricing/',
+                'docs' => 'store-tools/quick-download/',
             ],
             'delivery-slots' => [
-                'title' => __('Delivery & Pickup Slots', 'stackless-lite'),
+                'title' => __('Delivery & pickup slots', 'stackless-lite'),
                 'group' => 'store',
                 'icon' => 'truck-delivery',
-                'summary' => __('Customers pick a delivery or pickup time at checkout.', 'stackless-lite'),
+                'summary' => __('Customers pick a delivery or pickup time at checkout, from weekly windows with capacity, lead time and closed dates.', 'stackless-lite'),
                 'features' => [
                     __('Weekly time windows with a capacity per slot', 'stackless-lite'),
                     __('Lead time and closed dates', 'stackless-lite'),
@@ -369,8 +412,8 @@ final class ProCatalog
             'webhooks-and-rest-api' => [
                 'title' => __('Webhooks and REST API', 'stackless-lite'),
                 'group' => 'admin',
-                'icon' => 'arrows-exchange',
-                'summary' => __('Connect your store to Zapier, Make, n8n or your own code.', 'stackless-lite'),
+                'icon' => 'settings',
+                'summary' => __('Connect Stackless to Zapier, Make, n8n or your own code with subscription and license webhooks and a subscriptions REST API.', 'stackless-lite'),
                 'features' => [
                     __('Subscription and license events in WooCommerce webhooks', 'stackless-lite'),
                     __('A subscriptions REST API that works with WooCommerce REST API keys', 'stackless-lite'),
@@ -380,8 +423,8 @@ final class ProCatalog
             'fluentcrm-sync' => [
                 'title' => __('FluentCRM', 'stackless-lite'),
                 'group' => 'admin',
-                'icon' => 'sparkles',
-                'summary' => __('Connect subscriptions, licenses, invoices and quotes to FluentCRM.', 'stackless-lite'),
+                'icon' => 'settings',
+                'summary' => __('FluentCRM triggers for subscriptions, renewals, licenses, invoices and quotes, plus tags, smart codes and contact profile data.', 'stackless-lite'),
                 'features' => [
                     __('Automation triggers for subscriptions, renewals, licenses, invoices and quotes', 'stackless-lite'),
                     __('Tags and lists that follow subscription status', 'stackless-lite'),
@@ -391,31 +434,51 @@ final class ProCatalog
                 'docs' => '',
             ],
             'ai-agents' => [
-                'title' => __('AI Agents', 'stackless-lite'),
+                'title' => __('AI agents', 'stackless-lite'),
                 'group' => 'admin',
                 'icon' => 'sparkles',
-                'summary' => __('Let Claude, ChatGPT, Cursor and other agents run your store through the free Site Agent plugin.', 'stackless-lite'),
+                'summary' => __('Let AI agents like Claude and ChatGPT run your store through the Site Agent plugin. They ask before anything reaches a customer.', 'stackless-lite'),
                 'features' => [
                     __('Sales reports, orders, invoices, quotes, subscriptions and license keys', 'stackless-lite'),
                     __('Stock alerts, product details and page access', 'stackless-lite'),
                     __('Agents work as a WordPress user you choose', 'stackless-lite'),
                     __('They ask you before anything reaches a customer', 'stackless-lite'),
                 ],
-                'docs' => '',
+                'docs' => 'getting-started/ai-agents/',
             ],
             'woo-redesign' => [
-                'title' => __('Woo Redesign', 'stackless-lite'),
+                'title' => __('Woo redesign', 'stackless-lite'),
                 'group' => 'admin',
                 'icon' => 'palette',
-                'summary' => __('A cleaner WooCommerce admin in the same look as the Stackless screens.', 'stackless-lite'),
+                'summary' => __('A clean, modern look for the WooCommerce admin in the same design as Stackless. Your storefront doesn\'t change.', 'stackless-lite'),
                 'features' => [
                     __('Orders, products, coupons, settings, status and analytics restyled', 'stackless-lite'),
-                    __('Pick the areas, the accent colour and the table density', 'stackless-lite'),
+                    __('Pick the areas, the accent color and the table density', 'stackless-lite'),
                     __('Nothing changes on your storefront', 'stackless-lite'),
                 ],
                 'docs' => '',
             ],
         ];
+    }
+
+    /**
+     * The catalog by group, in group order, each group sorted by title (as the Stackless Dashboard sorts).
+     *
+     * @return array<string,array<string,array{title:string,group:string,icon:string,summary:string,features:string[],docs:string}>>
+     */
+    public static function byGroup(): array
+    {
+        $out = array_fill_keys(array_keys(self::groups()), []);
+        foreach (self::all() as $slug => $module) {
+            $out[$module['group']][$slug] = $module;
+        }
+        foreach ($out as $group => $modules) {
+            uasort($modules, static function (array $a, array $b): int {
+                return strcasecmp($a['title'], $b['title']);
+            });
+            $out[$group] = $modules;
+        }
+        return array_filter($out);
     }
 
     /** @return array{title:string,group:string,icon:string,summary:string,features:string[],docs:string}|null */

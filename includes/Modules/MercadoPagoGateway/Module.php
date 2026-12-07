@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Mercado Pago Checkout Pro for stores in Argentina, Brazil, Chile, Colombia, Mexico, Peru and Uruguay: cards, Pix, boleto, OXXO, Mercado Pago balance and local methods, in the account’s own currency. Each payment is read back from Mercado Pago before the order is marked paid, cash and bank payments hold the order until they clear, refunds go back through Mercado Pago, and signed webhooks bring in refunds and chargebacks.', 'stackless-lite');
+        return __('Mercado Pago Checkout Pro for Latin America: cards, Pix, boleto, OXXO and local methods. Refunds and chargebacks sync.', 'stackless-lite');
     }
 
     public function group(): string

@@ -27,7 +27,7 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Stock Urgency Labels', 'stackless-lite');
+        return __('Stock urgency labels', 'stackless-lite');
     }
 
     public function description(): string

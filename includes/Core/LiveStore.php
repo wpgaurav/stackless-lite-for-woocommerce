@@ -392,21 +392,32 @@ final class LiveStore
             $why = __('A filter on stackless_live_store marks this site as a copy.', 'stackless-lite');
         }
 
-        echo '<div class="notice notice-warning"><p><strong>' . esc_html__('Stackless paused automatic billing on this site.', 'stackless-lite') . '</strong></p>';
-        echo '<p>' . esc_html($why) . ' ' . esc_html__('Saved payment methods are not charged, payments are not retried, dunning does not run and customers are not emailed here. Held renewals and reminders run as soon as this site is confirmed as the live store.', 'stackless-lite') . '</p>';
-        if ($state === self::STATE_FORCED_COPY) {
-            echo '</div>';
+        $title = esc_html__('Stackless paused automatic billing on this site.', 'stackless-lite');
+        $body = '<p>' . esc_html($why) . ' ' . esc_html__('Saved payment methods are not charged, payments are not retried, dunning does not run and customers are not emailed here. Held renewals and reminders run as soon as this site is confirmed as the live store.', 'stackless-lite') . '</p>';
+        if ($state !== self::STATE_FORCED_COPY) {
+            $body .= '<p>' . esc_html__('If this is the live store, for example after moving it to a new domain, confirm it. Hosts can set STACKLESS_LIVE_STORE in wp-config.php instead.', 'stackless-lite') . '</p>';
+            $body .= '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><p>';
+            $body .= '<input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '">';
+            $body .= wp_nonce_field(self::ACTION, '_wpnonce', true, false);
+            $body .= '<button type="submit" name="do" value="approve" class="button button-primary" onclick="return confirm(\'' . esc_js(__('Customers with saved payment methods will be charged from this site. Confirm this is the live store?', 'stackless-lite')) . '\');">' . esc_html__('This is the live store', 'stackless-lite') . '</button> ';
+            if (!$dismissed) {
+                $body .= '<button type="submit" name="do" value="dismiss" class="button">' . esc_html__('Keep paused and hide this notice', 'stackless-lite') . '</button>';
+            }
+            $body .= '</p></form>';
+        }
+        // In full on the Dashboard, Billing health and outside Stackless. Other Stackless screens get
+        // one line with the details folded away, so their own content starts near the top.
+        if (self::compactNotice($page)) {
+            echo '<div class="notice notice-warning stackless-live-notice is-compact"><details><summary><strong>' . $title . '</strong> <span class="stackless-live-notice__more">' . esc_html__('Details', 'stackless-lite') . '</span></summary>' . $body . '</details></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped while built.
             return;
         }
-        echo '<p>' . esc_html__('If this is the live store, for example after moving it to a new domain, confirm it. Hosts can set STACKLESS_LIVE_STORE in wp-config.php instead.', 'stackless-lite') . '</p>';
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><p>';
-        echo '<input type="hidden" name="action" value="' . esc_attr(self::ACTION) . '">';
-        wp_nonce_field(self::ACTION);
-        echo '<button type="submit" name="do" value="approve" class="button button-primary" onclick="return confirm(\'' . esc_js(__('Customers with saved payment methods will be charged from this site. Confirm this is the live store?', 'stackless-lite')) . '\');">' . esc_html__('This is the live store', 'stackless-lite') . '</button> ';
-        if (!$dismissed) {
-            echo '<button type="submit" name="do" value="dismiss" class="button">' . esc_html__('Keep paused and hide this notice', 'stackless-lite') . '</button>';
-        }
-        echo '</p></form></div>';
+        echo '<div class="notice notice-warning stackless-live-notice"><p><strong>' . $title . '</strong></p>' . $body . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped while built.
+    }
+
+    /** Whether the paused-store notice folds to one line on this admin page (?page=). */
+    public static function compactNotice(string $page): bool
+    {
+        return strpos($page, 'stackless') === 0 && !in_array($page, ['stackless', 'stackless-billing-health'], true);
     }
 
     public static function handleAdminAction(): void

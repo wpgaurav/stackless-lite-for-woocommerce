@@ -27,12 +27,12 @@ class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Service Products', 'stackless-lite');
+        return __('Service products', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Mark products as services: no shipping, plus after-payment instructions and an optional booking or intake link on the thank-you page, emails and the customer account.', 'stackless-lite');
+        return __('Mark products as services: no shipping, plus after-payment instructions and an optional booking link.', 'stackless-lite');
     }
 
     public function group(): string

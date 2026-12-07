@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Creem as a merchant of record for software and digital products: hosted checkout with sales tax and VAT handled for you, one-time orders in US dollars or euros, and single-product subscriptions with free trials that Creem renews. Payments, renewals, failed renewals, refunds and cancellations sync both ways through signed webhooks, which are set up for you.', 'stackless-lite');
+        return __('Creem as merchant of record for software and digital products: hosted checkout, tax handled, and subscriptions Creem renews.', 'stackless-lite');
     }
 
     public function group(): string

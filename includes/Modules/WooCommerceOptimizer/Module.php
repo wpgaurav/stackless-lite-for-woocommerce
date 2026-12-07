@@ -23,12 +23,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('WooCommerce Optimizer', 'stackless-lite');
+        return __('WooCommerce optimizer', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Load WooCommerce scripts and styles only where they are used, stop cart and checkout prefetching, defer store scripts and keep sessions and logs lean.', 'stackless-lite');
+        return __('Load WooCommerce scripts only where they are used, stop cart prefetching, defer store scripts and keep sessions lean.', 'stackless-lite');
     }
 
     public function group(): string

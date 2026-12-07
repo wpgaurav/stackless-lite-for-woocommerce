@@ -14,6 +14,43 @@ final class Batch
 
     public const STATUSES = ['pending', 'confirmed', 'notified', 'failed', 'unsubscribed'];
 
+    /** Days a finished alert (emailed, failed or unsubscribed) is kept before cleanup removes it. */
+    public const RETENTION_DAYS = 30;
+
+    /** Rows deleted per cleanup run; a full run queues the next one. */
+    public const PURGE_BATCH = 500;
+
+    /**
+     * Retention in whole days, at least one, from a filtered value.
+     *
+     * @param mixed $days
+     */
+    public static function retentionDays($days): int
+    {
+        return is_numeric($days) ? max(1, (int) $days) : self::RETENTION_DAYS;
+    }
+
+    /**
+     * UTC cutoffs for cleanup: unconfirmed sign-ups created before `pending` have expired,
+     * finished alerts last updated before `finished` are past retention. Confirmed alerts
+     * still waiting for stock are never removed.
+     *
+     * @return array{pending: string, finished: string}
+     */
+    public static function purgeCutoffs(int $now, int $retention_days, int $ttl = self::PENDING_TTL): array
+    {
+        return [
+            'pending' => gmdate('Y-m-d H:i:s', $now - $ttl),
+            'finished' => gmdate('Y-m-d H:i:s', $now - max(1, $retention_days) * 86400),
+        ];
+    }
+
+    /** Whether a cleanup run deleted a full batch, so more rows may be waiting. */
+    public static function purgeContinues(int $deleted, int $batch = self::PURGE_BATCH): bool
+    {
+        return $deleted >= $batch;
+    }
+
     /** Stock statuses that mean customers can buy again. */
     public static function isAvailable(string $stock_status, bool $include_backorder = false): bool
     {

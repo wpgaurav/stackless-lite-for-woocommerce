@@ -23,7 +23,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Take cards, wallets and local payment methods on Airwallex’s hosted payment page, save cards, and renew subscriptions automatically. Refunds, disputes and payment updates sync from Airwallex.', 'stackless-lite');
+        return __('Cards, wallets and local methods on Airwallex\'s hosted page, saved cards and automatic renewals. Refunds and disputes sync.', 'stackless-lite');
     }
 
     public function group(): string

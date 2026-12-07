@@ -63,8 +63,12 @@ final class AdminScreen
         $counts = $this->repo->statusCounts();
         $report = $this->repo->report($search, $status, $page, self::PER_PAGE);
 
-        echo '<div class="wrap stackless-stock-alerts"><h1 class="wp-heading-inline">' . esc_html__('Back-in-stock alerts', 'stackless-lite') . '</h1> ' . wp_kses_post(\Stackless\Admin\Documentation::link('back_in_stock', '', 'page-title-action')) . '<hr class="wp-header-end">';
-        echo '<p class="stackless-stock-intro">' . esc_html__('Confirmed demand, notification progress and mail failures for each product or variation. Alert emails are separate from marketing lists.', 'stackless-lite') . '</p>';
+        \Stackless\Admin\UI::open('stackless-stock-alerts');
+        \Stackless\Admin\UI::header([
+            'title' => __('Stock alerts', 'stackless-lite'),
+            'description' => __('Confirmed demand, notification progress and mail failures for each product or variation. Alert emails are separate from marketing lists.', 'stackless-lite'),
+            'module' => 'back_in_stock',
+        ]);
         if ($queued !== null) {
             /* translators: %d: number of products */
             echo \Stackless\Admin\Toast::notice(sprintf(_n('Queued availability emails for %d product.', 'Queued availability emails for %d products.', $queued, 'stackless-lite'), $queued)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Toast::notice().
@@ -78,16 +82,28 @@ final class AdminScreen
             [$labels['notified'], $counts['notified'], __('Accepted by the mail server', 'stackless-lite')],
             [$labels['failed'], $counts['failed'], __('Customers can sign up again', 'stackless-lite')],
         ];
-        echo '<dl class="stackless-stock-metrics">';
+        $check = '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="stackless_back_in_stock_run">'
+            . wp_nonce_field('stackless_back_in_stock_run', '_wpnonce', true, false);
+        if (array_sum($counts) === 0 && $search === '' && $status === 'all') {
+            // No sign-ups yet: the empty state with the availability check, not tiles, filters and an empty table.
+            echo \Stackless\Admin\UI::emptyState( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UI::emptyState() and above.
+                __('No sign-ups yet', 'stackless-lite'),
+                __('Out-of-stock products and variations show a "Notify me" form. Sign-ups, confirmations and sent emails are counted here.', 'stackless-lite'),
+                null,
+                'back_in_stock',
+                $check . '<button class="button button-primary" type="submit">' . esc_html__('Check products in stock now', 'stackless-lite') . '</button></form>'
+            );
+            \Stackless\Admin\UI::close();
+            return;
+        }
+        echo '<dl class="stackless-stock-metrics stackless-stats">';
         foreach ($metrics as $metric) {
             echo '<div><dt>' . esc_html($metric[0]) . '</dt><dd>' . esc_html(number_format_i18n((int) $metric[1])) . '</dd><p>' . esc_html($metric[2]) . '</p></div>';
         }
         echo '</dl>';
 
         echo '<div class="stackless-stock-run"><div><h2>' . esc_html__('Availability check', 'stackless-lite') . '</h2><p>' . esc_html__('Stock changes queue emails automatically. Run a check after a bulk inventory import.', 'stackless-lite') . '</p></div>';
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="stackless_back_in_stock_run">';
-        wp_nonce_field('stackless_back_in_stock_run');
-        echo '<button class="button" type="submit">' . esc_html__('Check products in stock now', 'stackless-lite') . '</button></form></div>';
+        echo $check . '<button class="button" type="submit">' . esc_html__('Check products in stock now', 'stackless-lite') . '</button></form></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 
         echo '<form method="get" class="stackless-stock-filters"><input type="hidden" name="page" value="' . esc_attr(self::SLUG) . '">';
         echo '<label><span class="screen-reader-text">' . esc_html__('Search', 'stackless-lite') . '</span><input type="search" name="s" value="' . esc_attr($search) . '" placeholder="' . esc_attr__('Product, SKU or email', 'stackless-lite') . '"></label> ';
@@ -102,7 +118,7 @@ final class AdminScreen
         echo '</form>';
 
         $columns = ['pending', 'confirmed', 'notified', 'failed', 'unsubscribed'];
-        echo '<div class="stackless-stock-table-wrap"><table class="widefat striped"><thead><tr><th scope="col">' . esc_html__('Product', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Stock', 'stackless-lite') . '</th>';
+        echo '<div class="stackless-table-scroll stackless-stock-table-wrap"><table class="widefat striped"><thead><tr><th scope="col">' . esc_html__('Product', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Stock', 'stackless-lite') . '</th>';
         foreach ($columns as $key) {
             echo '<th scope="col" class="num">' . esc_html($labels[$key]) . '</th>';
         }

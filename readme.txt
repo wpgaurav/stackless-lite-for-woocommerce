@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.3
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,16 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.4.0 =
+* New: German, Spanish, French and Italian translations, including the block editor strings.
+* Improved: the Stackless cards on the Dashboard use the same names, short descriptions, groups and card layout as Stackless, and each module's details page has one Upgrade button and a Documentation link. Product feeds is listed too.
+* New: PayPal disputes. An inquiry, claim or chargeback shows on the order with its reason, amount and response deadline, with Refund customer and Accept dispute while PayPal waits for you. A staging copy never accepts.
+* New: Back-in-stock alerts removes unconfirmed sign-ups after seven days and emailed, failed or unsubscribed alerts after 30. Confirmed alerts waiting for stock are kept.
+* Improved: every Stackless screen shares one header with a Documentation link beside the title and one highlighted action, and empty lists show one card instead of empty tables and filters.
+* Improved: on a phone no Stackless screen scrolls sideways, and Settings folds its module list into one row above the form.
+* Fixed: Stripe confirms a webhook only after its result is saved, so Stripe retries anything that wasn't recorded.
+* Fixed: after an update, browsers and caching proxies could keep serving the previous version's styles and scripts. Each file link now changes whenever its file does.
 
 = 2.3.0 =
 * Improved: product editor help. Each section has a "?" button that opens a short explanation and its documentation links, in place of rows of links.

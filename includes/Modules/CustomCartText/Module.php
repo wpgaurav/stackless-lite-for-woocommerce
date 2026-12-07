@@ -23,7 +23,7 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Custom Add to Cart Text', 'stackless-lite');
+        return __('Custom add to cart text', 'stackless-lite');
     }
 
     public function description(): string

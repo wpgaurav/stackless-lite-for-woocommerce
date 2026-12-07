@@ -24,7 +24,7 @@ class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Saved Carts & Order Again', 'stackless-lite');
+        return __('Saved carts & order again', 'stackless-lite');
     }
 
     public function description(): string

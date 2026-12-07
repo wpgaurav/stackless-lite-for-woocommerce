@@ -61,6 +61,9 @@ final class Ajax
             if (!is_user_logged_in()) {
                 self::respond(new \WP_Error('stackless_paypal_login', __('Log in to save a PayPal account.', 'stackless-lite')));
             }
+            if (!$gateway->savesAccounts()) {
+                self::respond(new \WP_Error('stackless_paypal_no_vault', __('PayPal can’t save accounts on this store right now. Try again later.', 'stackless-lite')));
+            }
             $url = wc_get_endpoint_url('add-payment-method', '', wc_get_page_permalink('myaccount'));
             $result = $payments->createSetupToken($url, $url);
         } else {

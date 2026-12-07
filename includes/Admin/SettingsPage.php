@@ -14,7 +14,10 @@ defined('ABSPATH') || exit;
  *  Stackless → Dashboard   module cards with instant on/off switches, search and filters
  *            → (module screens: Subscriptions, Invoices, Licenses… register under PARENT)
  *            → Settings    grouped sidebar of enabled modules, WooCommerce-native fields
+ *            → Emails      every WooCommerce email Stackless adds, linked to its WooCommerce settings
  *            → License     plugin license + updates
+ *
+ * Shared screen parts (header, empty state, menu order) live in UI.
  */
 final class SettingsPage
 {
@@ -22,12 +25,19 @@ final class SettingsPage
     public const PARENT = 'stackless';
     public const SLUG = self::PARENT;
     public const SETTINGS = 'stackless-settings';
-    public const LICENSE = 'stackless-license';
+    public const EMAILS = 'stackless-emails';
+    /** Its own slug: the Stackless theme's Appearance screen owns "stackless-license". */
+    public const LICENSE = 'stackless-woo-license';
+    /** The License page's slug before 2.3.x; old links land on LICENSE unless another screen claims it. */
+    private const LEGACY_LICENSE = 'stackless-license';
     public const CAP = 'manage_woocommerce';
     private const LICENSE_MODULE = 'plugin_license';
 
     /** @var ModuleRegistry */
     private $modules;
+
+    /** @var bool Whether this request registered the hidden page for the old License slug. */
+    private $legacyLicensePage = false;
 
     /** @var string[] */
     private $hooks = [];
@@ -55,11 +65,13 @@ final class SettingsPage
         add_action('admin_menu', [$this, 'menuTop'], 9);
         add_action('admin_menu', [$this, 'menuBottom'], 99);
         add_action('admin_init', [$this, 'legacyRedirect'], 1);
+        add_action('admin_menu', [$this, 'legacyLicensePage'], 1000);
         add_action('admin_init', [$this, 'save']);
         add_action('admin_enqueue_scripts', [$this, 'assets']);
         add_action('wp_ajax_stackless_toggle_module', [$this, 'ajaxToggle']);
         Toast::register();
         Documentation::register();
+        UI::register();
         add_filter('woocommerce_screen_ids', [$this, 'screenIds']);
         add_filter('plugin_action_links_' . plugin_basename(STACKLESS_PLUGIN_FILE), function ($links) {
             array_unshift($links, '<a href="' . esc_url(self::url()) . '">' . esc_html__('Modules', 'stackless-lite') . '</a>');
@@ -94,6 +106,7 @@ final class SettingsPage
     public function menuBottom(): void
     {
         $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Stackless settings', 'stackless-lite'), __('Settings', 'stackless-lite'), self::CAP, self::SETTINGS, [$this, 'renderSettings']);
+        $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Emails', 'stackless-lite'), __('Emails', 'stackless-lite'), self::CAP, self::EMAILS, [$this, 'renderEmails']);
         if ($this->modules->get(self::LICENSE_MODULE)) {
             $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Stackless license', 'stackless-lite'), __('License', 'stackless-lite'), self::CAP, self::LICENSE, [$this, 'renderLicense']);
         }
@@ -113,10 +126,36 @@ final class SettingsPage
         return array_values(array_unique(array_merge($ids, $hooks)));
     }
 
-    /** Old WooCommerce → Stackless URLs (?page=stackless&tab=id) keep working. */
+    /**
+     * Keeps old ?page=stackless-license links working when no other screen uses that slug. The
+     * Stackless theme's license screen (Appearance) has the same slug; when it is there, the slug
+     * stays the theme's. Otherwise a hidden page claims it, so WordPress lets the request reach
+     * admin_init, where legacyRedirect() sends it to the License page.
+     */
+    public function legacyLicensePage(): void
+    {
+        global $_registered_pages;
+        if (!$this->modules->get(self::LICENSE_MODULE) || class_exists('Stackless_Theme_License', false)) {
+            return;
+        }
+        foreach (array_keys((array) $_registered_pages) as $hook) {
+            if (substr((string) $hook, -strlen('_page_' . self::LEGACY_LICENSE)) === '_page_' . self::LEGACY_LICENSE) {
+                return;
+            }
+        }
+        add_submenu_page('', __('Stackless license', 'stackless-lite'), '', self::CAP, self::LEGACY_LICENSE, [$this, 'renderLicense']);
+        $this->legacyLicensePage = true;
+    }
+
+    /** Old WooCommerce → Stackless URLs (?page=stackless&tab=id) and the old License slug keep working. */
     public function legacyRedirect(): void
     {
         // phpcs:disable WordPress.Security.NonceVerification
+        if ($this->legacyLicensePage && isset($_GET['page']) && $_GET['page'] === self::LEGACY_LICENSE && current_user_can(self::CAP)) {
+            $extra = array_diff_key(wp_unslash($_GET), ['page' => 1]);
+            wp_safe_redirect(add_query_arg(array_merge(['page' => self::LICENSE], array_map('sanitize_text_field', array_filter($extra, 'is_scalar'))), admin_url('admin.php')));
+            exit;
+        }
         if (!isset($_GET['page'], $_GET['tab']) || $_GET['page'] !== self::PARENT || !current_user_can(self::CAP)) {
             return;
         }
@@ -127,13 +166,16 @@ final class SettingsPage
         exit;
     }
 
+    /** The shared admin CSS/JS on every Stackless screen; WooCommerce's select and tooltip assets on ours. */
     public function assets(string $hook): void
     {
-        if (!in_array($hook, $this->hooks, true)) {
+        if (!in_array($hook, $this->hooks, true) && !UI::isScreen()) {
             return;
         }
-        wp_enqueue_style('woocommerce_admin_styles');
-        wp_enqueue_script('wc-enhanced-select');
+        if (in_array($hook, $this->hooks, true)) {
+            wp_enqueue_style('woocommerce_admin_styles');
+            wp_enqueue_script('wc-enhanced-select');
+        }
         wp_enqueue_style('stackless-admin', STACKLESS_PLUGIN_URL . 'assets/css/admin.css', [], STACKLESS_VERSION);
         wp_enqueue_script('stackless-admin', STACKLESS_PLUGIN_URL . 'assets/js/admin.js', [], STACKLESS_VERSION, true);
         wp_localize_script('stackless-admin', 'stacklessAdmin', [
@@ -149,6 +191,7 @@ final class SettingsPage
                 'turnedOff' => __('%s is off.', 'stackless-lite'),
                 /* translators: 1: enabled count, 2: total */
                 'count' => __('%1$d of %2$d on', 'stackless-lite'),
+                'copied' => __('Copied', 'stackless-lite'),
             ],
         ]);
     }
@@ -240,45 +283,9 @@ final class SettingsPage
         return array_filter($out);
     }
 
-    private function header(string $title, string $subtitle = ''): void
+    private function header(string $title, string $subtitle = '', string $docs = ''): void
     {
-        echo '<div class="stackless-header">';
-        echo '<span class="stackless-header__logo">' . Icons::svg('stackless', 26) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput -- local SVG
-        echo '<div><h1 class="stackless-header__title">' . esc_html($title) . '</h1>';
-        if ($subtitle !== '') {
-            echo '<p class="stackless-header__sub">' . esc_html($subtitle) . '</p>';
-        }
-        echo '</div>';
-        echo '<nav class="stackless-header__nav">';
-        $current = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-        $links = [
-            self::PARENT => ['layout-dashboard', __('Dashboard', 'stackless-lite'), self::url()],
-            self::SETTINGS => ['settings', __('Settings', 'stackless-lite'), admin_url('admin.php?page=' . self::SETTINGS)],
-        ];
-        if ($this->modules->get(self::LICENSE_MODULE)) {
-            $links[self::LICENSE] = ['license', __('License', 'stackless-lite'), admin_url('admin.php?page=' . self::LICENSE)];
-        }
-        foreach ($links as $page => $link) {
-            printf(
-                '<a href="%s" class="stackless-header__link%s"%s>%s<span>%s</span></a>',
-                esc_url($link[2]),
-                $current === $page ? ' is-current' : '',
-                $current === $page ? ' aria-current="page"' : '',
-                Icons::svg($link[0], 18), // phpcs:ignore WordPress.Security.EscapeOutput
-                esc_html($link[1])
-            );
-        }
-        /** Extra header links after Dashboard/Settings/License (echo `.stackless-header__link` anchors). */
-        do_action('stackless_admin_header_nav', $current);
-        $docsKey = $current === self::LICENSE ? 'plugin_license' : ($current === self::PARENT ? 'dashboard' : '');
-        printf(
-            '<a href="%s" class="stackless-header__link" target="_blank" rel="noopener noreferrer">%s<span>%s</span><span class="screen-reader-text"> %s</span></a>',
-            esc_url(Documentation::url($docsKey)),
-            Icons::svg('book', 18), // phpcs:ignore WordPress.Security.EscapeOutput
-            esc_html__('Docs', 'stackless-lite'),
-            esc_html__('(opens in a new tab)', 'stackless-lite')
-        );
-        echo '</nav></div>';
+        UI::header(['title' => $title, 'description' => $subtitle, 'docs' => $docs]);
     }
 
     private function notices(): void
@@ -303,9 +310,8 @@ final class SettingsPage
         $this->maybeFlush();
         $all = $this->modules->all();
         $enabled = count($this->modules->enabledIds());
-        echo '<div class="wrap stackless-admin stackless-dashboard">';
-        $this->header(__('Stackless', 'stackless-lite'), __('You don\'t need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code.', 'stackless-lite'));
-        echo '<hr class="wp-header-end">';
+        echo '<div class="wrap stackless-admin stackless-screen stackless-dashboard">';
+        $this->header(__('Stackless', 'stackless-lite'), __('You don\'t need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code.', 'stackless-lite'), 'dashboard');
         $this->notices();
 
         echo '<div class="stackless-toolbar">';
@@ -367,8 +373,18 @@ final class SettingsPage
             echo '<span class="stackless-card__blocked">' . Icons::svg('info-circle', 16) . esc_html($blocked) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
         }
         echo Documentation::link($id, __('Docs', 'stackless-lite'), 'stackless-card__docs'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
+        $screen = UI::screenUrl($id);
+        if ($screen !== '') {
+            // Shown while the module is on (its screen exists only then); admin.js toggles it with the switch.
+            printf(
+                '<a class="stackless-card__link stackless-card__link--open"%s href="%s">%s</a>',
+                $on ? '' : ' hidden',
+                esc_url($screen),
+                esc_html__('Open', 'stackless-lite')
+            );
+        }
         printf(
-            '<a class="stackless-card__link"%s href="%s">%s%s</a>',
+            '<a class="stackless-card__link stackless-card__link--settings"%s href="%s">%s%s</a>',
             $settings === '' ? ' hidden' : '',
             esc_url($settings ?: self::url($id)),
             esc_html__('Settings', 'stackless-lite'),
@@ -404,19 +420,19 @@ final class SettingsPage
             }
         }
 
-        echo '<div class="wrap stackless-admin stackless-settings">';
-        $this->header(__('Settings', 'stackless-lite'), __('Configure the modules you have switched on.', 'stackless-lite'));
-        echo '<hr class="wp-header-end">';
+        echo '<div class="wrap stackless-admin stackless-screen stackless-settings">';
+        $this->header(__('Settings', 'stackless-lite'), __('Configure the modules you have switched on.', 'stackless-lite'), 'dashboard');
         $this->notices();
 
         if (!$configurable && !$view && !$extraSidebar) {
-            echo '<div class="stackless-panel stackless-panel--empty"><p>' . esc_html__('Switch on a module from the Dashboard to configure it here.', 'stackless-lite') . '</p>';
-            echo '<a class="button button-primary" href="' . esc_url(self::url()) . '">' . esc_html__('Open Dashboard', 'stackless-lite') . '</a></div></div>';
+            echo $this->noSettings() . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UI::emptyState().
             return;
         }
 
         echo '<div class="stackless-layout">';
-        echo '<nav class="stackless-sidebar" aria-label="' . esc_attr__('Modules', 'stackless-lite') . '">';
+        // The module list prints twice: a sidebar on wide screens and, under 782px, one folded
+        // "Modules: current" disclosure above the form (CSS picks one), so phones see the form first.
+        ob_start();
         foreach ($configurable as $group => $mods) {
             echo '<p class="stackless-sidebar__group">' . esc_html($this->groups()[$group] ?? ucfirst($group)) . '</p><ul>';
             foreach ($mods as $id => $module) {
@@ -434,20 +450,33 @@ final class SettingsPage
         }
         /** Extra sidebar groups after the module groups (same `.stackless-sidebar__*` markup). */
         do_action('stackless_settings_sidebar', $view !== null);
-        echo '</nav>';
+        $sidebar = (string) ob_get_clean();
+        echo '<nav class="stackless-sidebar" aria-label="' . esc_attr__('Modules', 'stackless-lite') . '">' . $sidebar . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+        echo '<details class="stackless-sidebar-compact"><summary><span class="stackless-sidebar-compact__label">' . esc_html__('Modules', 'stackless-lite') . '</span>'
+            . ($current ? '<span class="stackless-sidebar-compact__current">' . esc_html($current->title()) . '</span>' : '')
+            . '</summary><nav aria-label="' . esc_attr__('Modules', 'stackless-lite') . '">' . $sidebar . '</nav></details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 
         echo '<div class="stackless-main">';
         if ($view) {
             call_user_func($view);
         } elseif (!$configurable) {
-            echo '<div class="stackless-panel stackless-panel--empty"><p>' . esc_html__('Switch on a module from the Dashboard to configure it here.', 'stackless-lite') . '</p>';
-            echo '<a class="button button-primary" href="' . esc_url(self::url()) . '">' . esc_html__('Open Dashboard', 'stackless-lite') . '</a></div>';
+            echo $this->noSettings(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UI::emptyState().
         } elseif (!$current) {
             echo '<div class="stackless-panel"><p>' . esc_html__('That module is switched off or has no settings.', 'stackless-lite') . '</p></div>';
         } else {
             $this->moduleForm($current);
         }
         echo '</div></div></div>';
+    }
+
+    private function noSettings(): string
+    {
+        return UI::emptyState(
+            __('No module settings yet', 'stackless-lite'),
+            __('Switch on a module from the Dashboard to configure it here.', 'stackless-lite'),
+            [__('Open Dashboard', 'stackless-lite'), self::url()],
+            'dashboard'
+        );
     }
 
     private function moduleForm(Module $module): void
@@ -480,16 +509,92 @@ final class SettingsPage
     public function renderLicense(): void
     {
         $module = $this->modules->get(self::LICENSE_MODULE);
-        echo '<div class="wrap stackless-admin stackless-license">';
-        $this->header(__('License', 'stackless-lite'), __('Activate your license for automatic updates and support. Every feature works without it.', 'stackless-lite'));
-        echo '<hr class="wp-header-end">';
-        $this->notices();
-        echo '<div class="stackless-narrow">';
-        if ($module && $this->modules->isEnabled(self::LICENSE_MODULE) && $module->settingsFields()) {
-            $this->moduleForm($module);
-        } else {
-            echo '<div class="stackless-panel"><p>' . esc_html__('Turn on the License & Updates module on the Dashboard to manage your license.', 'stackless-lite') . '</p></div>';
+        echo '<div class="wrap stackless-admin stackless-screen stackless-license">';
+        $this->header(__('License', 'stackless-lite'), __('Activate your license for automatic updates and support. Every feature works without it.', 'stackless-lite'), 'plugin_license');
+        $active = $module && $this->modules->isEnabled(self::LICENSE_MODULE);
+        // The license screen shows its own result notices; skip "Settings saved." when one is waiting.
+        if (!($active && method_exists($module, 'hasFlash') && $module->hasFlash())) {
+            $this->notices();
         }
-        echo '</div></div>';
+        if ($active && method_exists($module, 'renderScreen')) {
+            $module->renderScreen();
+        } elseif ($active && $module->settingsFields()) {
+            echo '<div class="stackless-narrow">';
+            $this->moduleForm($module);
+            echo '</div>';
+        } else {
+            echo '<div class="stackless-narrow"><div class="stackless-panel"><p>' . esc_html__('Turn on the License & Updates module on the Dashboard to manage your license.', 'stackless-lite') . '</p></div></div>';
+        }
+        echo '</div>';
+    }
+
+    /* ------------------------------ Emails ---------------------------- */
+
+    /**
+     * Every WooCommerce email Stackless adds (WC_Email classes in the Stackless namespace).
+     *
+     * @param array<string,object> $emails WC()->mailer()->get_emails(): key => email.
+     * @return array<string,\WC_Email> key => email, in the order WooCommerce lists them
+     */
+    public static function stacklessEmails(array $emails): array
+    {
+        $out = [];
+        foreach ($emails as $key => $email) {
+            if ($email instanceof \WC_Email && strpos(get_class($email), 'Stackless\\') === 0) {
+                $out[(string) $key] = $email;
+            }
+        }
+        return $out;
+    }
+
+    /** WooCommerce → Settings → Emails → this email. */
+    public static function emailSettingsUrl(string $key): string
+    {
+        return add_query_arg(['page' => 'wc-settings', 'tab' => 'email', 'section' => strtolower($key)], admin_url('admin.php'));
+    }
+
+    /** Title of the module an email class belongs to (by namespace), '' when unknown. */
+    private function emailModule(object $email): string
+    {
+        $class = get_class($email);
+        foreach ($this->modules->all() as $module) {
+            $namespace = substr(get_class($module), 0, (int) strrpos(get_class($module), '\\') + 1);
+            if ($namespace !== '' && strpos($class, $namespace) === 0) {
+                return $module->title();
+            }
+        }
+        return '';
+    }
+
+    public function renderEmails(): void
+    {
+        $emails = function_exists('WC') && WC() ? self::stacklessEmails((array) WC()->mailer()->get_emails()) : [];
+        echo '<div class="wrap stackless-admin stackless-screen stackless-emails">';
+        $this->header(__('Emails', 'stackless-lite'), __('Every email the modules you switched on can send. Each one is managed in WooCommerce\'s email settings.', 'stackless-lite'), 'dashboard');
+        $this->notices();
+        if (!$emails) {
+            echo UI::emptyState( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UI::emptyState().
+                __('No Stackless emails yet', 'stackless-lite'),
+                __('Switch on a module that sends email, such as Subscriptions, Software licensing, Invoices or Quotes, to see its emails here.', 'stackless-lite'),
+                [__('Open Dashboard', 'stackless-lite'), self::url()]
+            );
+            echo '</div>';
+            return;
+        }
+        echo '<div class="stackless-table-scroll"><table class="widefat striped stackless-table"><thead><tr>';
+        echo '<th scope="col">' . esc_html__('Email', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Module', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Recipient', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Status', 'stackless-lite') . '</th><th scope="col"><span class="screen-reader-text">' . esc_html__('Actions', 'stackless-lite') . '</span></th>';
+        echo '</tr></thead><tbody>';
+        foreach ($emails as $key => $email) {
+            $url = self::emailSettingsUrl($key);
+            $recipient = $email->is_customer_email() ? __('Customer', 'stackless-lite') : (string) $email->get_recipient();
+            echo '<tr>';
+            echo '<td><a href="' . esc_url($url) . '"><strong>' . esc_html((string) $email->get_title()) . '</strong></a><br><span class="description">' . esc_html(wp_strip_all_tags((string) $email->get_description())) . '</span></td>';
+            echo '<td>' . esc_html($this->emailModule($email)) . '</td>';
+            echo '<td>' . esc_html($recipient !== '' ? $recipient : (string) get_option('admin_email')) . '</td>';
+            echo '<td>' . ($email->is_enabled() ? '<span class="stackless-badge stackless-badge--on">' . esc_html__('On', 'stackless-lite') . '</span>' : '<span class="stackless-badge">' . esc_html__('Off', 'stackless-lite') . '</span>') . '</td>';
+            echo '<td><a class="button" href="' . esc_url($url) . '">' . esc_html__('Manage', 'stackless-lite') . '</a></td>';
+            echo '</tr>';
+        }
+        echo '</tbody></table></div></div>';
     }
 }

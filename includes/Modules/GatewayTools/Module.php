@@ -21,12 +21,12 @@ final class Module extends BaseModule
 
     public function title(): string
     {
-        return __('Payment Gateway Tools', 'stackless-lite');
+        return __('Payment gateway tools', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Duplicate the Polar, Paddle, Dodo Payments and Creem gateways to take payments with a second account, each copy with its own keys, webhook URL, badge and orders. Marks every gateway Stackless adds with a Stackless label in WooCommerce’s payment settings and order screens.', 'stackless-lite');
+        return __('Run a second Polar, Paddle, Dodo Payments or Creem account as a copy of the gateway, and label every Stackless gateway.', 'stackless-lite');
     }
 
     public function group(): string

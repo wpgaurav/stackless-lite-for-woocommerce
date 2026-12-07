@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for WooCommerce 2.3.0\n"
+"Project-Id-Version: Stackless Lite for WooCommerce 2.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T05:33:45+00:00\n"
+"POT-Creation-Date: 2026-12-07T16:48:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-lite\n"
@@ -40,6 +40,9 @@ msgid "https://gauravtiwari.org"
 msgstr ""
 
 #: includes/Admin/Documentation.php:71
+#: includes/Admin/UI.php:287
+#: includes/Admin/UI.php:395
+#: includes/Lite/Upgrade.php:174
 #: includes/Modules/ProductEnhancements/Fields.php:53
 msgid "Documentation"
 msgstr ""
@@ -56,6 +59,7 @@ msgstr ""
 
 #: includes/Admin/Documentation.php:168
 #: includes/Modules/BuyLinks/Admin.php:58
+#: includes/Modules/BuyLinks/Module.php:25
 #: includes/Modules/BuyLinks/Module.php:48
 msgid "Buy links"
 msgstr ""
@@ -65,6 +69,7 @@ msgid "A link that fills the cart with this product and opens checkout, with an 
 msgstr ""
 
 #: includes/Admin/Documentation.php:169
+#: includes/Modules/HidePriceUntilLogin/Module.php:39
 #: includes/Modules/HidePriceUntilLogin/Module.php:605
 msgid "Hide price until login"
 msgstr ""
@@ -111,8 +116,8 @@ msgid "Renames the add to cart button for this product only."
 msgstr ""
 
 #: includes/Admin/Documentation.php:174
-#: includes/Admin/SettingsPage.php:214
-#: includes/Lite/ProCatalog.php:21
+#: includes/Admin/SettingsPage.php:257
+#: includes/Lite/ProCatalog.php:25
 #: includes/Modules/BraintreeGateway/Gateway.php:151
 #: includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/BuyLinks/Module.php:59
@@ -132,6 +137,7 @@ msgstr ""
 
 #: includes/Admin/Documentation.php:175
 #: includes/Modules/PayWhatYouLike/Cart.php:600
+#: includes/Modules/PayWhatYouLike/Module.php:34
 #: includes/Modules/PayWhatYouLike/Module.php:58
 #: includes/Modules/PayWhatYouLike/ProductSettings.php:125
 #: includes/Modules/PayWhatYouLike/ProductSettings.php:145
@@ -151,6 +157,7 @@ msgid "Shows an \"Only 3 left\" style label when this product's stock runs low."
 msgstr ""
 
 #: includes/Admin/Documentation.php:177
+#: includes/Modules/SoldCount/Module.php:25
 msgid "Sold count"
 msgstr ""
 
@@ -169,6 +176,7 @@ msgid "No shipping, plus instructions and an optional booking link the customer 
 msgstr ""
 
 #: includes/Admin/Documentation.php:179
+#: includes/Modules/FreePriceText/Module.php:30
 #: includes/Modules/FreePriceText/Module.php:47
 #: includes/Modules/FreePriceText/Module.php:284
 msgid "Free price text"
@@ -201,217 +209,298 @@ msgid "Help"
 msgstr ""
 
 #: includes/Admin/Documentation.php:262
-#: includes/Admin/SettingsPage.php:73
-#: includes/Admin/SettingsPage.php:279
+#: includes/Admin/SettingsPage.php:85
+#: includes/Admin/UI.php:289
+#: includes/Admin/UI.php:369
 #: includes/Core/WebhookSetup.php:51
 #: includes/Lite/Upgrade.php:54
 #: includes/Lite/Upgrade.php:70
-#: includes/Lite/Upgrade.php:158
+#: includes/Lite/Upgrade.php:123
+#: includes/Lite/Upgrade.php:175
 #: templates/checkout_enhancements/trust.php:33
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:65
-#: includes/Admin/SettingsPage.php:419
+#: includes/Admin/SettingsPage.php:77
+#: includes/Admin/SettingsPage.php:454
+#: includes/Admin/SettingsPage.php:455
+#: includes/Admin/SettingsPage.php:457
 msgid "Modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:73
+#: includes/Admin/SettingsPage.php:85
 msgid "Changelog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:83
-#: includes/Admin/SettingsPage.php:84
-#: includes/Admin/SettingsPage.php:307
+#: includes/Admin/SettingsPage.php:95
+#: includes/Admin/SettingsPage.php:96
+#: includes/Admin/SettingsPage.php:314
+#: includes/Admin/UI.php:349
 #: includes/Modules/GatewayTools/Module.php:88
 msgid "Stackless"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:91
+#: includes/Admin/SettingsPage.php:103
 msgid "Stackless modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:91
-#: includes/Admin/SettingsPage.php:255
+#: includes/Admin/SettingsPage.php:103
+#: includes/Admin/UI.php:343
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:96
+#: includes/Admin/SettingsPage.php:108
 msgid "Stackless settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:96
-#: includes/Admin/SettingsPage.php:256
-#: includes/Admin/SettingsPage.php:374
-#: includes/Admin/SettingsPage.php:408
+#: includes/Admin/SettingsPage.php:108
+#: includes/Admin/SettingsPage.php:390
+#: includes/Admin/SettingsPage.php:424
+#: includes/Admin/UI.php:271
+#: includes/Admin/UI.php:344
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:98
+#: includes/Admin/SettingsPage.php:109
+#: includes/Admin/SettingsPage.php:573
+#: includes/Modules/ServiceProducts/Module.php:60
+msgid "Emails"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:111
+#: includes/Admin/SettingsPage.php:146
 msgid "Stackless license"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:98
-#: includes/Admin/SettingsPage.php:259
-#: includes/Admin/SettingsPage.php:484
+#: includes/Admin/SettingsPage.php:111
+#: includes/Admin/SettingsPage.php:513
+#: includes/Admin/UI.php:347
 #: includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:143
-#: includes/Admin/SettingsPage.php:315
+#: includes/Admin/SettingsPage.php:185
+#: includes/Admin/SettingsPage.php:321
+#: includes/Admin/SettingsPage.php:594
 msgid "On"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:144
-#: includes/Admin/SettingsPage.php:315
+#: includes/Admin/SettingsPage.php:186
+#: includes/Admin/SettingsPage.php:321
+#: includes/Admin/SettingsPage.php:594
 #: includes/Modules/BraintreeGateway/Gateway.php:162
 msgid "Off"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:145
+#: includes/Admin/SettingsPage.php:187
 msgid "Could not save. Reload and try again."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:147
+#: includes/Admin/SettingsPage.php:189
 #, php-format
 msgid "%s is on."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:149
+#: includes/Admin/SettingsPage.php:191
 #, php-format
 msgid "%s is off."
 msgstr ""
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:151
-#: includes/Admin/SettingsPage.php:320
+#: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:326
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:162
+#: includes/Admin/SettingsPage.php:194
+#: includes/Admin/UI.php:422
+msgid "Copied"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:205
 msgid "You are not allowed to change modules."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:167
+#: includes/Admin/SettingsPage.php:210
 msgid "Unknown module."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:212
-#: includes/Lite/ProCatalog.php:20
-#: includes/Lite/ProCatalog.php:39
+#: includes/Admin/SettingsPage.php:255
+#: includes/Lite/ProCatalog.php:24
+#: includes/Lite/ProCatalog.php:56
 #: includes/Modules/RazorpayGateway/Gateway.php:147
 msgid "Subscriptions"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:213
-#: includes/Modules/PayPalGateway/Gateway.php:149
+#: includes/Admin/SettingsPage.php:256
+#: includes/Modules/PayPalGateway/Gateway.php:153
 msgid "Payments"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:215
-#: includes/Lite/ProCatalog.php:22
+#: includes/Admin/SettingsPage.php:258
+#: includes/Lite/ProCatalog.php:26
 msgid "Sales & invoices"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:216
-#: includes/Lite/ProCatalog.php:23
+#: includes/Admin/SettingsPage.php:259
+#: includes/Lite/ProCatalog.php:27
 msgid "Currency"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:217
-#: includes/Lite/ProCatalog.php:24
+#: includes/Admin/SettingsPage.php:260
+#: includes/Lite/ProCatalog.php:28
 msgid "Access & licensing"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:218
+#: includes/Admin/SettingsPage.php:261
+#: includes/Lite/ProCatalog.php:29
 msgid "Catalog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:219
-#: includes/Lite/ProCatalog.php:25
+#: includes/Admin/SettingsPage.php:262
+#: includes/Lite/ProCatalog.php:30
 msgid "Store tools"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:220
-#: includes/Lite/ProCatalog.php:26
+#: includes/Admin/SettingsPage.php:263
+#: includes/Lite/ProCatalog.php:31
 #: includes/Modules/WooCommerceOptimizer/Module.php:59
 msgid "Admin"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:278
-#: includes/Admin/SettingsPage.php:369
-msgid "Docs"
-msgstr ""
-
-#: includes/Admin/SettingsPage.php:287
+#: includes/Admin/SettingsPage.php:294
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:307
+#: includes/Admin/SettingsPage.php:314
 msgid "You don't need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:312
-#: includes/Admin/SettingsPage.php:313
+#: includes/Admin/SettingsPage.php:318
+#: includes/Admin/SettingsPage.php:319
 msgid "Search modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:314
+#: includes/Admin/SettingsPage.php:320
 msgid "Filter modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:315
+#: includes/Admin/SettingsPage.php:321
 msgid "All"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:335
+#: includes/Admin/SettingsPage.php:341
 msgid "No modules match your search."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:361
+#: includes/Admin/SettingsPage.php:367
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:408
+#: includes/Admin/SettingsPage.php:375
+#: includes/Admin/UI.php:368
+msgid "Docs"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:383
+#: includes/Modules/BuyLinks/Admin.php:83
+#: includes/Modules/PayPalGateway/Disputes.php:107
+msgid "Open"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:424
 msgid "Configure the modules you have switched on."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:413
-#: includes/Admin/SettingsPage.php:443
-msgid "Switch on a module from the Dashboard to configure it here."
-msgstr ""
-
-#: includes/Admin/SettingsPage.php:414
-#: includes/Admin/SettingsPage.php:444
-msgid "Open Dashboard"
-msgstr ""
-
-#: includes/Admin/SettingsPage.php:446
+#: includes/Admin/SettingsPage.php:465
 msgid "That module is switched off or has no settings."
 msgstr ""
 
+#: includes/Admin/SettingsPage.php:475
+msgid "No module settings yet"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:476
+msgid "Switch on a module from the Dashboard to configure it here."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:477
+#: includes/Admin/SettingsPage.php:579
+msgid "Open Dashboard"
+msgstr ""
+
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:458
+#: includes/Admin/SettingsPage.php:487
 #, php-format
 msgid "How to set up %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:472
+#: includes/Admin/SettingsPage.php:501
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:484
+#: includes/Admin/SettingsPage.php:513
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:491
+#: includes/Admin/SettingsPage.php:526
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:573
+msgid "Every email the modules you switched on can send. Each one is managed in WooCommerce's email settings."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:577
+msgid "No Stackless emails yet"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:578
+msgid "Switch on a module that sends email, such as Subscriptions, Software licensing, Invoices or Quotes, to see its emails here."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:585
+#: includes/Modules/BackInStock/Module.php:638
+msgid "Email"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:585
+msgid "Module"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:585
+msgid "Recipient"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:585
+#: includes/Modules/BackInStock/AdminScreen.php:110
+#: includes/Modules/BackInStock/Module.php:639
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:51
+#: includes/Modules/StripeGateway/Admin.php:250
+msgid "Status"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:585
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:589
+msgid "Customer"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:595
+#: includes/Modules/GatewayTools/Module.php:178
+msgid "Manage"
+msgstr ""
+
+#: includes/Admin/UI.php:422
+#: includes/Modules/BuyLinks/Admin.php:88
+msgid "Copy"
 msgstr ""
 
 #: includes/Core/Installer.php:264
@@ -481,28 +570,38 @@ msgstr ""
 msgid "Saved payment methods are not charged, payments are not retried, dunning does not run and customers are not emailed here. Held renewals and reminders run as soon as this site is confirmed as the live store."
 msgstr ""
 
-#: includes/Core/LiveStore.php:401
+#: includes/Core/LiveStore.php:398
 msgid "If this is the live store, for example after moving it to a new domain, confirm it. Hosts can set STACKLESS_LIVE_STORE in wp-config.php instead."
 msgstr ""
 
-#: includes/Core/LiveStore.php:405
+#: includes/Core/LiveStore.php:402
 msgid "Customers with saved payment methods will be charged from this site. Confirm this is the live store?"
 msgstr ""
 
-#: includes/Core/LiveStore.php:405
+#: includes/Core/LiveStore.php:402
 msgid "This is the live store"
 msgstr ""
 
-#: includes/Core/LiveStore.php:407
+#: includes/Core/LiveStore.php:404
 msgid "Keep paused and hide this notice"
 msgstr ""
 
-#: includes/Core/LiveStore.php:415
-#: includes/Modules/BackInStock/Module.php:541
+#. translators: %s: module name
+#: includes/Core/LiveStore.php:411
+#: includes/Lite/Upgrade.php:117
+#: includes/Modules/ProductEnhancements/Admin.php:38
+#: includes/Modules/ProductEnhancements/Module.php:55
+#: includes/Modules/ProductEnhancements/Module.php:206
+#: includes/Modules/ProductEnhancements/Module.php:208
+msgid "Details"
+msgstr ""
+
+#: includes/Core/LiveStore.php:426
+#: includes/Modules/BackInStock/Module.php:544
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/Core/LiveStore.php:422
+#: includes/Core/LiveStore.php:433
 msgid "STACKLESS_LIVE_STORE in wp-config.php decides whether this site is the live store."
 msgstr ""
 
@@ -543,645 +642,693 @@ msgstr ""
 msgid "Subscriptions module is not active."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:42
-msgid "Recurring billing on simple and variable products, with automatic or invoiced renewals and a customer portal."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:44
-msgid "Daily, weekly, monthly or yearly plans with free trials, signup fees and fixed-length terms"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:45
-msgid "Mixed carts: several subscriptions and one-time products in one checkout"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:46
-msgid "Renewals charge a saved payment method, or email the customer a pay link with any gateway"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:47
-msgid "Failed-payment retries on your schedule, plan switching with proration and recurring coupons"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:48
-msgid "Customers cancel, reactivate, switch plans and change their card from My Account"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:49
-msgid "Ten subscription emails, admin list and edit screens, and an MRR and churn widget"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:54
-msgid "WooCommerce Subscriptions Migration"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:57
-msgid "Move your WooCommerce Subscriptions subscriptions into Stackless with their dates, prices and past orders."
-msgstr ""
-
 #: includes/Lite/ProCatalog.php:59
-msgid "Scan first, then import after switching WooCommerce Subscriptions off, so nothing renews twice"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:60
-msgid "Saved Stripe and PayPal payment methods carry over on the same accounts"
+msgid "Recurring billing on simple and variable products: trials, signup fees, mixed carts, renewals, dunning and plan switching."
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:61
-msgid "Resumable imports, checked one by one afterwards"
+msgid "Daily, weekly, monthly or yearly plans with free trials, signup fees and fixed-length terms"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:62
+msgid "Mixed carts: several subscriptions and one-time products in one checkout"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:63
+msgid "Renewals charge a saved payment method, or email the customer a pay link with any gateway"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:64
+msgid "Failed-payment retries on your schedule, plan switching with proration and recurring coupons"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:65
+msgid "Customers cancel, reactivate, switch plans and change their card from My Account"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:66
-msgid "Billing Health"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:69
-msgid "Failed and stuck renewals, missing schedules and payment provider problems on one screen."
+msgid "Ten subscription emails, admin list and edit screens, and an MRR and churn widget"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:71
-msgid "On-hold and overdue subscriptions, stuck charges and webhook failures"
+msgid "WooCommerce Subscriptions migration"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:72
-msgid "Safe fixes with a log of every fix, plus a Site Health test"
+#: includes/Lite/ProCatalog.php:74
+msgid "Move subscriptions from WooCommerce Subscriptions with their dates, orders and saved Stripe and PayPal payment methods."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:73
-msgid "Why customers cancelled lately"
+#: includes/Lite/ProCatalog.php:76
+msgid "Scan first, then import after switching WooCommerce Subscriptions off, so nothing renews twice"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:77
+msgid "Saved Stripe and PayPal payment methods carry over on the same accounts"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:78
-msgid "Subscription Save Offers"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:81
-msgid "Ask why customers cancel and make 1 offer that fits the reason, before the subscription ends."
+msgid "Resumable imports, checked one by one afterwards"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:83
-msgid "A renewal discount, a pause, a skipped payment, a cheaper or yearly plan, or your own message"
+msgid "Billing health"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:84
-msgid "Declining cancels with no more questions; every attempt is logged with the save rate by reason"
+#: includes/Lite/ProCatalog.php:86
+msgid "Failed and stuck renewals, missing schedules and payment provider problems on one screen, with safe fixes and a log of every fix."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:85
-msgid "1 optional win-back email after a subscription ends, with a one-click unsubscribe"
+#: includes/Lite/ProCatalog.php:88
+msgid "On-hold and overdue subscriptions, stuck charges and webhook failures"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:89
+msgid "Safe fixes with a log of every fix, plus a Site Health test"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:90
-msgid "Checkout Builder"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:93
-msgid "Five ready-made checkout layouts in your colours, previewed and switched on without an editor."
+msgid "Why customers canceled lately"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:95
-msgid "Five layouts for the Checkout block and the classic checkout"
+msgid "Subscription save offers"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:96
-msgid "Your brand colours, with a live preview before you switch"
+#: includes/Lite/ProCatalog.php:98
+msgid "Ask customers why they cancel, make 1 offer that fits, report the save rate and send an optional win-back email."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:100
+msgid "A renewal discount, a pause, a skipped payment, a cheaper or yearly plan, or your own message"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:101
-msgid "On-page Checkout"
+msgid "Declining cancels with no more questions; every attempt is logged with the save rate by reason"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:104
-msgid "Plan cards and your checkout on any page, so buyers choose and pay without leaving it."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:106
-msgid "A block and a shortcode for any page"
+#: includes/Lite/ProCatalog.php:102
+msgid "1 optional win-back email after a subscription ends, with a one-click unsubscribe"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:107
-msgid "Each plan gets its own cart, so the store cart is left alone"
+msgid "Checkout builder"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:108
-msgid "After payment the whole page moves to the receipt"
+#: includes/Lite/ProCatalog.php:110
+msgid "Five ready-made checkout layouts in your colors, previewed and switched on without an editor. Works with both checkouts."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:112
+msgid "Five layouts for the Checkout block and the classic checkout"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:113
-msgid "Modal Checkout"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:116
-msgid "Buy buttons and checkout links open your checkout in a modal on the same page."
+msgid "Your brand colors, with a live preview before you switch"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:118
-msgid "Turn it on with a class, a link hash, or for every Add to cart and checkout link"
+msgid "On-page checkout"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:119
-msgid "Classes that limit the payment methods a modal offers, enforced on the server"
+#: includes/Lite/ProCatalog.php:121
+msgid "Plan cards and a checkout on any page with a block or shortcode, so buyers pay without leaving it."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:123
+msgid "A block and a shortcode for any page"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:124
-msgid "Checkout Recovery"
+msgid "Each plan gets its own cart, so the store cart is left alone"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:127
-msgid "Emails that bring shoppers back to a checkout they left, with their cart restored."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:129
-msgid "Up to three reminders, with an optional coupon in the last one"
+#: includes/Lite/ProCatalog.php:125
+msgid "After payment the whole page moves to the receipt"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:130
-msgid "Only with consent, with one-click unsubscribe"
+msgid "Modal checkout"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:131
-msgid "Recovered revenue in the admin and FluentCRM triggers"
+#: includes/Lite/ProCatalog.php:133
+msgid "Buy buttons and checkout links open the checkout in a modal on the same page, with optional payment method classes. Needs On-page checkout."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:135
+msgid "Turn it on with a class, a link hash, or for every Add to cart and checkout link"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:136
-msgid "VAT Numbers"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:139
-msgid "A VAT number field with EU VIES checks and reverse charge for business buyers."
+msgid "Classes that limit the payment methods a modal offers, enforced on the server"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:141
-#: includes/Lite/ProCatalog.php:168
-#: includes/Lite/ProCatalog.php:329
-msgid "Works on the Checkout block and the classic checkout"
+msgid "Checkout recovery"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:142
-msgid "Validated numbers and their proof are kept on the order"
+#: includes/Lite/ProCatalog.php:144
+msgid "Emails shoppers who leave checkout, with a signed link that refills their cart, an optional coupon and recovered revenue reports."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:143
-msgid "Reverse charge for valid business buyers in other EU countries"
+#: includes/Lite/ProCatalog.php:146
+msgid "Up to three reminders, with an optional coupon in the last one"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:147
+msgid "Only with consent, with one-click unsubscribe"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:148
-msgid "Cart Goals"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:151
-msgid "A progress bar toward spend goals in the cart and checkout."
+msgid "Recovered revenue in the admin and FluentCRM triggers"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:153
-msgid "Up to 3 goals with free shipping or a discount as the reward"
+msgid "VAT numbers"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:154
-msgid "Rewards added and removed automatically, checked on the server"
+#: includes/Lite/ProCatalog.php:156
+msgid "A VAT number field on both checkouts, checked with VIES, with the EU reverse charge and the proof saved on the order."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:155
-msgid "Works on the Cart and Checkout blocks and the classic cart, mini cart and checkout"
+#: includes/Lite/ProCatalog.php:158
+#: includes/Lite/ProCatalog.php:185
+#: includes/Lite/ProCatalog.php:383
+msgid "Works on the Checkout block and the classic checkout"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:159
+msgid "Validated numbers and their proof are kept on the order"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:160
-msgid "Order Bumps"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:163
-msgid "One-click add-on offers at checkout."
+msgid "Reverse charge for valid business buyers in other EU countries"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:165
-msgid "Shown by cart rules such as products, categories and cart total"
+msgid "Cart goals"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:166
-msgid "Discounted prices calculated on the server"
+#: includes/Lite/ProCatalog.php:168
+msgid "A progress bar toward up to 3 spend goals in the cart, with free shipping or a discount once the cart gets there."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:167
-msgid "Take rates per bump"
+#: includes/Lite/ProCatalog.php:170
+msgid "Up to 3 goals with free shipping or a discount as the reward"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:173
-msgid "Post-purchase Offers"
+#: includes/Lite/ProCatalog.php:171
+msgid "Rewards added and removed automatically, checked on the server"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:176
-msgid "One-click offers on the thank-you page, charged to the payment method the customer just used."
+#: includes/Lite/ProCatalog.php:172
+msgid "Works on the Cart and Checkout blocks and the classic cart, mini cart and checkout"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:178
-msgid "Offers shown by rules, priced on the server, with take rates"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:179
-msgid "Charged only on the customer's click, never twice"
+#: includes/Lite/ProCatalog.php:177
+msgid "Order bumps"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:180
-msgid "Falls back to a pay link when a one-click charge isn't possible"
+msgid "One-click add-on offers at checkout, shown by cart rules, priced on the server, with take rates per bump."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:185
-msgid "Sale Campaigns"
+#: includes/Lite/ProCatalog.php:182
+msgid "Shown by cart rules such as products, categories and cart total"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:188
-msgid "Scheduled sales that start and end by themselves, with sale prices, a badge and a countdown to the real end."
+#: includes/Lite/ProCatalog.php:183
+msgid "Discounted prices calculated on the server"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:184
+msgid "Take rates per bump"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:190
-msgid "A percentage or fixed amount off the whole store, chosen categories or chosen products"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:191
-msgid "Regular prices back on time, because product prices are never changed"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:192
-msgid "A countdown block and shortcode, and an optional announcement bar"
+msgid "Post-purchase offers"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:193
-msgid "Works with the Cart and Checkout blocks, the classic checkout and Multi-Currency"
+msgid "A one-click offer on the thank-you page, charged to the card saved with the order, or a payment link when there is none."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:198
-msgid "Gift Cards and Store Credit"
+#: includes/Lite/ProCatalog.php:195
+msgid "Offers shown by rules, priced on the server, with take rates"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:201
-msgid "Sell gift cards and keep store credit for customers."
+#: includes/Lite/ProCatalog.php:196
+msgid "Charged only on the customer's click, never twice"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:203
-msgid "Gift card products that email a code to the recipient"
+#: includes/Lite/ProCatalog.php:197
+msgid "Falls back to a pay link when a one-click charge isn't possible"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:204
-msgid "Store credit balances with a full history"
+#: includes/Lite/ProCatalog.php:202
+msgid "Sale campaigns"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:205
-msgid "Refunds to store credit, and partial redemption at checkout"
+msgid "Schedule sales that start and end by themselves, with sale prices, a badge and a countdown to the real end, and regular prices back on time."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:207
+msgid "A percentage or fixed amount off the whole store, chosen categories or chosen products"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:208
+msgid "Regular prices back on time, because product prices are never changed"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:209
+msgid "A countdown block and shortcode, and an optional announcement bar"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:210
-msgid "Custom Invoices"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:213
-msgid "Invoice customers for products or custom items with a branded invoice and a secure pay link."
+msgid "Works with the Cart and Checkout blocks, the classic checkout and Multi-currency checkout"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:215
-msgid "Numbered, printable invoices in six layouts"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:216
-msgid "Recurring invoices, deposits with automatic balance invoices and due-date reminders"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:217
-msgid "A library of reusable invoice-only items and remembered customer details"
+msgid "Gift cards and store credit"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:218
-msgid "VAT and company registration numbers on the invoice"
+msgid "Sell gift cards that email a code, keep store credit per customer, redeem partial balances and refund to store credit."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:223
-msgid "Request a Quote"
+#: includes/Lite/ProCatalog.php:220
+msgid "Gift card products that email a code to the recipient"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:226
-msgid "Customers ask for a quote from any page or product, and accept your proposal online."
+#: includes/Lite/ProCatalog.php:221
+msgid "Store credit balances with a full history"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:228
-msgid "A quote form for any page or product"
+#: includes/Lite/ProCatalog.php:222
+msgid "Refunds to store credit, and partial redemption at checkout"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:229
-msgid "Reply with a proposal the customer accepts online"
+#: includes/Lite/ProCatalog.php:227
+msgid "Custom invoices"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:230
-msgid "Accepting issues the invoice and takes the customer to payment"
+msgid "Branded, numbered invoices with a secure pay link, for products or custom items. Recurring billing, deposits and reminders."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:232
+msgid "Numbered, printable invoices in six layouts"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:233
+msgid "Recurring invoices, deposits with automatic balance invoices and due-date reminders"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:234
+msgid "A library of reusable invoice-only items and remembered customer details"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:235
-msgid "Coupon Affiliates"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:238
-msgid "Customers and partners earn a commission on every paid order that uses their coupon."
+msgid "VAT and company registration numbers on the invoice"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:240
-msgid "Personal codes from My Account, or any coupon you assign"
+msgid "Request a quote"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:241
-msgid "A refund hold and automatic reversal on refunds and cancellations"
+#: includes/Lite/ProCatalog.php:243
+msgid "Let customers ask for a quote. Reply with a proposal they accept online; accepting issues the invoice for payment."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:242
-msgid "Manual payouts with CSV export"
+#: includes/Lite/ProCatalog.php:245
+msgid "A quote form for any page or product"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:246
+msgid "Reply with a proposal the customer accepts online"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:247
-msgid "Multi-Currency Checkout"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:250
-msgid "Sell in several currencies with one settlement currency per cart and order."
+msgid "Accepting issues the invoice and takes the customer to payment"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:252
-msgid "Exact prices per product and per variation in each currency"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:253
-msgid "Manual or Frankfurter exchange rates, with markup and rounding"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:254
-msgid "Rules for products without a price in the shopper’s currency"
+msgid "Coupon affiliates"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:255
-msgid "Subscription renewals keep the currency they started in"
+msgid "Customers and partners earn commission on paid orders that use their coupon, with a refund hold and manual payouts."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:260
-msgid "Storefront Currency Selector"
+#: includes/Lite/ProCatalog.php:257
+msgid "Personal codes from My Account, or any coupon you assign"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:263
-msgid "Let shoppers pick their currency."
+#: includes/Lite/ProCatalog.php:258
+msgid "A refund hold and automatic reversal on refunds and cancellations"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:265
-msgid "A shortcode, a block, or a selector above the checkout payment methods"
+#: includes/Lite/ProCatalog.php:259
+msgid "Manual payouts with CSV export"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:266
-msgid "Switching reprices the cart on the server"
+#: includes/Lite/ProCatalog.php:264
+msgid "Multi-currency checkout"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:267
+msgid "One currency per cart and order, with exact product prices per currency, live or manual rates, markup and rounding."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:269
+msgid "Exact prices per product and per variation in each currency"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:270
+msgid "Manual or Frankfurter exchange rates, with markup and rounding"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:271
-msgid "Currency-Aware Payment Gateways"
+msgid "Rules for products without a price in the shopper’s currency"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:274
-msgid "Choose which payment gateways handle each currency."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:276
-msgid "Pick the gateways, and the one shown first, per currency"
+#: includes/Lite/ProCatalog.php:272
+msgid "Subscription renewals keep the currency they started in"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:277
-msgid "Unsupported gateways are removed at checkout and rejected on the server"
+msgid "Storefront currency selector"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:280
+msgid "Let shoppers pick their currency with a shortcode, a block or a selector above checkout. The cart is repriced on the server."
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:282
-msgid "Software Licensing"
+msgid "A shortcode, a block, or a selector above the checkout payment methods"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:285
-msgid "Sell plugins and themes with license keys and automatic updates from your own store."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:287
-msgid "License keys per order item or subscription"
+#: includes/Lite/ProCatalog.php:283
+msgid "Switching reprices the cart on the server"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:288
-msgid "Site activation limits that customers manage from My Account"
+msgid "Currency-aware payment gateways"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:289
-msgid "A license API to validate, activate and deactivate"
+#: includes/Lite/ProCatalog.php:291
+msgid "Choose which payment gateways handle each currency and which shows first. Others are removed at checkout."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:290
-msgid "An update server for your plugins and themes"
+#: includes/Lite/ProCatalog.php:293
+msgid "Pick the gateways, and the one shown first, per currency"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:295
-msgid "Page Access"
+#: includes/Lite/ProCatalog.php:294
+msgid "Unsupported gateways are removed at checkout and rejected on the server"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:298
-msgid "Unlock chosen pages for customers who buy a product."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:300
-msgid "Published pages show an access notice to everyone else"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:301
-msgid "Private pages stay hidden from everyone except buyers"
+#: includes/Lite/ProCatalog.php:299
+msgid "Software licensing"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:302
-msgid "Subscriptions keep access while they are active"
+msgid "Sell plugins and themes with license keys, site activation limits, a license API and automatic updates from your store."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:303
-msgid "A My pages tab in My Account"
+#: includes/Lite/ProCatalog.php:304
+msgid "License keys per order item or subscription"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:308
-msgid "Purchase Rules"
+#: includes/Lite/ProCatalog.php:305
+msgid "Site activation limits that customers manage from My Account"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:311
-msgid "Choose who can buy a product, and from which countries."
+#: includes/Lite/ProCatalog.php:306
+msgid "A license API to validate, activate and deactivate"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:313
-msgid "Limit buyers by role, FluentCRM tag or WP Fusion tag, or to one purchase each"
+#: includes/Lite/ProCatalog.php:307
+msgid "An update server for your plugins and themes"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:314
-msgid "Country lock by visitor location from Cloudflare and other CDN headers"
+#: includes/Lite/ProCatalog.php:312
+msgid "Page access"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:315
-msgid "Country lock by billing or shipping country, with checkout lists trimmed to match"
+msgid "Unlock chosen pages for customers who buy a product. Subscriptions keep access while active."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:316
-msgid "Store-wide rule with per-product and per-variation overrides"
+#: includes/Lite/ProCatalog.php:317
+msgid "Published pages show an access notice to everyone else"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:321
-msgid "Fields & Paid Add-ons"
+#: includes/Lite/ProCatalog.php:318
+msgid "Private pages stay hidden from everyone except buyers"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:324
-msgid "Product add-ons with prices, and checkout fields with optional fees."
+#: includes/Lite/ProCatalog.php:319
+msgid "Subscriptions keep access while they are active"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:326
-msgid "Checkbox, dropdown, text and number add-ons"
+#: includes/Lite/ProCatalog.php:320
+msgid "A My pages tab in My Account"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:327
-msgid "Per-item or one-off add-on prices"
+#: includes/Lite/ProCatalog.php:325
+msgid "Purchase rules"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:328
-msgid "Collapsible checkout fields with optional fees"
+msgid "Limit who can buy a product by role, tag, earlier purchases or once per customer, and lock products to countries."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:334
-msgid "Frequently Bought Together"
+#: includes/Lite/ProCatalog.php:330
+msgid "Limit buyers by role, FluentCRM tag or WP Fusion tag, or to one purchase each"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:337
-msgid "The product with up to 3 companions, a combined total and one button that adds the checked items."
+#: includes/Lite/ProCatalog.php:331
+msgid "Country lock by visitor location from Cloudflare and other CDN headers"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:339
-msgid "Your picks per product first, then products from paid order history"
+#: includes/Lite/ProCatalog.php:332
+msgid "Country lock by billing or shipping country, with checkout lists trimmed to match"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:340
-msgid "An optional set discount that comes off when an item leaves the cart"
+#: includes/Lite/ProCatalog.php:333
+msgid "Store-wide rule with per-product and per-variation overrides"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:338
+msgid "Frequently bought together"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:341
+msgid "Shows the product with up to 3 companions, a combined total and one button that adds the checked items."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:343
+msgid "Your picks per product first, then products from paid order history"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:344
+msgid "An optional set discount that comes off when an item leaves the cart"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:345
 msgid "Automatic placement on the product page, a block and a shortcode"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:346
-msgid "Wholesale Pricing"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:349
-msgid "Prices by customer role and quantity tiers."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:351
-msgid "Role prices and quantity breaks per product, variation or category"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:352
-msgid "A tier table on the product page"
+#: includes/Lite/ProCatalog.php:350
+msgid "Product feeds"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:353
-msgid "Works with Hide Price Until Login and multi-currency"
+msgid "A Google Merchant Center feed for free listings and Shopping ads, rebuilt when products change, with every product it leaves out and why."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:355
+msgid "A Google Merchant Center feed for free listings and Shopping ads"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:356
+msgid "A ChatGPT product feed for shopping in ChatGPT"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:357
+msgid "Rebuilt when products change, with every product it leaves out and why"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:358
-msgid "Delivery & Pickup Slots"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:361
-msgid "Customers pick a delivery or pickup time at checkout."
+msgid "Optional checkout on Google for the products you opt in"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:363
-msgid "Weekly time windows with a capacity per slot"
+msgid "Wholesale pricing"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:364
-msgid "Lead time and closed dates"
+#: includes/Lite/ProCatalog.php:366
+msgid "Role prices and quantity breaks per product, variation, category or store-wide, priced on the server and shown as a tier table."
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:365
-msgid "Availability per shipping method"
+#: includes/Lite/ProCatalog.php:368
+msgid "Role prices and quantity breaks per product, variation or category"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:369
+msgid "A tier table on the product page"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:370
-msgid "Webhooks and REST API"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:373
-msgid "Connect your store to Zapier, Make, n8n or your own code."
+msgid "Works with Hide price until login and Multi-currency checkout"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:375
-msgid "Subscription and license events in WooCommerce webhooks"
+msgid "Fields & paid add-ons"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:376
-msgid "A subscriptions REST API that works with WooCommerce REST API keys"
+#: includes/Lite/ProCatalog.php:378
+msgid "Product add-ons with per-item or one-off prices, and checkout fields with optional fees. Works on both checkouts."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:380
+msgid "Checkbox, dropdown, text and number add-ons"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:381
-msgid "FluentCRM"
+msgid "Per-item or one-off add-on prices"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:384
-msgid "Connect subscriptions, licenses, invoices and quotes to FluentCRM."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:386
-msgid "Automation triggers for subscriptions, renewals, licenses, invoices and quotes"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:387
-msgid "Tags and lists that follow subscription status"
+#: includes/Lite/ProCatalog.php:382
+msgid "Collapsible checkout fields with optional fees"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:388
-msgid "Smart codes for emails"
+msgid "Quick Download"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:389
-msgid "Subscriptions and licenses on each contact’s profile"
+#: includes/Lite/ProCatalog.php:391
+msgid "Free downloadable products download without a cart or checkout, with an optional form first. Listed under Download leads."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:393
+msgid "Ask for name, email or mobile number in a popup or on a download page, with a Skip link"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:394
-msgid "AI Agents"
+msgid "Short-lived signed links through WooCommerce's own file delivery"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:397
-msgid "Let Claude, ChatGPT, Cursor and other agents run your store through the free Site Agent plugin."
+#: includes/Lite/ProCatalog.php:395
+msgid "A leads screen with CSV export; leads never become customers or orders"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:399
-msgid "Sales reports, orders, invoices, quotes, subscriptions and license keys"
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:400
-msgid "Stock alerts, product details and page access"
+#: includes/Lite/ProCatalog.php:396
+msgid "FluentCRM lists, tags and automation triggers, with double opt-in"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:401
-msgid "Agents work as a WordPress user you choose"
+msgid "Delivery & pickup slots"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:402
-msgid "They ask you before anything reaches a customer"
+#: includes/Lite/ProCatalog.php:404
+msgid "Customers pick a delivery or pickup time at checkout, from weekly windows with capacity, lead time and closed dates."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:406
+msgid "Weekly time windows with a capacity per slot"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:407
-msgid "Woo Redesign"
+msgid "Lead time and closed dates"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:410
-msgid "A cleaner WooCommerce admin in the same look as the Stackless screens."
-msgstr ""
-
-#: includes/Lite/ProCatalog.php:412
-msgid "Orders, products, coupons, settings, status and analytics restyled"
+#: includes/Lite/ProCatalog.php:408
+msgid "Availability per shipping method"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:413
-msgid "Pick the areas, the accent colour and the table density"
+msgid "Webhooks and REST API"
 msgstr ""
 
-#: includes/Lite/ProCatalog.php:414
+#: includes/Lite/ProCatalog.php:416
+msgid "Connect Stackless to Zapier, Make, n8n or your own code with subscription and license webhooks and a subscriptions REST API."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:418
+msgid "Subscription and license events in WooCommerce webhooks"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:419
+msgid "A subscriptions REST API that works with WooCommerce REST API keys"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:424
+msgid "FluentCRM"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:427
+msgid "FluentCRM triggers for subscriptions, renewals, licenses, invoices and quotes, plus tags, smart codes and contact profile data."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:429
+msgid "Automation triggers for subscriptions, renewals, licenses, invoices and quotes"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:430
+msgid "Tags and lists that follow subscription status"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:431
+msgid "Smart codes for emails"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:432
+msgid "Subscriptions and licenses on each contact’s profile"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:437
+msgid "AI agents"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:440
+msgid "Let AI agents like Claude and ChatGPT run your store through the Site Agent plugin. They ask before anything reaches a customer."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:442
+msgid "Sales reports, orders, invoices, quotes, subscriptions and license keys"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:443
+msgid "Stock alerts, product details and page access"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:444
+msgid "Agents work as a WordPress user you choose"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:445
+msgid "They ask you before anything reaches a customer"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:450
+msgid "Woo redesign"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:453
+msgid "A clean, modern look for the WooCommerce admin in the same design as Stackless. Your storefront doesn't change."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:455
+msgid "Orders, products, coupons, settings, status and analytics restyled"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:456
+msgid "Pick the areas, the accent color and the table density"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:457
 msgid "Nothing changes on your storefront"
 msgstr ""
 
@@ -1190,48 +1337,35 @@ msgid "Upgrade to Stackless"
 msgstr ""
 
 #: includes/Lite/Upgrade.php:60
-#: includes/Lite/Upgrade.php:109
+#: includes/Lite/Upgrade.php:131
 msgid "Pro"
 msgstr ""
 
 #: includes/Lite/Upgrade.php:69
-#: includes/Lite/Upgrade.php:100
+#: includes/Lite/Upgrade.php:121
 msgid "Upgrade"
 msgstr ""
 
-#: includes/Lite/Upgrade.php:79
+#: includes/Lite/Upgrade.php:84
 msgid "In Stackless"
 msgstr ""
 
-#: includes/Lite/Upgrade.php:80
+#: includes/Lite/Upgrade.php:85
 msgid "Stackless is the full plugin: everything in Lite plus subscriptions with automatic renewals, software licensing, multi-currency, invoices and more. It uses the same settings and data, so upgrading keeps everything you set up here."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Lite/Upgrade.php:99
-#: includes/Modules/ProductEnhancements/Admin.php:38
-#: includes/Modules/ProductEnhancements/Module.php:55
-#: includes/Modules/ProductEnhancements/Module.php:206
-#: includes/Modules/ProductEnhancements/Module.php:208
-msgid "Details"
-msgstr ""
-
-#. translators: %s: module name
-#: includes/Lite/Upgrade.php:99
+#: includes/Lite/Upgrade.php:117
 #, php-format
 msgid "about %s"
 msgstr ""
 
-#: includes/Lite/Upgrade.php:146
+#: includes/Lite/Upgrade.php:178
 msgid "What you get"
 msgstr ""
 
-#: includes/Lite/Upgrade.php:151
+#: includes/Lite/Upgrade.php:183
 msgid "This module is part of Stackless, the full plugin. Stackless includes every Lite module and keeps your Lite settings and data when you switch."
-msgstr ""
-
-#: includes/Lite/Upgrade.php:157
-msgid "Read the docs"
 msgstr ""
 
 #: includes/Modules/AirwallexGateway/Api.php:101
@@ -1335,13 +1469,15 @@ msgstr ""
 #: includes/Modules/MollieGateway/Gateway.php:564
 #: includes/Modules/PaddleGateway/Gateway.php:471
 #: includes/Modules/PaddleGateway/Gateway.php:510
-#: includes/Modules/PayPalGateway/Ajax.php:138
-#: includes/Modules/PayPalGateway/Gateway.php:593
-#: includes/Modules/PayPalGateway/Gateway.php:641
-#: includes/Modules/PayPalGateway/Payments.php:256
-#: includes/Modules/PayPalGateway/Payments.php:582
-#: includes/Modules/PayPalGateway/Payments.php:669
-#: includes/Modules/PayPalGateway/Payments.php:803
+#: includes/Modules/PayPalGateway/Ajax.php:141
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:109
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:115
+#: includes/Modules/PayPalGateway/Gateway.php:695
+#: includes/Modules/PayPalGateway/Gateway.php:743
+#: includes/Modules/PayPalGateway/Payments.php:265
+#: includes/Modules/PayPalGateway/Payments.php:599
+#: includes/Modules/PayPalGateway/Payments.php:686
+#: includes/Modules/PayPalGateway/Payments.php:827
 #: includes/Modules/PayPalGateway/SavedCharges.php:49
 #: includes/Modules/PaystackGateway/Gateway.php:318
 #: includes/Modules/PaystackGateway/Gateway.php:356
@@ -1431,7 +1567,7 @@ msgstr ""
 #: includes/Modules/BraintreeGateway/Gateway.php:132
 #: includes/Modules/PaddleGateway/Gateway.php:116
 #: includes/Modules/PaddleGateway/Gateway.php:147
-#: includes/Modules/PayPalGateway/Gateway.php:95
+#: includes/Modules/PayPalGateway/Gateway.php:99
 #: includes/Modules/PolarGateway/Gateway.php:121
 #: includes/Modules/PolarGateway/Gateway.php:146
 #: includes/Modules/RevolutGateway/Connection.php:21
@@ -1498,7 +1634,7 @@ msgstr ""
 #: includes/Modules/MercadoPagoGateway/Gateway.php:76
 #: includes/Modules/MollieGateway/Gateway.php:95
 #: includes/Modules/PaddleGateway/Gateway.php:100
-#: includes/Modules/PayPalGateway/Gateway.php:77
+#: includes/Modules/PayPalGateway/Gateway.php:81
 #: includes/Modules/PaystackGateway/Gateway.php:76
 #: includes/Modules/PolarGateway/Gateway.php:105
 #: includes/Modules/RazorpayGateway/Gateway.php:98
@@ -1520,7 +1656,7 @@ msgstr ""
 #: includes/Modules/MercadoPagoGateway/Gateway.php:82
 #: includes/Modules/MollieGateway/Gateway.php:101
 #: includes/Modules/PaddleGateway/Gateway.php:106
-#: includes/Modules/PayPalGateway/Gateway.php:83
+#: includes/Modules/PayPalGateway/Gateway.php:87
 #: includes/Modules/PaystackGateway/Gateway.php:82
 #: includes/Modules/PolarGateway/Gateway.php:111
 #: includes/Modules/RazorpayGateway/Gateway.php:104
@@ -1543,7 +1679,7 @@ msgstr ""
 #: includes/Modules/MercadoPagoGateway/Gateway.php:87
 #: includes/Modules/MollieGateway/Gateway.php:106
 #: includes/Modules/PaddleGateway/Gateway.php:111
-#: includes/Modules/PayPalGateway/Gateway.php:90
+#: includes/Modules/PayPalGateway/Gateway.php:94
 #: includes/Modules/PaystackGateway/Gateway.php:87
 #: includes/Modules/PolarGateway/Gateway.php:116
 #: includes/Modules/RazorpayGateway/Gateway.php:109
@@ -1602,7 +1738,7 @@ msgid "In Developer → API keys create a scoped key with Payment Acceptance (wr
 msgstr ""
 
 #: includes/Modules/AirwallexGateway/Gateway.php:116
-#: includes/Modules/PayPalGateway/Gateway.php:107
+#: includes/Modules/PayPalGateway/Gateway.php:111
 msgid "Client ID"
 msgstr ""
 
@@ -1632,7 +1768,7 @@ msgstr ""
 #: includes/Modules/DodoGateway/Gateway.php:168
 #: includes/Modules/FlutterwaveGateway/Gateway.php:132
 #: includes/Modules/MercadoPagoGateway/Gateway.php:130
-#: includes/Modules/PayPalGateway/Gateway.php:144
+#: includes/Modules/PayPalGateway/Gateway.php:148
 #: includes/Modules/PaystackGateway/Gateway.php:132
 #: includes/Modules/PolarGateway/Gateway.php:164
 #: includes/Modules/RazorpayGateway/Gateway.php:142
@@ -1654,7 +1790,7 @@ msgstr ""
 #: includes/Modules/MercadoPagoGateway/Gateway.php:140
 #: includes/Modules/MollieGateway/Gateway.php:162
 #: includes/Modules/PaddleGateway/Gateway.php:214
-#: includes/Modules/PayPalGateway/Gateway.php:266
+#: includes/Modules/PayPalGateway/Gateway.php:280
 #: includes/Modules/PaystackGateway/Gateway.php:142
 #: includes/Modules/PolarGateway/Gateway.php:190
 #: includes/Modules/RazorpayGateway/Gateway.php:180
@@ -1796,7 +1932,7 @@ msgid "Airwallex (beta)"
 msgstr ""
 
 #: includes/Modules/AirwallexGateway/Module.php:26
-msgid "Take cards, wallets and local payment methods on Airwallex’s hosted payment page, save cards, and renew subscriptions automatically. Refunds, disputes and payment updates sync from Airwallex."
+msgid "Cards, wallets and local methods on Airwallex's hosted page, saved cards and automatic renewals. Refunds and disputes sync."
 msgstr ""
 
 #. translators: %s: link to the gateway settings
@@ -1835,7 +1971,7 @@ msgstr ""
 #: includes/Modules/MercadoPagoGateway/Gateway.php:395
 #: includes/Modules/MollieGateway/Gateway.php:568
 #: includes/Modules/PaddleGateway/Refunds.php:37
-#: includes/Modules/PayPalGateway/Payments.php:922
+#: includes/Modules/PayPalGateway/Payments.php:946
 #: includes/Modules/PaystackGateway/Gateway.php:360
 #: includes/Modules/PolarGateway/Gateway.php:484
 #: includes/Modules/RazorpayGateway/Gateway.php:552
@@ -2070,6 +2206,7 @@ msgid "Airwallex charge failed (%s)."
 msgstr ""
 
 #: includes/Modules/BackInStock/AdminScreen.php:25
+#: includes/Modules/BackInStock/AdminScreen.php:68
 msgid "Stock alerts"
 msgstr ""
 
@@ -2097,20 +2234,12 @@ msgstr ""
 msgid "Unsubscribed"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:66
-#: includes/Modules/BackInStock/Module.php:63
-#: includes/Modules/BackInStock/Module.php:572
-#: includes/Modules/BackInStock/Module.php:579
-#: includes/Modules/BackInStock/Module.php:593
-msgid "Back-in-stock alerts"
-msgstr ""
-
-#: includes/Modules/BackInStock/AdminScreen.php:67
+#: includes/Modules/BackInStock/AdminScreen.php:69
 msgid "Confirmed demand, notification progress and mail failures for each product or variation. Alert emails are separate from marketing lists."
 msgstr ""
 
 #. translators: %d: number of products
-#: includes/Modules/BackInStock/AdminScreen.php:70
+#: includes/Modules/BackInStock/AdminScreen.php:74
 #, php-format
 msgid "Queued availability emails for %d product."
 msgid_plural "Queued availability emails for %d products."
@@ -2118,272 +2247,275 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of sign-ups
-#: includes/Modules/BackInStock/AdminScreen.php:75
+#: includes/Modules/BackInStock/AdminScreen.php:79
 msgid "Sign-ups"
 msgstr ""
 
 #. translators: %d: number of sign-ups
-#: includes/Modules/BackInStock/AdminScreen.php:75
+#: includes/Modules/BackInStock/AdminScreen.php:79
 #, php-format
 msgid "%d in the last 30 days"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:76
+#: includes/Modules/BackInStock/AdminScreen.php:80
 msgid "Confirmed addresses"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:77
+#: includes/Modules/BackInStock/AdminScreen.php:81
 msgid "Not on the list until confirmed"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:78
+#: includes/Modules/BackInStock/AdminScreen.php:82
 msgid "Accepted by the mail server"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:79
+#: includes/Modules/BackInStock/AdminScreen.php:83
 msgid "Customers can sign up again"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:87
-msgid "Availability check"
-msgstr ""
-
-#: includes/Modules/BackInStock/AdminScreen.php:87
-msgid "Stock changes queue emails automatically. Run a check after a bulk inventory import."
-msgstr ""
-
 #: includes/Modules/BackInStock/AdminScreen.php:90
-msgid "Check products in stock now"
+msgid "No sign-ups yet"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:93
-msgid "Search"
-msgstr ""
-
-#: includes/Modules/BackInStock/AdminScreen.php:93
-msgid "Product, SKU or email"
+#: includes/Modules/BackInStock/AdminScreen.php:91
+msgid "Out-of-stock products and variations show a \"Notify me\" form. Sign-ups, confirmations and sent emails are counted here."
 msgstr ""
 
 #: includes/Modules/BackInStock/AdminScreen.php:94
-#: includes/Modules/BackInStock/Module.php:598
-#: includes/Modules/StripeGateway/Admin.php:250
-msgid "Status"
-msgstr ""
-
-#: includes/Modules/BackInStock/AdminScreen.php:98
-msgid "Filter"
-msgstr ""
-
-#: includes/Modules/BackInStock/AdminScreen.php:100
-msgid "Clear filters"
+#: includes/Modules/BackInStock/AdminScreen.php:106
+msgid "Check products in stock now"
 msgstr ""
 
 #: includes/Modules/BackInStock/AdminScreen.php:105
-#: includes/Modules/BackInStock/Module.php:596
-#: includes/Modules/CheckoutEnhancements/Admin.php:159
-#: includes/Modules/Wishlist/Module.php:796
-msgid "Product"
+msgid "Availability check"
 msgstr ""
 
 #: includes/Modules/BackInStock/AdminScreen.php:105
-msgid "Stock"
+msgid "Stock changes queue emails automatically. Run a check after a bulk inventory import."
 msgstr ""
 
 #: includes/Modules/BackInStock/AdminScreen.php:109
+msgid "Search"
+msgstr ""
+
+#: includes/Modules/BackInStock/AdminScreen.php:109
+msgid "Product, SKU or email"
+msgstr ""
+
+#: includes/Modules/BackInStock/AdminScreen.php:114
+msgid "Filter"
+msgstr ""
+
+#: includes/Modules/BackInStock/AdminScreen.php:116
+msgid "Clear filters"
+msgstr ""
+
+#: includes/Modules/BackInStock/AdminScreen.php:121
+#: includes/Modules/BackInStock/Module.php:637
+#: includes/Modules/CheckoutEnhancements/Admin.php:159
+#: includes/Modules/Wishlist/Module.php:797
+msgid "Product"
+msgstr ""
+
+#: includes/Modules/BackInStock/AdminScreen.php:121
+msgid "Stock"
+msgstr ""
+
+#: includes/Modules/BackInStock/AdminScreen.php:125
 msgid "Last sign-up"
 msgstr ""
 
 #. translators: %d: product id
-#: includes/Modules/BackInStock/AdminScreen.php:114
+#: includes/Modules/BackInStock/AdminScreen.php:130
 #, php-format
 msgid "Deleted product #%d"
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:127
+#: includes/Modules/BackInStock/AdminScreen.php:143
 msgid "No products match these filters."
 msgstr ""
 
-#: includes/Modules/BackInStock/AdminScreen.php:127
+#: includes/Modules/BackInStock/AdminScreen.php:143
 msgid "Sign-ups appear here after customers ask to be notified about an out-of-stock product."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:33
-msgid "Back-in-stock Alerts"
+#: includes/Modules/BackInStock/Module.php:34
+#: includes/Modules/BackInStock/Module.php:64
+#: includes/Modules/BackInStock/Module.php:613
+#: includes/Modules/BackInStock/Module.php:620
+#: includes/Modules/BackInStock/Module.php:634
+msgid "Back-in-stock alerts"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:38
+#: includes/Modules/BackInStock/Module.php:39
 msgid "A \"Notify me\" form on out-of-stock products and variations, confirmed by email, with one availability email when stock returns."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:67
+#: includes/Modules/BackInStock/Module.php:68
 msgid "Form heading"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:68
-#: includes/Modules/BackInStock/Module.php:205
+#: includes/Modules/BackInStock/Module.php:69
+#: includes/Modules/BackInStock/Module.php:208
 msgid "Email me when it is back"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:73
+#: includes/Modules/BackInStock/Module.php:74
 msgid "Guests"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:74
+#: includes/Modules/BackInStock/Module.php:75
 msgid "Let visitors without an account sign up"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:80
+#: includes/Modules/BackInStock/Module.php:81
 msgid "Signed-in customers"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:81
+#: includes/Modules/BackInStock/Module.php:82
 msgid "Skip the confirmation email when a signed-in customer uses their account email"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:87
+#: includes/Modules/BackInStock/Module.php:88
 #: includes/Modules/StockUrgency/Module.php:54
 msgid "Backorders"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:88
+#: includes/Modules/BackInStock/Module.php:89
 msgid "Also notify when a product becomes available on backorder"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:94
+#: includes/Modules/BackInStock/Module.php:95
 msgid "Sign-ups per visitor per hour"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:95
+#: includes/Modules/BackInStock/Module.php:96
 msgid "Limits abuse of the form. Store managers are never limited."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:150
+#: includes/Modules/BackInStock/Module.php:153
 #: includes/Modules/Wishlist/Module.php:485
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:262
+#: includes/Modules/BackInStock/Module.php:265
 #: includes/Modules/SavedCarts/Module.php:225
 #: includes/Modules/Wishlist/Module.php:411
 msgid "Your session expired. Please try again."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:279
+#: includes/Modules/BackInStock/Module.php:282
 msgid "Check your email to confirm the alert. If you already confirmed, you are on the list."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:284
+#: includes/Modules/BackInStock/Module.php:287
 msgid "Tick the box to confirm you want an availability email."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:287
+#: includes/Modules/BackInStock/Module.php:290
 msgid "Sign in to get availability alerts."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:292
+#: includes/Modules/BackInStock/Module.php:295
 msgid "Choose a product option and enter a valid email address."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:296
+#: includes/Modules/BackInStock/Module.php:299
 #: includes/Modules/Wishlist/Module.php:321
 #: includes/Modules/Wishlist/Module.php:356
 msgid "This product is not available."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:299
+#: includes/Modules/BackInStock/Module.php:302
 msgid "Good news: this option is available now. You can add it to your cart."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:302
+#: includes/Modules/BackInStock/Module.php:305
 msgid "Too many requests. Please try again in an hour."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:314
+#: includes/Modules/BackInStock/Module.php:317
 msgid "Your alert could not be saved. Please try again."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:317
+#: includes/Modules/BackInStock/Module.php:320
 msgid "You are on the list. We will email you once when this is back in stock."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:321
+#: includes/Modules/BackInStock/Module.php:324
 msgid "The confirmation email could not be sent. Please try again later."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:354
+#: includes/Modules/BackInStock/Module.php:357
 msgid "Product availability"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:356
+#: includes/Modules/BackInStock/Module.php:359
 msgid "This alert link is not valid any more."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:360
+#: includes/Modules/BackInStock/Module.php:363
 #: includes/Modules/PayWhatYouLike/Cart.php:395
 msgid "this product"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:367
+#: includes/Modules/BackInStock/Module.php:370
 msgid "You will not get an availability email for this product."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:370
+#: includes/Modules/BackInStock/Module.php:373
 msgid "This confirmation link expired. Please sign up again on the product page."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:380
+#: includes/Modules/BackInStock/Module.php:383
 #, php-format
 msgid "Your alert is confirmed. We will email you once when %s is back in stock."
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:386
+#: includes/Modules/BackInStock/Module.php:389
 #: templates/back_in_stock/email-confirm.php:25
 msgid "Stop this alert"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:386
+#: includes/Modules/BackInStock/Module.php:389
 #: templates/back_in_stock/email-confirm.php:21
 msgid "Confirm my alert"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:389
+#: includes/Modules/BackInStock/Module.php:392
 #, php-format
 msgid "Stop the availability email for %s?"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:391
+#: includes/Modules/BackInStock/Module.php:394
 #, php-format
 msgid "Confirm that you want one email when %s is back in stock."
 msgstr ""
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:420
+#: includes/Modules/BackInStock/Module.php:423
 #, php-format
 msgid "Confirm your alert for %s"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:421
+#: includes/Modules/BackInStock/Module.php:424
 msgid "Confirm your availability alert"
 msgstr ""
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:438
+#: includes/Modules/BackInStock/Module.php:441
 #, php-format
 msgid "%s is back in stock"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:439
+#: includes/Modules/BackInStock/Module.php:442
 msgid "It is back"
 msgstr ""
 
-#: includes/Modules/BackInStock/Module.php:597
-msgid "Email"
-msgstr ""
-
-#: includes/Modules/BackInStock/Module.php:599
+#: includes/Modules/BackInStock/Module.php:640
 msgid "Signed up"
 msgstr ""
 
@@ -2466,7 +2598,7 @@ msgid "Loading the card form…"
 msgstr ""
 
 #: includes/Modules/BraintreeGateway/Browser.php:103
-#: includes/Modules/PayPalGateway/Module.php:227
+#: includes/Modules/PayPalGateway/Module.php:239
 #: includes/Modules/SquareGateway/Gateway.php:448
 msgid "Check your card details and try again."
 msgstr ""
@@ -2649,7 +2781,7 @@ msgid "Optional. A merchant account takes one currency. Name one per currency on
 msgstr ""
 
 #: includes/Modules/BraintreeGateway/Gateway.php:156
-#: includes/Modules/PayPalGateway/Gateway.php:232
+#: includes/Modules/PayPalGateway/Gateway.php:246
 msgid "3-D Secure"
 msgstr ""
 
@@ -2711,17 +2843,17 @@ msgid "Braintree is enabled but the selected mode needs a Merchant ID, a public 
 msgstr ""
 
 #: includes/Modules/BraintreeGateway/Gateway.php:386
-#: includes/Modules/PayPalGateway/Module.php:224
+#: includes/Modules/PayPalGateway/Module.php:236
 msgid "Card number"
 msgstr ""
 
 #: includes/Modules/BraintreeGateway/Gateway.php:387
-#: includes/Modules/PayPalGateway/Module.php:225
+#: includes/Modules/PayPalGateway/Module.php:237
 msgid "Expiry date"
 msgstr ""
 
 #: includes/Modules/BraintreeGateway/Gateway.php:388
-#: includes/Modules/PayPalGateway/Module.php:226
+#: includes/Modules/PayPalGateway/Module.php:238
 msgid "Security code"
 msgstr ""
 
@@ -2847,7 +2979,7 @@ msgid "Braintree"
 msgstr ""
 
 #: includes/Modules/BraintreeGateway/Module.php:23
-msgid "Take cards with Braintree’s Hosted Fields and 3-D Secure on classic and block checkout, save cards, and renew subscriptions automatically. Charges each currency through its own merchant account; refunds, voids and disputes sync from Braintree."
+msgid "Cards with Braintree Hosted Fields and 3-D Secure on both checkouts, saved cards and automatic renewals. Refunds and disputes sync."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -3198,10 +3330,6 @@ msgid "Keep it"
 msgstr ""
 
 #: includes/Modules/BuyLinks/Admin.php:83
-msgid "Open"
-msgstr ""
-
-#: includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/BuyLinks/Module.php:59
 #: includes/Modules/StripeGateway/Module.php:298
 msgid "Cart"
@@ -3217,10 +3345,6 @@ msgstr ""
 
 #: includes/Modules/BuyLinks/Admin.php:86
 msgid "Make link"
-msgstr ""
-
-#: includes/Modules/BuyLinks/Admin.php:88
-msgid "Copy"
 msgstr ""
 
 #: includes/Modules/BuyLinks/Admin.php:97
@@ -3258,12 +3382,8 @@ msgid_plural "%d products were left out: variable, grouped and external products
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Modules/BuyLinks/Module.php:25
-msgid "Buy Links"
-msgstr ""
-
 #: includes/Modules/BuyLinks/Module.php:30
-msgid "Shareable links that fill the cart and open checkout, with coupons, multiple products and tamper-proof signatures, plus an optional Buy now button."
+msgid "Shareable links that fill the cart and open checkout, with coupons, several products and tamper-proof signatures."
 msgstr ""
 
 #. translators: 1: example URL, 2: example parameters
@@ -3682,11 +3802,11 @@ msgid "Wording v%1$d · %2$s"
 msgstr ""
 
 #: includes/Modules/CheckoutEnhancements/Module.php:38
-msgid "Checkout Enhancements"
+msgid "Checkout enhancements"
 msgstr ""
 
 #: includes/Modules/CheckoutEnhancements/Module.php:43
-msgid "Consent checkboxes with stored proof, a shorter checkout for free and digital orders, a \"Get it for free\" button, your own checkout wording, and a trust block under the payment methods."
+msgid "Consent checkboxes with stored proof, a shorter checkout for free and digital orders, your own wording and a trust block."
 msgstr ""
 
 #: includes/Modules/CheckoutEnhancements/Module.php:127
@@ -3982,7 +4102,7 @@ msgstr ""
 #: includes/Modules/CreemGateway/Gateway.php:320
 #: includes/Modules/PaddleGateway/Attempts.php:297
 #: includes/Modules/PaddleGateway/Gateway.php:300
-#: includes/Modules/PayPalGateway/Gateway.php:336
+#: includes/Modules/PayPalGateway/Gateway.php:354
 #: includes/Modules/StripeGateway/Health.php:74
 msgid "live"
 msgstr ""
@@ -4367,7 +4487,7 @@ msgid "Checkout takes test payments only. Turn test mode off to take real paymen
 msgstr ""
 
 #: includes/Modules/CreemGateway/Module.php:23
-msgid "Creem as a merchant of record for software and digital products: hosted checkout with sales tax and VAT handled for you, one-time orders in US dollars or euros, and single-product subscriptions with free trials that Creem renews. Payments, renewals, failed renewals, refunds and cancellations sync both ways through signed webhooks, which are set up for you."
+msgid "Creem as merchant of record for software and digital products: hosted checkout, tax handled, and subscriptions Creem renews."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -4475,7 +4595,7 @@ msgid "Creem subscription is now %s."
 msgstr ""
 
 #: includes/Modules/CustomCartText/Module.php:26
-msgid "Custom Add to Cart Text"
+msgid "Custom add to cart text"
 msgstr ""
 
 #: includes/Modules/CustomCartText/Module.php:31
@@ -4806,7 +4926,7 @@ msgid "Dodo Payments subscription cancelled immediately."
 msgstr ""
 
 #: includes/Modules/DodoGateway/Module.php:23
-msgid "Dodo Payments as a merchant of record: hosted checkout with sales tax, VAT and GST handled for you, cards, UPI, wallets and local methods, one-time orders in any currency Dodo supports, pay links, and single-product subscriptions with free trials that Dodo renews. Payments, renewals, refunds and cancellations sync both ways through signed webhooks."
+msgid "Dodo Payments as merchant of record: hosted checkout with tax handled, UPI and local methods, and subscriptions Dodo renews."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -4936,11 +5056,11 @@ msgid "The provider retries failed webhooks. If failures keep coming, check the 
 msgstr ""
 
 #: includes/Modules/ExternalProduct/Module.php:33
-msgid "External Product Extras"
+msgid "External product extras"
 msgstr ""
 
 #: includes/Modules/ExternalProduct/Module.php:38
-msgid "Control rel and target on External/Affiliate product links, hide their prices, count outbound clicks, and make sure they can never be added to the cart."
+msgid "Control rel and target on external product links, hide their prices, count outbound clicks and keep them out of the cart."
 msgstr ""
 
 #: includes/Modules/ExternalProduct/Module.php:55
@@ -5091,15 +5211,15 @@ msgid " and "
 msgstr ""
 
 #: includes/Modules/ExtraEnhancements/Module.php:24
-msgid "Extra Enhancements"
+msgid "Extra enhancements"
 msgstr ""
 
 #: includes/Modules/ExtraEnhancements/Module.php:30
-msgid "Small fixes with their own switches: payment methods and an after-purchase link per product, ?coupon= links that stick, internal test emails that skip accounts and integrations, a checkout guard against throwaway emails and card testing, and no empty payment section when the only method is a hosted checkout."
+msgid "Small fixes with their own switches: payment methods per product, sticky ?coupon= links, internal test emails and a card-testing guard."
 msgstr ""
 
 #: includes/Modules/ExtraEnhancements/Module.php:32
-msgid "Small fixes with their own switches: email alerts for failed live payments, payment methods and an after-purchase link per product, ?coupon= links that stick, internal test emails that skip accounts and integrations, a checkout guard against throwaway emails and card testing, and no empty payment section when the only method is a hosted checkout."
+msgid "Small fixes with their own switches: failed-payment alerts, payment methods per product, sticky ?coupon= links and a card-testing guard."
 msgstr ""
 
 #: includes/Modules/ExtraEnhancements/Module.php:55
@@ -5158,67 +5278,67 @@ msgstr ""
 msgid "Any store link with ?coupon=CODE keeps the code for a day and applies it once the visitor has a cart"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:74
+#: includes/Modules/ExtraEnhancements/Module.php:76
 msgid "Internal and test emails"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:74
+#: includes/Modules/ExtraEnhancements/Module.php:76
 msgid "Orders from these addresses or domains are recorded as usual but don’t create a customer account and don’t run integrations (Stackless FluentCRM sync and WooCommerce webhooks). Use it for your own test purchases."
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:75
+#: includes/Modules/ExtraEnhancements/Module.php:77
 msgid "Emails and domains"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:75
+#: includes/Modules/ExtraEnhancements/Module.php:77
 msgid "One per line. @example.com or example.com means the whole domain."
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:76
+#: includes/Modules/ExtraEnhancements/Module.php:78
 msgid "Accounts"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:76
+#: includes/Modules/ExtraEnhancements/Module.php:78
 msgid "Don’t create a customer account"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:77
+#: includes/Modules/ExtraEnhancements/Module.php:79
 msgid "Integrations"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:77
+#: includes/Modules/ExtraEnhancements/Module.php:79
 msgid "Don’t run integrations"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:80
+#: includes/Modules/ExtraEnhancements/Module.php:82
 msgid "Checkout guard"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:80
+#: includes/Modules/ExtraEnhancements/Module.php:82
 msgid "Refuses throwaway email addresses and slows down a connection that places too many orders in an hour (card testing). Store managers are never limited."
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:81
+#: includes/Modules/ExtraEnhancements/Module.php:83
 msgid "Throwaway emails"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:81
+#: includes/Modules/ExtraEnhancements/Module.php:83
 msgid "Refuse well-known throwaway inboxes (Mailinator, Guerrilla Mail, YOPmail and others)"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:82
+#: includes/Modules/ExtraEnhancements/Module.php:84
 msgid "Also refuse"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:82
+#: includes/Modules/ExtraEnhancements/Module.php:84
 msgid "More domains, one per line."
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:83
+#: includes/Modules/ExtraEnhancements/Module.php:85
 msgid "Orders per hour"
 msgstr ""
 
-#: includes/Modules/ExtraEnhancements/Module.php:83
+#: includes/Modules/ExtraEnhancements/Module.php:85
 msgid "Most order attempts one connection may make in an hour. 0 turns the limit off."
 msgstr ""
 
@@ -5466,7 +5586,7 @@ msgid "Flutterwave"
 msgstr ""
 
 #: includes/Modules/FlutterwaveGateway/Module.php:23
-msgid "Flutterwave for stores selling across Africa and beyond: cards, bank transfer, mobile money and USSD on Flutterwave’s hosted checkout, in naira, cedis, shillings, rand, CFA francs, dollars, euros and pounds. Each payment is verified with Flutterwave before the order is marked paid, refunds go back through Flutterwave, and webhooks bring in payments and refunds made in Flutterwave."
+msgid "Flutterwave's hosted checkout for stores across Africa: cards, bank transfer, mobile money and USSD. Refunds sync."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -5499,7 +5619,9 @@ msgstr ""
 
 #: includes/Modules/FlutterwaveGateway/Sync.php:130
 #: includes/Modules/PaddleGateway/Sync.php:385
-#: includes/Modules/PayPalGateway/Payments.php:425
+#: includes/Modules/PayPalGateway/Health.php:67
+#: includes/Modules/PayPalGateway/Payments.php:434
+#: includes/Modules/PayPalGateway/Vault.php:96
 msgid "no reason given"
 msgstr ""
 
@@ -5530,10 +5652,6 @@ msgstr ""
 #: includes/Modules/FlutterwaveGateway/Sync.php:273
 #, php-format
 msgid "Refunded in Flutterwave (%s)"
-msgstr ""
-
-#: includes/Modules/FreePriceText/Module.php:30
-msgid "Free Price Text"
 msgstr ""
 
 #: includes/Modules/FreePriceText/Module.php:35
@@ -5628,11 +5746,11 @@ msgid "First payment, order #%d"
 msgstr ""
 
 #: includes/Modules/GatewayTools/Module.php:24
-msgid "Payment Gateway Tools"
+msgid "Payment gateway tools"
 msgstr ""
 
 #: includes/Modules/GatewayTools/Module.php:29
-msgid "Duplicate the Polar, Paddle, Dodo Payments and Creem gateways to take payments with a second account, each copy with its own keys, webhook URL, badge and orders. Marks every gateway Stackless adds with a Stackless label in WooCommerce’s payment settings and order screens."
+msgid "Run a second Polar, Paddle, Dodo Payments or Creem account as a copy of the gateway, and label every Stackless gateway."
 msgstr ""
 
 #: includes/Modules/GatewayTools/Module.php:91
@@ -5687,10 +5805,6 @@ msgstr ""
 msgid "Take payments with a second %s account: each copy has its own keys, webhook URL, badge and orders, and starts switched off."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:178
-msgid "Manage"
-msgstr ""
-
 #: includes/Modules/GatewayTools/Module.php:179
 msgid "Rename"
 msgstr ""
@@ -5704,11 +5818,8 @@ msgid "You are not allowed to change payment gateways."
 msgstr ""
 
 #: includes/Modules/GatewayTools/Module.php:207
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:101
 msgid "Unknown action."
-msgstr ""
-
-#: includes/Modules/HidePriceUntilLogin/Module.php:39
-msgid "Hide Price Until Login"
 msgstr ""
 
 #: includes/Modules/HidePriceUntilLogin/Module.php:44
@@ -6029,7 +6140,7 @@ msgid "Configure notifications in Your integrations → Webhooks so payments tha
 msgstr ""
 
 #: includes/Modules/MercadoPagoGateway/Module.php:23
-msgid "Mercado Pago Checkout Pro for stores in Argentina, Brazil, Chile, Colombia, Mexico, Peru and Uruguay: cards, Pix, boleto, OXXO, Mercado Pago balance and local methods, in the account’s own currency. Each payment is read back from Mercado Pago before the order is marked paid, cash and bank payments hold the order until they clear, refunds go back through Mercado Pago, and signed webhooks bring in refunds and chargebacks."
+msgid "Mercado Pago Checkout Pro for Latin America: cards, Pix, boleto, OXXO and local methods. Refunds and chargebacks sync."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -6344,19 +6455,19 @@ msgid "Mollie retries for about a day. Look in WooCommerce → Status → Logs (
 msgstr ""
 
 #: includes/Modules/MollieGateway/Methods.php:50
-#: includes/Modules/PayPalGateway/Gateway.php:248
+#: includes/Modules/PayPalGateway/Gateway.php:262
 #: includes/Modules/SquareGateway/Gateway.php:140
 msgid "Apple Pay"
 msgstr ""
 
 #: includes/Modules/MollieGateway/Methods.php:51
-#: includes/Modules/PayPalGateway/Gateway.php:259
+#: includes/Modules/PayPalGateway/Gateway.php:273
 #: includes/Modules/SquareGateway/Gateway.php:140
 msgid "Google Pay"
 msgstr ""
 
 #: includes/Modules/MollieGateway/Methods.php:52
-#: includes/Modules/PayPalGateway/Gateway.php:85
+#: includes/Modules/PayPalGateway/Gateway.php:89
 #: includes/Modules/PayPalGateway/Health.php:33
 #: includes/Modules/PayPalGateway/Module.php:18
 #: includes/Modules/PayPalGateway/Module.php:48
@@ -6461,7 +6572,7 @@ msgid "Mollie"
 msgstr ""
 
 #: includes/Modules/MollieGateway/Module.php:23
-msgid "Take cards, iDEAL, Bancontact, PayPal, Apple Pay and every other method switched on in Mollie on Mollie’s hosted checkout, save cards, PayPal and SEPA Direct Debit mandates, and renew subscriptions automatically. Refunds and payment updates sync from Mollie."
+msgid "Cards, iDEAL, Bancontact, PayPal and every method on in Mollie, with saved mandates and automatic renewals."
 msgstr ""
 
 #. translators: %s: link to the gateway settings
@@ -6686,7 +6797,7 @@ msgstr ""
 
 #: includes/Modules/PaddleGateway/Attempts.php:297
 #: includes/Modules/PaddleGateway/Gateway.php:300
-#: includes/Modules/PayPalGateway/Gateway.php:336
+#: includes/Modules/PayPalGateway/Gateway.php:354
 msgid "sandbox"
 msgstr ""
 
@@ -6957,7 +7068,7 @@ msgid "%s: signup fee and one-time items"
 msgstr ""
 
 #: includes/Modules/PaddleGateway/Module.php:24
-msgid "Paddle Billing as a merchant of record: an overlay checkout with sales tax and VAT handled for you, one-time orders, pay links, and subscriptions (with signup fees, free trials and one-time items in the same cart) that Paddle renews. Payments, renewals, refunds and cancellations sync both ways through signed webhooks."
+msgid "Paddle Billing as merchant of record: overlay checkout with tax handled, pay links, and subscriptions Paddle renews."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -7146,33 +7257,37 @@ msgid "This order needs a payment, not just a saved account."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Ajax.php:62
-#: includes/Modules/PayPalGateway/Payments.php:634
+#: includes/Modules/PayPalGateway/Payments.php:651
 msgid "Log in to save a PayPal account."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Ajax.php:69
+#: includes/Modules/PayPalGateway/Ajax.php:65
+msgid "PayPal can’t save accounts on this store right now. Try again later."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Ajax.php:72
 #: includes/Modules/PayPalGateway/Payments.php:84
 #: includes/Modules/StripeGateway/Express.php:181
 msgid "Your cart is empty."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Ajax.php:73
+#: includes/Modules/PayPalGateway/Ajax.php:76
 msgid "This cart needs a payment, not just a saved account."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Ajax.php:91
+#: includes/Modules/PayPalGateway/Ajax.php:94
 msgid "Fastlane is not available."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Ajax.php:107
+#: includes/Modules/PayPalGateway/Ajax.php:110
 msgid "Your session expired. Refresh the page and try again."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Ajax.php:111
+#: includes/Modules/PayPalGateway/Ajax.php:114
 msgid "PayPal is not available."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Ajax.php:142
+#: includes/Modules/PayPalGateway/Ajax.php:145
 msgid "Log in to the account that placed this order to pay for it."
 msgstr ""
 
@@ -7215,6 +7330,247 @@ msgstr ""
 msgid "PayPal: %s"
 msgstr ""
 
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:37
+msgid "PayPal dispute"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:49
+msgid "Reason"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:50
+msgid "Amount"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:55
+msgid "Respond by"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:58
+msgid "Outcome"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:67
+msgid "You accepted this dispute. PayPal refunds the buyer."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:69
+msgid "You refunded the customer. PayPal closes the case."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:74
+msgid "Respond in PayPal"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:83
+msgid "Refund what is left on this order to the customer through PayPal?"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:83
+msgid "Refund customer"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:85
+msgid "Accept the buyer’s claim in PayPal? PayPal refunds the buyer and closes the case. This can’t be undone."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:85
+msgid "Accept dispute"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:105
+msgid "You do not have permission to change this order."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:118
+msgid "This order is already being processed. Try again in a moment."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:124
+#, php-format
+msgid "Accepting the PayPal dispute failed: %s"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:124
+#, php-format
+msgid "Refunding the customer for the PayPal dispute failed: %s"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:129
+msgid "Dispute accepted in PayPal."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/DisputeAdmin.php:129
+msgid "Customer refunded through PayPal."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:72
+msgid "Item or service not received"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:73
+msgid "Item or service not as described"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:74
+msgid "Unauthorized payment"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:75
+msgid "Refund or credit not processed"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:76
+msgid "Duplicate payment"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:77
+msgid "Incorrect amount charged"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:78
+msgid "Paid another way"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:79
+msgid "Canceled recurring payment"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:80
+msgid "Problem with remittance"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:81
+msgid "Other"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:87
+msgid "Not given"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:93
+msgid "decided for the buyer"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:94
+msgid "decided for you"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:95
+msgid "closed with a payout from PayPal"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:96
+msgid "canceled by the buyer"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:97
+msgid "accepted (the buyer was refunded)"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:98
+msgid "denied"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:101
+msgid "closed"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:108
+msgid "Waiting for your response"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:109
+msgid "Waiting for the buyer"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:110
+msgid "Under review by PayPal"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:111
+msgid "Closed"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:114
+msgid "Unknown"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:171
+msgid "amount not given"
+msgstr ""
+
+#. translators: 1: PayPal dispute id, 2: outcome, e.g. "decided for you"
+#: includes/Modules/PayPalGateway/Disputes.php:237
+#, php-format
+msgid "PayPal dispute %1$s was %2$s."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:242
+msgid "The order updates when PayPal reports the money returned to the buyer."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:246
+msgid "The payment counts as paid again."
+msgstr ""
+
+#. translators: 1: PayPal dispute id, 2: reason, 3: disputed amount
+#: includes/Modules/PayPalGateway/Disputes.php:256
+#, php-format
+msgid "The buyer opened PayPal dispute %1$s: %2$s (%3$s). Respond in PayPal, refund the customer, or accept the dispute from this order."
+msgstr ""
+
+#. translators: %s: PayPal's response deadline
+#: includes/Modules/PayPalGateway/Disputes.php:264
+#, php-format
+msgid "Respond by %s."
+msgstr ""
+
+#. translators: 1: PayPal dispute id, 2: status, e.g. "waiting for your response", 3: stage, e.g. "chargeback"
+#: includes/Modules/PayPalGateway/Disputes.php:286
+#, php-format
+msgid "PayPal dispute %1$s is now %2$s (%3$s)."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:289
+msgid "stage not given"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:304
+msgid "This site is a copy of the live store, so the dispute was not accepted in PayPal."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:309
+msgid "No PayPal dispute is recorded on this order."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:312
+#: includes/Modules/PayPalGateway/Disputes.php:340
+msgid "PayPal no longer accepts a response from the store on this dispute."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:314
+msgid "Claim accepted by the store."
+msgstr ""
+
+#. translators: %s: PayPal dispute id
+#: includes/Modules/PayPalGateway/Disputes.php:325
+#, php-format
+msgid "Accepted PayPal dispute %s. PayPal refunds the buyer; the refund shows on this order when PayPal reports it."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Disputes.php:344
+msgid "This order has nothing left to refund."
+msgstr ""
+
+#. translators: %s: PayPal dispute id
+#: includes/Modules/PayPalGateway/Disputes.php:350
+#, php-format
+msgid "Refund for PayPal dispute %s"
+msgstr ""
+
 #: includes/Modules/PayPalGateway/Gateway.php:54
 msgid "PayPal (Stackless)"
 msgstr ""
@@ -7223,282 +7579,312 @@ msgstr ""
 msgid "PayPal Smart Buttons, Pay Later and saved PayPal accounts for automatic subscription renewals. Talks to PayPal directly; no other PayPal plugin needed."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:79
+#: includes/Modules/PayPalGateway/Gateway.php:83
 msgid "Accept payments with PayPal"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:87
+#: includes/Modules/PayPalGateway/Gateway.php:91
 msgid "Shown to buyers at checkout."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:92
+#: includes/Modules/PayPalGateway/Gateway.php:96
 msgid "Pay with your PayPal account, Pay Later, or a card through PayPal."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:97
+#: includes/Modules/PayPalGateway/Gateway.php:101
 msgid "Use the PayPal sandbox (no real money moves)"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:101
+#: includes/Modules/PayPalGateway/Gateway.php:105
 msgid "Live credentials"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:103
+#: includes/Modules/PayPalGateway/Gateway.php:107
 msgid "Get live credentials"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:104
+#: includes/Modules/PayPalGateway/Gateway.php:108
 msgid "Open your app (or create one) and copy its Client ID and Secret. Turn on the Vault feature for subscriptions. The webhook is created for you when you save."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:112
+#: includes/Modules/PayPalGateway/Gateway.php:116
 msgid "Secret"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:117
+#: includes/Modules/PayPalGateway/Gateway.php:121
 msgid "Webhook ID"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:120
+#: includes/Modules/PayPalGateway/Gateway.php:124
 msgid "Filled in automatically when you save the credentials. Otherwise, the ID PayPal shows after you add the webhook below to the live app."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:123
+#: includes/Modules/PayPalGateway/Gateway.php:127
 msgid "Sandbox credentials"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:125
+#: includes/Modules/PayPalGateway/Gateway.php:129
 msgid "Get sandbox credentials"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:126
+#: includes/Modules/PayPalGateway/Gateway.php:130
 msgid "Same steps in the sandbox app."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:129
+#: includes/Modules/PayPalGateway/Gateway.php:133
 msgid "Sandbox client ID"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:134
+#: includes/Modules/PayPalGateway/Gateway.php:138
 msgid "Sandbox secret"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:139
+#: includes/Modules/PayPalGateway/Gateway.php:143
 msgid "Sandbox webhook ID"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:153
+#: includes/Modules/PayPalGateway/Gateway.php:157
 msgid "Payment action"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:157
+#: includes/Modules/PayPalGateway/Gateway.php:161
 msgid "Capture immediately"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:158
+#: includes/Modules/PayPalGateway/Gateway.php:162
 msgid "Authorize only (capture when the order moves to Processing or Completed)"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:160
+#: includes/Modules/PayPalGateway/Gateway.php:164
 msgid "Subscription orders are always captured immediately."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:163
-msgid "Brand name"
+#: includes/Modules/PayPalGateway/Gateway.php:167
+msgid "Subscription renewals"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:166
-msgid "Shown on PayPal. Defaults to the site name."
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Gateway.php:169
-msgid "Invoice prefix"
+#: includes/Modules/PayPalGateway/Gateway.php:171
+msgid "Save the PayPal account or card and charge renewals automatically (needs Vault)"
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Gateway.php:172
+msgid "Don’t save PayPal accounts or cards; renewals are paid by emailed invoice"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Gateway.php:174
+msgid "Saving needs Vault (Save payment methods) turned on for your PayPal app. If PayPal refuses to save one, the purchase still goes through and that subscription renews by invoice. Free trials need a saved account, so PayPal isn’t offered for them when nothing is saved."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Gateway.php:177
+msgid "Brand name"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Gateway.php:180
+msgid "Shown on PayPal. Defaults to the site name."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Gateway.php:183
+msgid "Invoice prefix"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Gateway.php:186
 msgid "PayPal rejects repeated invoice numbers, so use a unique prefix per store on the same PayPal account."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:175
+#: includes/Modules/PayPalGateway/Gateway.php:189
 msgid "Buttons"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:179
+#: includes/Modules/PayPalGateway/Gateway.php:193
 msgid "Layout"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:182
+#: includes/Modules/PayPalGateway/Gateway.php:196
 msgid "Vertical"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:182
+#: includes/Modules/PayPalGateway/Gateway.php:196
 msgid "Horizontal"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:185
+#: includes/Modules/PayPalGateway/Gateway.php:199
 msgid "Color"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:189
+#: includes/Modules/PayPalGateway/Gateway.php:203
 msgid "Gold"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:190
+#: includes/Modules/PayPalGateway/Gateway.php:204
 msgid "Blue"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:191
+#: includes/Modules/PayPalGateway/Gateway.php:205
 msgid "Silver"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:192
+#: includes/Modules/PayPalGateway/Gateway.php:206
 msgid "White"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:193
+#: includes/Modules/PayPalGateway/Gateway.php:207
 msgid "Black"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:197
+#: includes/Modules/PayPalGateway/Gateway.php:211
 msgid "Shape"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:200
+#: includes/Modules/PayPalGateway/Gateway.php:214
 msgid "Rectangle"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:200
+#: includes/Modules/PayPalGateway/Gateway.php:214
 msgid "Pill"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:200
+#: includes/Modules/PayPalGateway/Gateway.php:214
 msgid "Sharp"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:203
+#: includes/Modules/PayPalGateway/Gateway.php:217
 msgid "Label"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:208
+#: includes/Modules/PayPalGateway/Gateway.php:222
 msgid "PayPal Checkout"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:209
+#: includes/Modules/PayPalGateway/Gateway.php:223
 msgid "Buy Now"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:210
+#: includes/Modules/PayPalGateway/Gateway.php:224
 msgid "Pay with PayPal"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:214
+#: includes/Modules/PayPalGateway/Gateway.php:228
 msgid "Pay Later messaging"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:216
+#: includes/Modules/PayPalGateway/Gateway.php:230
 msgid "Show Pay Later offers under the buttons where PayPal supports them"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:220
+#: includes/Modules/PayPalGateway/Gateway.php:234
 msgid "Cards and wallets"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:222
+#: includes/Modules/PayPalGateway/Gateway.php:236
 msgid "Card fields, Fastlane, Apple Pay and Google Pay need Advanced Credit and Debit Card Payments turned on for your PayPal app (Apps & Credentials → your app → Features). Each one shows only where PayPal says your account and the buyer are eligible."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:225
+#: includes/Modules/PayPalGateway/Gateway.php:239
 msgid "Card fields"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:227
+#: includes/Modules/PayPalGateway/Gateway.php:241
 msgid "Let buyers pay by card on the checkout page (PayPal Advanced Card Payments)"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:229
+#: includes/Modules/PayPalGateway/Gateway.php:243
 msgid "Card number, expiry and security code fields hosted by PayPal, with 3-D Secure. Cards are saved at PayPal for subscription renewals."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:236
+#: includes/Modules/PayPalGateway/Gateway.php:250
 msgid "When the bank or regulation requires it"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:237
+#: includes/Modules/PayPalGateway/Gateway.php:251
 msgid "On every card payment"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:241
+#: includes/Modules/PayPalGateway/Gateway.php:255
 msgid "Fastlane"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:243
+#: includes/Modules/PayPalGateway/Gateway.php:257
 msgid "Offer Fastlane by PayPal to guest buyers"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:245
+#: includes/Modules/PayPalGateway/Gateway.php:259
 msgid "Guests recognized by their email pay with a card saved in their Fastlane profile. US buyers in US dollars only; needs the card fields."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:250
+#: includes/Modules/PayPalGateway/Gateway.php:264
 msgid "Show Apple Pay through PayPal"
 msgstr ""
 
 #. translators: %s: URL of the domain association file
-#: includes/Modules/PayPalGateway/Gateway.php:254
+#: includes/Modules/PayPalGateway/Gateway.php:268
 #, php-format
 msgid "Add this site’s domain under Apple Pay in your PayPal app. Stackless serves the domain association file at %s. One-time payments only: carts that start a subscription hide it."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:261
+#: includes/Modules/PayPalGateway/Gateway.php:275
 msgid "Show Google Pay through PayPal"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:263
+#: includes/Modules/PayPalGateway/Gateway.php:277
 msgid "One-time payments only: carts that start a subscription hide it."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:268
+#: includes/Modules/PayPalGateway/Gateway.php:282
 msgid "Log API activity to WooCommerce → Status → Logs (stackless-paypal_gateway). Secrets are never logged."
 msgstr ""
 
 #. translators: 1: webhook URL, 2: list of event names
-#: includes/Modules/PayPalGateway/Gateway.php:284
+#: includes/Modules/PayPalGateway/Gateway.php:298
 #, php-format
 msgid "Saving the credentials adds this webhook to the PayPal app for you. On a site PayPal cannot reach yet, or when that fails, add this URL as a webhook in each PayPal app (live and sandbox): %1$s Subscribe to: %2$s Then paste the webhook ID above."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:312
+#: includes/Modules/PayPalGateway/Gateway.php:328
 msgid "PayPal is enabled but the client ID or secret for the selected environment is empty."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:320
+#: includes/Modules/PayPalGateway/Gateway.php:336
 msgid "Add the PayPal webhook ID. Without it, refunds made in PayPal, delayed payments and saved-account changes will not reach WooCommerce."
 msgstr ""
 
 #. translators: 1: sandbox or live, 2: PayPal error message
-#: includes/Modules/PayPalGateway/Gateway.php:356
+#: includes/Modules/PayPalGateway/Gateway.php:385
 #, php-format
 msgid "Creating the %1$s PayPal webhook failed: %2$s"
 msgstr ""
 
 #. translators: %s: sandbox or live
-#: includes/Modules/PayPalGateway/Gateway.php:366
+#: includes/Modules/PayPalGateway/Gateway.php:395
 #, php-format
 msgid "PayPal %s webhook connected."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:614
+#. translators: 1: sandbox or live, 2: PayPal error message
+#: includes/Modules/PayPalGateway/Gateway.php:412
+#, php-format
+msgid "Adding the new events to the %1$s PayPal webhook failed: %2$s"
+msgstr ""
+
+#. translators: 1: sandbox or live, 2: number of events
+#: includes/Modules/PayPalGateway/Gateway.php:417
+#, php-format
+msgid "PayPal %1$s webhook now also sends %2$d new event."
+msgid_plural "PayPal %1$s webhook now also sends %2$d new events."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Modules/PayPalGateway/Gateway.php:716
 msgid "PayPal could not take this payment. Please try again or choose another payment method."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:618
-#: includes/Modules/PayPalGateway/Gateway.php:696
-#: includes/Modules/PayPalGateway/Payments.php:221
-#: includes/Modules/PayPalGateway/Payments.php:763
+#: includes/Modules/PayPalGateway/Gateway.php:720
+#: includes/Modules/PayPalGateway/Gateway.php:802
+#: includes/Modules/PayPalGateway/Payments.php:231
+#: includes/Modules/PayPalGateway/Payments.php:787
 msgid "PayPal could not take this payment."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Gateway.php:674
+#: includes/Modules/PayPalGateway/Gateway.php:780
 msgid "PayPal renewal hit an unexpected error before it could be confirmed."
 msgstr ""
 
@@ -7530,20 +7916,30 @@ msgstr ""
 msgid "Customers cannot pay with real PayPal accounts until sandbox mode is turned off."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Health.php:63
+#: includes/Modules/PayPalGateway/Health.php:64
+msgid "PayPal refused to save a buyer’s payment method"
+msgstr ""
+
+#. translators: %s: PayPal issue code
+#: includes/Modules/PayPalGateway/Health.php:66
+#, php-format
+msgid "PayPal answered %s. For 12 hours, checkouts don’t ask PayPal to save, and new subscriptions paid with PayPal renew by invoice. Turn on Vault (Save payment methods) for your PayPal app, then save the PayPal settings to try again."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Health.php:71
 msgid "Fastlane needs the PayPal card fields"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Health.php:63
+#: includes/Modules/PayPalGateway/Health.php:71
 msgid "Turn on card fields too, or Fastlane stays hidden."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Health.php:74
+#: includes/Modules/PayPalGateway/Health.php:82
 msgid "Claimed but never finished; PayPal retries it."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Module.php:23
-msgid "PayPal Smart Buttons and Pay Later on the block and classic checkout, with optional card fields, Fastlane, Apple Pay and Google Pay. Refunds, and saved PayPal accounts and cards that renew subscriptions automatically. Uses PayPal’s REST APIs directly."
+msgid "PayPal buttons and Pay Later on both checkouts, with optional card fields, Fastlane, Apple Pay, Google Pay and renewals."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -7556,347 +7952,360 @@ msgstr ""
 msgid "WooCommerce → Settings → Payments → PayPal"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Module.php:115
+#: includes/Modules/PayPalGateway/Module.php:120
 msgid "Whether checkout must save the PayPal account for automatic renewals."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Module.php:217
-msgid "PayPal could not start. Please try again or choose another payment method."
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Module.php:218
-msgid "PayPal approved. Place your order to finish."
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Module.php:219
-msgid "Your PayPal account will be saved for future payments."
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Module.php:220
-msgid "PayPal is not available for this currency."
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Module.php:221
-msgid "You closed PayPal before finishing. Use the button again when you are ready."
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Module.php:222
-#: templates/paypal_gateway/payment-fields.php:50
-msgid "Or pay with a card"
-msgstr ""
-
-#: includes/Modules/PayPalGateway/Module.php:223
-msgid "Name on card"
+#: includes/Modules/PayPalGateway/Module.php:126
+msgid "Whether subscriptions paid with PayPal renew by emailed invoice, because PayPal accounts are not saved."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Module.php:228
-#: includes/Modules/PayPalGateway/Payments.php:681
-msgid "The card was declined. Try another card or payment method."
+msgid "PayPal could not start. Please try again or choose another payment method."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Module.php:229
-msgid "Your bank could not verify this card. Try again or use another card."
+msgid "PayPal approved. Place your order to finish."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Module.php:230
-msgid "Your card will be saved securely by PayPal for future renewals."
+msgid "Your PayPal account will be saved for future payments."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Module.php:231
-msgid "Enter your email address to check for a Fastlane profile."
+#: templates/paypal_gateway/payment-fields.php:35
+msgid "You pay with PayPal today. Before each renewal, we email you an invoice to pay."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Module.php:232
+msgid "PayPal is not available for this currency."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:233
+msgid "You closed PayPal before finishing. Use the button again when you are ready."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:234
+#: templates/paypal_gateway/payment-fields.php:53
+msgid "Or pay with a card"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:235
+msgid "Name on card"
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:240
+#: includes/Modules/PayPalGateway/Payments.php:705
+msgid "The card was declined. Try another card or payment method."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:241
+msgid "Your bank could not verify this card. Try again or use another card."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:242
+msgid "Your card will be saved securely by PayPal for future renewals."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:243
+msgid "Enter your email address to check for a Fastlane profile."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Module.php:244
 msgid "The wallet payment did not finish. Try again or choose another way to pay."
 msgstr ""
 
 #. translators: %s: site name
-#: includes/Modules/PayPalGateway/OrderBuilder.php:93
+#: includes/Modules/PayPalGateway/OrderBuilder.php:94
 #, php-format
 msgid "Subscription renewal – %s"
 msgstr ""
 
 #. translators: %s: store name
-#: includes/Modules/PayPalGateway/OrderBuilder.php:187
+#: includes/Modules/PayPalGateway/OrderBuilder.php:188
 #, php-format
 msgid "Future payments to %s"
 msgstr ""
 
 #. translators: %s: store name
-#: includes/Modules/PayPalGateway/OrderBuilder.php:311
+#: includes/Modules/PayPalGateway/OrderBuilder.php:312
 #, php-format
 msgid "Order from %s"
 msgstr ""
 
 #. translators: %s: currency code
 #: includes/Modules/PayPalGateway/Payments.php:90
-#: includes/Modules/PayPalGateway/Payments.php:127
+#: includes/Modules/PayPalGateway/Payments.php:126
 #, php-format
 msgid "PayPal cannot take payments in %s."
 msgstr ""
 
 #: includes/Modules/PayPalGateway/Payments.php:95
-#: includes/Modules/PayPalGateway/Payments.php:130
+#: includes/Modules/PayPalGateway/Payments.php:129
 msgid "Nothing to pay today. Use the PayPal button again to save your account for future payments."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:107
-#: includes/Modules/PayPalGateway/Payments.php:143
+#: includes/Modules/PayPalGateway/Payments.php:106
+#: includes/Modules/PayPalGateway/Payments.php:141
 msgid "PayPal did not return an order."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:123
+#: includes/Modules/PayPalGateway/Payments.php:122
 msgid "This order does not need payment."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:166
+#: includes/Modules/PayPalGateway/Payments.php:173
 msgid "PayPal did not return a setup token."
 msgstr ""
 
 #. translators: %s: currency code
-#: includes/Modules/PayPalGateway/Payments.php:185
+#: includes/Modules/PayPalGateway/Payments.php:192
 #, php-format
 msgid "PayPal cannot take payments in %s. Choose another payment method."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:200
-#: includes/Modules/PayPalGateway/Payments.php:217
+#: includes/Modules/PayPalGateway/Payments.php:210
+#: includes/Modules/PayPalGateway/Payments.php:227
 msgid "Your PayPal session expired. Please use the PayPal button again."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:210
-#: includes/Modules/PayPalGateway/Payments.php:238
+#: includes/Modules/PayPalGateway/Payments.php:220
+#: includes/Modules/PayPalGateway/Payments.php:247
 msgid "PayPal did not return an approval link."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:267
+#: includes/Modules/PayPalGateway/Payments.php:276
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:280
+#: includes/Modules/PayPalGateway/Payments.php:289
 msgid "This PayPal payment belongs to a different order. Please use the PayPal button again."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:288
+#: includes/Modules/PayPalGateway/Payments.php:297
 msgid "PayPal has not approved this payment yet. Please finish in the PayPal window."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:292
+#: includes/Modules/PayPalGateway/Payments.php:301
 msgid "The order currency changed after PayPal approved the payment. Please use the PayPal button again."
 msgstr ""
 
 #. translators: 1: PayPal order id, 2: liability shift
-#: includes/Modules/PayPalGateway/Payments.php:301
+#: includes/Modules/PayPalGateway/Payments.php:310
 #, php-format
 msgid "PayPal card payment %1$s was not captured: 3-D Secure did not pass (liability shift %2$s)."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:306
+#: includes/Modules/PayPalGateway/Payments.php:315
 msgid "Your bank could not verify this card. Use another card or payment method."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:307
+#: includes/Modules/PayPalGateway/Payments.php:316
 msgid "Your bank could not verify this card right now. Try again, or use another card."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:316
+#: includes/Modules/PayPalGateway/Payments.php:325
 msgid "Your order total changed after PayPal approved the payment. Please use the PayPal button again."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:337
+#: includes/Modules/PayPalGateway/Payments.php:346
 msgid "PayPal declined that funding source. Please use the PayPal button again and pick another way to pay."
 msgstr ""
 
 #. translators: %s: PayPal error
-#: includes/Modules/PayPalGateway/Payments.php:341
+#: includes/Modules/PayPalGateway/Payments.php:350
 #, php-format
 msgid "PayPal payment failed: %s"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:351
-#: includes/Modules/PayPalGateway/Payments.php:598
-#: includes/Modules/PayPalGateway/Payments.php:708
+#: includes/Modules/PayPalGateway/Payments.php:360
+#: includes/Modules/PayPalGateway/Payments.php:615
+#: includes/Modules/PayPalGateway/Payments.php:732
 msgid "This order is already being processed. Refresh the page in a moment."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:364
+#: includes/Modules/PayPalGateway/Payments.php:373
 msgid "PayPal returned a payment for a different order."
 msgstr ""
 
 #. translators: %s: PayPal capture id
-#: includes/Modules/PayPalGateway/Payments.php:389
+#: includes/Modules/PayPalGateway/Payments.php:398
 #, php-format
 msgid "PayPal declined the payment (capture %s)."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:397
-#: includes/Modules/PayPalGateway/Payments.php:456
+#: includes/Modules/PayPalGateway/Payments.php:406
+#: includes/Modules/PayPalGateway/Payments.php:465
 msgid "PayPal declined the payment. Please try another way to pay."
 msgstr ""
 
 #. translators: 1: amount PayPal captured, 2: order total
-#: includes/Modules/PayPalGateway/Payments.php:403
+#: includes/Modules/PayPalGateway/Payments.php:412
 #, php-format
 msgid "PayPal captured %1$s but the order total is %2$s. Check the payment in PayPal before fulfilling."
 msgstr ""
 
 #. translators: 1: capture id, 2: PayPal reason code
-#: includes/Modules/PayPalGateway/Payments.php:423
+#: includes/Modules/PayPalGateway/Payments.php:432
 #, php-format
 msgid "PayPal payment %1$s is pending (%2$s). The order updates when PayPal confirms it."
 msgstr ""
 
 #. translators: %s: capture id
-#: includes/Modules/PayPalGateway/Payments.php:433
+#: includes/Modules/PayPalGateway/Payments.php:442
 #, php-format
 msgid "PayPal payment captured (%s)."
 msgstr ""
 
 #. translators: 1: authorization id, 2: status
-#: includes/Modules/PayPalGateway/Payments.php:454
+#: includes/Modules/PayPalGateway/Payments.php:463
 #, php-format
 msgid "PayPal authorization %1$s is %2$s."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:459
+#: includes/Modules/PayPalGateway/Payments.php:468
 msgid "The PayPal authorization amount does not match the order total. Check it in PayPal before capturing."
 msgstr ""
 
 #. translators: %s: authorization id
-#: includes/Modules/PayPalGateway/Payments.php:466
+#: includes/Modules/PayPalGateway/Payments.php:475
 #, php-format
 msgid "PayPal payment authorized (%s). Change the order to Processing or Completed to capture it."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:473
+#: includes/Modules/PayPalGateway/Payments.php:482
 msgid "PayPal did not report a payment for this order."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:491
+#: includes/Modules/PayPalGateway/Payments.php:501
 msgid "PayPal is still saving the buyer’s account for renewals; it will be attached when PayPal confirms it."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:513
+#: includes/Modules/PayPalGateway/Payments.php:527
 msgid "PayPal is still saving the card for renewals; it will be attached when PayPal confirms it."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:568
+#: includes/Modules/PayPalGateway/Payments.php:585
 msgid "Card saved at PayPal for automatic renewals."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:569
+#: includes/Modules/PayPalGateway/Payments.php:586
 msgid "PayPal account saved for automatic renewals."
 msgstr ""
 
 #. translators: %s: error
-#: includes/Modules/PayPalGateway/Payments.php:589
+#: includes/Modules/PayPalGateway/Payments.php:606
 #, php-format
 msgid "Saving the PayPal account failed: %s"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:613
+#: includes/Modules/PayPalGateway/Payments.php:630
 msgid "PayPal has not approved saving this account yet. Please finish in the PayPal window."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:622
+#: includes/Modules/PayPalGateway/Payments.php:639
 msgid "PayPal did not return a saved payment token."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:637
+#: includes/Modules/PayPalGateway/Payments.php:654
 msgid "Use the PayPal button to connect your account first."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:658
+#: includes/Modules/PayPalGateway/Payments.php:675
 msgid "Fastlane cannot take this payment. Choose another payment method."
 msgstr ""
 
 #. translators: %s: PayPal error
-#: includes/Modules/PayPalGateway/Payments.php:680
+#: includes/Modules/PayPalGateway/Payments.php:704
 #, php-format
 msgid "Fastlane payment failed: %s"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:692
+#: includes/Modules/PayPalGateway/Payments.php:716
 msgid "Your bank needs to verify this card, but PayPal did not return a verification page."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:737
-#: includes/Modules/PayPalGateway/Payments.php:747
+#: includes/Modules/PayPalGateway/Payments.php:761
+#: includes/Modules/PayPalGateway/Payments.php:771
 msgid "This PayPal approval does not match the order."
 msgstr ""
 
 #. translators: %s: currency
-#: includes/Modules/PayPalGateway/Payments.php:787
+#: includes/Modules/PayPalGateway/Payments.php:811
 #, php-format
 msgid "PayPal cannot charge in %s."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:797
+#: includes/Modules/PayPalGateway/Payments.php:821
 msgid "The saved PayPal account belongs to the other PayPal environment (sandbox vs live). Ask the customer to update their payment method."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:841
+#: includes/Modules/PayPalGateway/Payments.php:865
 msgid "PayPal needs the customer to approve this payment, so it cannot be charged automatically."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:852
+#: includes/Modules/PayPalGateway/Payments.php:876
 msgid "Another process is already charging this renewal."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:879
+#: includes/Modules/PayPalGateway/Payments.php:903
 msgid "The saved PayPal account belongs to a different customer."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:891
+#: includes/Modules/PayPalGateway/Payments.php:915
 msgid "No saved PayPal account for this subscription."
 msgstr ""
 
 #. translators: %s: error message
-#: includes/Modules/PayPalGateway/Payments.php:911
+#: includes/Modules/PayPalGateway/Payments.php:935
 #, php-format
 msgid "PayPal renewal payment failed: %s"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:927
+#: includes/Modules/PayPalGateway/Payments.php:951
 msgid "This payment was only authorized, not captured. Cancel the order to void the authorization instead."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:932
+#: includes/Modules/PayPalGateway/Payments.php:956
 msgid "This order has no PayPal payment to refund."
 msgstr ""
 
 #. translators: %s: refund status
-#: includes/Modules/PayPalGateway/Payments.php:953
+#: includes/Modules/PayPalGateway/Payments.php:977
 #, php-format
 msgid "PayPal did not complete the refund (status: %s)."
 msgstr ""
 
 #. translators: 1: amount, 2: refund id, 3: status
-#: includes/Modules/PayPalGateway/Payments.php:958
+#: includes/Modules/PayPalGateway/Payments.php:982
 #, php-format
 msgid "Refunded %1$s through PayPal (refund %2$s, %3$s)."
 msgstr ""
 
 #. translators: %s: error
-#: includes/Modules/PayPalGateway/Payments.php:1000
+#: includes/Modules/PayPalGateway/Payments.php:1024
 #, php-format
 msgid "Capturing the PayPal authorization failed: %s"
 msgstr ""
 
 #. translators: 1: capture id, 2: status
-#: includes/Modules/PayPalGateway/Payments.php:1014
+#: includes/Modules/PayPalGateway/Payments.php:1038
 #, php-format
 msgid "PayPal authorization captured (%1$s, %2$s)."
 msgstr ""
 
 #. translators: %s: error
-#: includes/Modules/PayPalGateway/Payments.php:1030
+#: includes/Modules/PayPalGateway/Payments.php:1054
 #, php-format
 msgid "Voiding the PayPal authorization failed: %s"
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Payments.php:1035
+#: includes/Modules/PayPalGateway/Payments.php:1059
 msgid "PayPal authorization voided."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Payments.php:1109
+msgid "PayPal can’t start this subscription without a payment today. Choose another payment method."
 msgstr ""
 
 #. translators: %s: PayPal account email
@@ -7942,48 +8351,62 @@ msgstr ""
 msgid "Charging the saved PayPal method failed: %s"
 msgstr ""
 
+#: includes/Modules/PayPalGateway/Vault.php:90
+msgid "PayPal accounts and cards are not saved on this store, so this subscription renews by invoice."
+msgstr ""
+
+#. translators: %s: PayPal issue code, e.g. NOT_ENABLED_TO_VAULT_PAYMENT_SOURCE
+#: includes/Modules/PayPalGateway/Vault.php:95
+#, php-format
+msgid "PayPal refused to save the buyer’s payment method (%s), so this subscription renews by invoice. Turn on Vault (Save payment methods) for your PayPal app to charge renewals automatically."
+msgstr ""
+
+#: includes/Modules/PayPalGateway/Vault.php:99
+msgid "PayPal did not return a saved payment method, so this subscription renews by invoice."
+msgstr ""
+
 #. translators: 1: captured amount, 2: order total
-#: includes/Modules/PayPalGateway/Webhook.php:262
+#: includes/Modules/PayPalGateway/Webhook.php:268
 #, php-format
 msgid "PayPal reported a capture of %1$s but the order total is %2$s. Check it in PayPal before fulfilling."
 msgstr ""
 
 #. translators: %s: capture id
-#: includes/Modules/PayPalGateway/Webhook.php:272
+#: includes/Modules/PayPalGateway/Webhook.php:278
 #, php-format
 msgid "PayPal confirmed the payment (%s)."
 msgstr ""
 
 #. translators: %s: PayPal reason code
-#: includes/Modules/PayPalGateway/Webhook.php:292
+#: includes/Modules/PayPalGateway/Webhook.php:298
 #, php-format
 msgid "PayPal payment is pending (%s)."
 msgstr ""
 
 #. translators: %s: capture id
-#: includes/Modules/PayPalGateway/Webhook.php:306
+#: includes/Modules/PayPalGateway/Webhook.php:312
 #, php-format
 msgid "PayPal reported capture %s as denied after it was marked paid. Check it in PayPal."
 msgstr ""
 
 #. translators: %s: capture id
-#: includes/Modules/PayPalGateway/Webhook.php:310
+#: includes/Modules/PayPalGateway/Webhook.php:316
 #, php-format
 msgid "PayPal denied the payment (%s)."
 msgstr ""
 
-#: includes/Modules/PayPalGateway/Webhook.php:346
+#: includes/Modules/PayPalGateway/Webhook.php:352
 msgid "PayPal reported a refund in a different currency. Record it manually."
 msgstr ""
 
 #. translators: %s: PayPal refund id
-#: includes/Modules/PayPalGateway/Webhook.php:359
+#: includes/Modules/PayPalGateway/Webhook.php:365
 #, php-format
 msgid "Refunded in PayPal (%s)"
 msgstr ""
 
 #. translators: %s: capture id
-#: includes/Modules/PayPalGateway/Webhook.php:378
+#: includes/Modules/PayPalGateway/Webhook.php:384
 #, php-format
 msgid "PayPal reversed payment %s (chargeback or buyer dispute). Review it in PayPal."
 msgstr ""
@@ -8197,7 +8620,7 @@ msgid "Paystack"
 msgstr ""
 
 #: includes/Modules/PaystackGateway/Module.php:23
-msgid "Paystack for stores in Nigeria, Ghana, South Africa, Kenya and Côte d’Ivoire: cards, bank transfer, USSD, mobile money and Apple Pay on Paystack’s hosted checkout. Each payment is verified with Paystack before the order is marked paid, refunds go back through Paystack, and signed webhooks bring in refunds and disputes made in the Paystack dashboard."
+msgid "Paystack's hosted checkout for Nigeria, Ghana, South Africa, Kenya and Côte d'Ivoire. Refunds and disputes sync."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -8353,12 +8776,8 @@ msgstr ""
 msgid "Amount per item, chosen or default, in the cart currency."
 msgstr ""
 
-#: includes/Modules/PayWhatYouLike/Module.php:34
-msgid "Pay What You Like"
-msgstr ""
-
 #: includes/Modules/PayWhatYouLike/Module.php:39
-msgid "Let buyers choose what to pay for a product, with a minimum, a suggested amount, quick amounts and an optional maximum. Works on product pages, block and classic cart and checkout, and buy links."
+msgid "Let buyers choose what to pay, with a minimum, a suggested amount, quick amounts and an optional maximum."
 msgstr ""
 
 #: includes/Modules/PayWhatYouLike/Module.php:58
@@ -8853,7 +9272,7 @@ msgid "Polar subscription revoked immediately."
 msgstr ""
 
 #: includes/Modules/PolarGateway/Module.php:23
-msgid "Polar as a merchant of record: hosted checkout with sales tax and VAT handled for you, one-time orders, pay links, and single-product subscriptions with free trials that Polar renews. Payments, renewals, refunds and cancellations sync both ways through signed webhooks."
+msgid "Polar as merchant of record: hosted checkout with tax handled, pay links, and subscriptions with trials that Polar renews."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -9317,15 +9736,12 @@ msgid "ISBNs starting with 979 have no ISBN-10. Enter it as the ISBN-13 instead.
 msgstr ""
 
 #: includes/Modules/ProductEnhancements/Module.php:31
-msgid "Product Details Table"
+#: includes/Modules/ProductEnhancements/Module.php:48
+msgid "Product details table"
 msgstr ""
 
 #: includes/Modules/ProductEnhancements/Module.php:36
-msgid "Add a specifications table to products with presets for physical goods, downloads, books, software and services. Values fill in from WooCommerce data and feed product schema."
-msgstr ""
-
-#: includes/Modules/ProductEnhancements/Module.php:48
-msgid "Product details table"
+msgid "A specifications table on product pages, with presets by product type. Values fill in from WooCommerce and feed schema."
 msgstr ""
 
 #: includes/Modules/ProductEnhancements/Module.php:48
@@ -9398,11 +9814,11 @@ msgid "Only the first %d extra details are kept."
 msgstr ""
 
 #: includes/Modules/QuantityLimits/Module.php:35
-msgid "Min/Max Quantity"
+msgid "Min/max quantity"
 msgstr ""
 
 #: includes/Modules/QuantityLimits/Module.php:40
-msgid "Set minimum, maximum and step quantities store-wide, per product and per variation. Enforced on the classic cart and the Cart/Checkout blocks."
+msgid "Minimum, maximum and step quantities store-wide, per product and per variation, on both carts and checkouts."
 msgstr ""
 
 #: includes/Modules/QuantityLimits/Module.php:52
@@ -9817,7 +10233,7 @@ msgid "Razorpay"
 msgstr ""
 
 #: includes/Modules/RazorpayGateway/Module.php:23
-msgid "Take UPI, cards, netbanking and wallets with Razorpay Checkout, and renew subscriptions automatically through card e-mandates, UPI Autopay and eNACH. Renewal debits start early to cover the bank’s pre-debit notice, and settle, refund and sync through Razorpay’s signed webhook."
+msgid "UPI, cards, netbanking and wallets with Razorpay Checkout, and automatic renewals through e-mandates and UPI Autopay."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -10286,7 +10702,7 @@ msgid "Revolut"
 msgstr ""
 
 #: includes/Modules/RevolutGateway/Module.php:23
-msgid "Take cards, Revolut Pay and the other methods switched on in your Revolut merchant account on Revolut’s hosted page, save cards for subscriptions and renew them automatically. Refunds, payment updates and disputes sync from Revolut."
+msgid "Cards, Revolut Pay and your other Revolut methods on Revolut's hosted page, with saved cards and automatic renewals."
 msgstr ""
 
 #. translators: %s: link to the gateway settings
@@ -10511,15 +10927,12 @@ msgid "a card"
 msgstr ""
 
 #: includes/Modules/SavedCarts/Module.php:27
-msgid "Saved Carts & Order Again"
+#: includes/Modules/SavedCarts/Module.php:53
+msgid "Saved carts & order again"
 msgstr ""
 
 #: includes/Modules/SavedCarts/Module.php:32
 msgid "Customers save their cart under a name, restore it later, and reorder from any past order. Adds a Saved carts tab to My Account."
-msgstr ""
-
-#: includes/Modules/SavedCarts/Module.php:53
-msgid "Saved carts & order again"
 msgstr ""
 
 #: includes/Modules/SavedCarts/Module.php:57
@@ -10612,15 +11025,12 @@ msgid "Products"
 msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:30
-msgid "Service Products"
+#: includes/Modules/ServiceProducts/Module.php:46
+msgid "Service products"
 msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:35
-msgid "Mark products as services: no shipping, plus after-payment instructions and an optional booking or intake link on the thank-you page, emails and the customer account."
-msgstr ""
-
-#: includes/Modules/ServiceProducts/Module.php:46
-msgid "Service products"
+msgid "Mark products as services: no shipping, plus after-payment instructions and an optional booking link."
 msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:46
@@ -10638,10 +11048,6 @@ msgstr ""
 #: includes/Modules/ServiceProducts/Module.php:269
 #, php-format
 msgid "%s: what happens next"
-msgstr ""
-
-#: includes/Modules/ServiceProducts/Module.php:60
-msgid "Emails"
 msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:61
@@ -10691,10 +11097,6 @@ msgstr ""
 
 #: includes/Modules/ServiceProducts/Module.php:219
 msgid "The booking link must start with http:// or https://. It was not saved."
-msgstr ""
-
-#: includes/Modules/SoldCount/Module.php:25
-msgid "Sold Count"
 msgstr ""
 
 #: includes/Modules/SoldCount/Module.php:30
@@ -11104,7 +11506,7 @@ msgid "Square"
 msgstr ""
 
 #: includes/Modules/SquareGateway/Module.php:23
-msgid "Take cards, Apple Pay and Google Pay with Square’s Web Payments SDK on classic and block checkout, save cards on file, and renew subscriptions automatically. Charges in your Square location’s currency; refunds and card updates sync through a signed webhook created for you."
+msgid "Cards, Apple Pay and Google Pay with Square on both checkouts, cards on file and automatic renewals."
 msgstr ""
 
 #. translators: 1: link to the gateway settings, 2: webhook URL
@@ -11257,15 +11659,12 @@ msgid "Square %s webhook connected and its signature key saved."
 msgstr ""
 
 #: includes/Modules/StockUrgency/Module.php:30
-msgid "Stock Urgency Labels"
+#: includes/Modules/StockUrgency/Module.php:47
+msgid "Stock urgency labels"
 msgstr ""
 
 #: includes/Modules/StockUrgency/Module.php:35
 msgid "Show \"Only 3 left\" style labels when stock runs low, with separate low and very-low thresholds and messages."
-msgstr ""
-
-#: includes/Modules/StockUrgency/Module.php:47
-msgid "Stock urgency labels"
 msgstr ""
 
 #: includes/Modules/StockUrgency/Module.php:47
@@ -12170,7 +12569,7 @@ msgid "Stripe paused collection for this subscription."
 msgstr ""
 
 #: includes/Modules/StripeGateway/Module.php:30
-msgid "Take cards, Apple Pay, Google Pay, Link and local payment methods with Stripe, save cards, and renew subscriptions automatically. Includes Stripe Managed Payments, with Stripe as merchant of record for digital products."
+msgid "Cards, Apple Pay, Google Pay, Link and local methods with Stripe, saved cards and renewals, plus Stripe Managed Payments."
 msgstr ""
 
 #: includes/Modules/StripeGateway/Module.php:129
@@ -12498,30 +12897,30 @@ msgstr ""
 msgid "Event mode does not match the signing secret."
 msgstr ""
 
-#: includes/Modules/StripeGateway/Webhooks.php:213
+#: includes/Modules/StripeGateway/Webhooks.php:217
 msgid "Refunded in the Stripe Dashboard."
 msgstr ""
 
 #. translators: %s: refunded amount
-#: includes/Modules/StripeGateway/Webhooks.php:221
+#: includes/Modules/StripeGateway/Webhooks.php:225
 #, php-format
 msgid "Recorded a %s refund made in Stripe."
 msgstr ""
 
 #. translators: 1: dispute amount, 2: dispute reason, 3: dispute id
-#: includes/Modules/StripeGateway/Webhooks.php:244
+#: includes/Modules/StripeGateway/Webhooks.php:248
 #, php-format
 msgid "The customer disputed this payment (%1$s, reason: %2$s). Respond in the Stripe Dashboard before the deadline. Dispute %3$s."
 msgstr ""
 
 #: includes/Modules/Wishlist/Module.php:40
 #: includes/Modules/Wishlist/Module.php:70
-#: includes/Modules/Wishlist/Module.php:598
-#: includes/Modules/Wishlist/Module.php:720
-#: includes/Modules/Wishlist/Module.php:736
-#: includes/Modules/Wishlist/Module.php:766
-#: includes/Modules/Wishlist/Module.php:776
-#: includes/Modules/Wishlist/Module.php:793
+#: includes/Modules/Wishlist/Module.php:599
+#: includes/Modules/Wishlist/Module.php:721
+#: includes/Modules/Wishlist/Module.php:737
+#: includes/Modules/Wishlist/Module.php:767
+#: includes/Modules/Wishlist/Module.php:777
+#: includes/Modules/Wishlist/Module.php:794
 #: templates/wishlist/list.php:23
 #: assets/wishlist/wishlist-block.js:13
 #: assets/wishlist/wishlist-block.js:20
@@ -12529,7 +12928,7 @@ msgid "Wishlist"
 msgstr ""
 
 #: includes/Modules/Wishlist/Module.php:45
-msgid "Guest and account wishlists that merge on sign-in, with buttons on product pages and shop grids, a wishlist page, a My Account tab, share links and move to cart."
+msgid "Guest and account wishlists that merge on sign-in, with buttons on product pages and grids, share links and move to cart."
 msgstr ""
 
 #: includes/Modules/Wishlist/Module.php:74
@@ -12642,16 +13041,16 @@ msgstr ""
 msgid "Saved to wishlist"
 msgstr ""
 
-#: includes/Modules/Wishlist/Module.php:650
+#: includes/Modules/Wishlist/Module.php:651
 msgid "This wishlist link is no longer available."
 msgstr ""
 
 #: includes/Modules/WooCommerceOptimizer/Module.php:26
-msgid "WooCommerce Optimizer"
+msgid "WooCommerce optimizer"
 msgstr ""
 
 #: includes/Modules/WooCommerceOptimizer/Module.php:31
-msgid "Load WooCommerce scripts and styles only where they are used, stop cart and checkout prefetching, defer store scripts and keep sessions and logs lean."
+msgid "Load WooCommerce scripts only where they are used, stop cart prefetching, defer store scripts and keep sessions lean."
 msgstr ""
 
 #: includes/Modules/WooCommerceOptimizer/Module.php:43
@@ -12818,7 +13217,7 @@ msgstr ""
 msgid "Hours a guest cart session is kept. WooCommerce keeps 48. Logged-in customers keep their saved cart either way."
 msgstr ""
 
-#: stackless-lite.php:46
+#: stackless-lite.php:47
 msgid "Stackless Lite is idle because Stackless is active. Stackless includes every Lite module and uses the same settings and data, so you can deactivate and delete Stackless Lite."
 msgstr ""
 
@@ -12900,11 +13299,11 @@ msgstr ""
 msgid "Back to the store"
 msgstr ""
 
-#: templates/paypal_gateway/payment-fields.php:32
+#: templates/paypal_gateway/payment-fields.php:33
 msgid "Your PayPal account will be saved so future subscription payments are taken automatically. You can remove it any time in your PayPal account."
 msgstr ""
 
-#: templates/paypal_gateway/payment-fields.php:59
+#: templates/paypal_gateway/payment-fields.php:62
 msgid "Place your order and you will be sent to PayPal to pay."
 msgstr ""
 

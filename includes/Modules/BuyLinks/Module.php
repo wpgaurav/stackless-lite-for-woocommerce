@@ -22,12 +22,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Buy Links', 'stackless-lite');
+        return __('Buy links', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Shareable links that fill the cart and open checkout, with coupons, multiple products and tamper-proof signatures, plus an optional Buy now button.', 'stackless-lite');
+        return __('Shareable links that fill the cart and open checkout, with coupons, several products and tamper-proof signatures.', 'stackless-lite');
     }
 
     public function group(): string

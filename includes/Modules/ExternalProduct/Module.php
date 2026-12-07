@@ -30,12 +30,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('External Product Extras', 'stackless-lite');
+        return __('External product extras', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Control rel and target on External/Affiliate product links, hide their prices, count outbound clicks, and make sure they can never be added to the cart.', 'stackless-lite');
+        return __('Control rel and target on external product links, hide their prices, count outbound clicks and keep them out of the cart.', 'stackless-lite');
     }
 
     public function group(): string

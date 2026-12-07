@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Take cards, iDEAL, Bancontact, PayPal, Apple Pay and every other method switched on in Mollie on Mollie’s hosted checkout, save cards, PayPal and SEPA Direct Debit mandates, and renew subscriptions automatically. Refunds and payment updates sync from Mollie.', 'stackless-lite');
+        return __('Cards, iDEAL, Bancontact, PayPal and every method on in Mollie, with saved mandates and automatic renewals.', 'stackless-lite');
     }
 
     public function group(): string

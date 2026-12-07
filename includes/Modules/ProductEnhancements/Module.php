@@ -28,12 +28,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Product Details Table', 'stackless-lite');
+        return __('Product details table', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Add a specifications table to products with presets for physical goods, downloads, books, software and services. Values fill in from WooCommerce data and feed product schema.', 'stackless-lite');
+        return __('A specifications table on product pages, with presets by product type. Values fill in from WooCommerce and feed schema.', 'stackless-lite');
     }
 
     public function group(): string

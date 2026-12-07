@@ -32,12 +32,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Min/Max Quantity', 'stackless-lite');
+        return __('Min/max quantity', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Set minimum, maximum and step quantities store-wide, per product and per variation. Enforced on the classic cart and the Cart/Checkout blocks.', 'stackless-lite');
+        return __('Minimum, maximum and step quantities store-wide, per product and per variation, on both carts and checkouts.', 'stackless-lite');
     }
 
     public function group(): string

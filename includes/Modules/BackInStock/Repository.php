@@ -38,6 +38,8 @@ final class Repository
             PRIMARY KEY  (id),
             UNIQUE KEY email_product (email,product_id),
             KEY status_product (status,product_id),
+            KEY status_created (status,created_at),
+            KEY status_updated (status,updated_at),
             KEY parent_id (parent_id)
         ) {$collate};");
     }
@@ -228,6 +230,23 @@ final class Repository
     {
         global $wpdb;
         return (int) $wpdb->delete(self::table(), ['email' => $email], ['%s']);
+    }
+
+    /**
+     * Delete expired unconfirmed sign-ups and finished alerts past retention, oldest first.
+     * Confirmed alerts waiting for stock stay. Returns the rows deleted.
+     */
+    public function purge(string $pending_before, string $finished_before, int $limit): int
+    {
+        global $wpdb;
+        $deleted = $wpdb->query($wpdb->prepare(
+            "DELETE FROM %i WHERE (status = 'pending' AND created_at < %s) OR (status IN ('notified', 'failed', 'unsubscribed') AND updated_at < %s) ORDER BY id ASC LIMIT %d",
+            self::table(),
+            $pending_before,
+            $finished_before,
+            $limit
+        ));
+        return (int) $deleted;
     }
 
     public function deleteByProduct(int $product_id): void

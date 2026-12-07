@@ -12,6 +12,7 @@
  * @var string $context        checkout|order-pay|add-payment-method
  * @var string $mode           order|setup
  * @var bool   $requires_vault
+ * @var bool   $renews_by_invoice Subscriptions bought now renew by emailed invoice (nothing is saved at PayPal).
  * @var string $intent         capture|authorize
  * @var string $currency
  * @var string $total
@@ -30,6 +31,8 @@ defined('ABSPATH') || exit;
 
 	<?php if ($requires_vault) : ?>
 		<p class="stackless-paypal__vault-note"><?php esc_html_e('Your PayPal account will be saved so future subscription payments are taken automatically. You can remove it any time in your PayPal account.', 'stackless-lite'); ?></p>
+	<?php elseif (!empty($renews_by_invoice)) : ?>
+		<p class="stackless-paypal__vault-note"><?php esc_html_e('You pay with PayPal today. Before each renewal, we email you an invoice to pay.', 'stackless-lite'); ?></p>
 	<?php endif; ?>
 
 	<div

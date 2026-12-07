@@ -22,7 +22,7 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Sold Count', 'stackless-lite');
+        return __('Sold count', 'stackless-lite');
     }
 
     public function description(): string

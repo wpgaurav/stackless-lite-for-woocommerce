@@ -322,6 +322,33 @@ class Api
     }
 
     /**
+     * Replace a webhook's event list, so a webhook created by an older version receives new events.
+     *
+     * @param string[] $events
+     * @return array|\WP_Error
+     */
+    public function updateWebhookEvents(string $id, array $events)
+    {
+        return $this->request('PATCH', 'v1/notifications/webhooks/' . rawurlencode($id), [[
+            'op' => 'replace',
+            'path' => '/event_types',
+            'value' => array_map(static function (string $name): array {
+                return ['name' => $name];
+            }, array_values($events)),
+        ]]);
+    }
+
+    /**
+     * Accept liability for a dispute; PayPal refunds the buyer and closes the case.
+     *
+     * @return array|\WP_Error
+     */
+    public function acceptClaim(string $disputeId, string $note, string $requestId = '')
+    {
+        return $this->request('POST', 'v1/customer/disputes/' . rawurlencode($disputeId) . '/accept-claim', ['note' => $note], $requestId !== '' ? ['PayPal-Request-Id' => $requestId] : []);
+    }
+
+    /**
      * Ask PayPal whether a webhook delivery is genuine.
      *
      * The event is passed through as the raw request body: re-encoding it would

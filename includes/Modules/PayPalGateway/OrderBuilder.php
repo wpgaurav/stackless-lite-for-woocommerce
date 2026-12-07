@@ -56,7 +56,8 @@ class OrderBuilder
 
         $checkoutUrl = wc_get_checkout_url();
         return $this->finish([
-            'intent' => $vault ? 'CAPTURE' : strtoupper($this->gateway->intent()),
+            // Subscription orders are always captured, whether or not the account is saved.
+            'intent' => $vault || stackless_cart_requires_saved_payment_method() ? 'CAPTURE' : strtoupper($this->gateway->intent()),
             'purchase_units' => [$unit],
         ], $funding, $vault, $shippingPreference, $checkoutUrl, $checkoutUrl, ['context' => 'cart']);
     }
@@ -76,7 +77,7 @@ class OrderBuilder
 
         $cancel = $order->get_checkout_payment_url();
         return $this->finish([
-            'intent' => $vault ? 'CAPTURE' : strtoupper($this->gateway->intent()),
+            'intent' => $vault || stackless_order_requires_saved_payment_method($order) ? 'CAPTURE' : strtoupper($this->gateway->intent()),
             'purchase_units' => [$unit],
         ], $funding, $vault, $shippingPreference, $returnUrl !== '' ? $returnUrl : $cancel, $cancel, ['context' => 'order', 'order' => $order]);
     }

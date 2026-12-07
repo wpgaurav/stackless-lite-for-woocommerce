@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('PayPal Smart Buttons and Pay Later on the block and classic checkout, with optional card fields, Fastlane, Apple Pay and Google Pay. Refunds, and saved PayPal accounts and cards that renew subscriptions automatically. Uses PayPal’s REST APIs directly.', 'stackless-lite');
+        return __('PayPal buttons and Pay Later on both checkouts, with optional card fields, Fastlane, Apple Pay, Google Pay and renewals.', 'stackless-lite');
     }
 
     public function group(): string
@@ -80,6 +80,9 @@ final class Module extends BaseModule
         add_filter('stackless_billing_health_sources', [Health::class, 'register']);
         add_action('init', [Wallets::class, 'serveDomainAssociation'], 1);
         Ajax::register();
+        if (is_admin()) {
+            DisputeAdmin::register();
+        }
     }
 
     /** @param array $gateways */
@@ -107,12 +110,20 @@ final class Module extends BaseModule
             'namespace' => 'stackless_paypal_gateway',
             'schema_type' => ARRAY_A,
             'data_callback' => static function () {
-                return ['requires_vault' => stackless_cart_requires_saved_payment_method()];
+                $needed = stackless_cart_requires_saved_payment_method();
+                $saves = $needed && Gateway::instance()->savesAccounts();
+                return ['requires_vault' => $saves, 'renews_by_invoice' => $needed && !$saves];
             },
             'schema_callback' => static function () {
                 return [
                     'requires_vault' => [
                         'description' => __('Whether checkout must save the PayPal account for automatic renewals.', 'stackless-lite'),
+                        'type' => 'boolean',
+                        'context' => ['view', 'edit'],
+                        'readonly' => true,
+                    ],
+                    'renews_by_invoice' => [
+                        'description' => __('Whether subscriptions paid with PayPal renew by emailed invoice, because PayPal accounts are not saved.', 'stackless-lite'),
                         'type' => 'boolean',
                         'context' => ['view', 'edit'],
                         'readonly' => true,
@@ -155,7 +166,7 @@ final class Module extends BaseModule
         wp_register_script('stackless-paypal_gateway-sdk', $base . 'sdk.js', [], STACKLESS_VERSION, true);
         wp_register_script('stackless-paypal_gateway-classic', $base . 'classic.js', ['jquery', 'stackless-paypal_gateway-sdk'], STACKLESS_VERSION, true);
         wp_register_script('stackless-paypal_gateway-blocks', $base . 'blocks.js', ['stackless-paypal_gateway-sdk', 'wc-blocks-registry', 'wc-settings', 'wp-element', 'wp-data', 'wp-i18n', 'wp-html-entities'], STACKLESS_VERSION, true);
-        wp_set_script_translations('stackless-paypal_gateway-blocks', 'stackless-lite');
+        wp_set_script_translations('stackless-paypal_gateway-blocks', 'stackless-lite', STACKLESS_PLUGIN_PATH . 'languages');
         // The block script runs inside the Checkout block, so it brings the stylesheet with it.
         add_action('wp_footer', static function () {
             if (wp_script_is('stackless-paypal_gateway-blocks', 'enqueued')) {
@@ -217,6 +228,7 @@ final class Module extends BaseModule
                 'error' => __('PayPal could not start. Please try again or choose another payment method.', 'stackless-lite'),
                 'approved' => __('PayPal approved. Place your order to finish.', 'stackless-lite'),
                 'saving' => __('Your PayPal account will be saved for future payments.', 'stackless-lite'),
+                'invoiceRenewals' => __('You pay with PayPal today. Before each renewal, we email you an invoice to pay.', 'stackless-lite'),
                 'unavailable' => __('PayPal is not available for this currency.', 'stackless-lite'),
                 'cancelled' => __('You closed PayPal before finishing. Use the button again when you are ready.', 'stackless-lite'),
                 'orCard' => __('Or pay with a card', 'stackless-lite'),

@@ -3,7 +3,7 @@
  * Plugin Name: Stackless Lite for WooCommerce
  * Plugin URI: https://gauravtiwari.org/product/stackless-lite-for-woocommerce/
  * Description: Free store tools for WooCommerce: wishlist, saved carts, back-in-stock alerts, quantity limits, buy links, pay what you like, checkout tweaks and catalog labels. Switch on only what you use.
- * Version: 2.3.0
+ * Version: 2.4.0
  * Author: Gaurav Tiwari
  * Author URI: https://gauravtiwari.org
  * License: GPL-2.0-or-later
@@ -43,12 +43,13 @@ if (defined('STACKLESS_VERSION') || (static function (): bool {
         if (!current_user_can('activate_plugins')) {
             return;
         }
+        load_plugin_textdomain('stackless-lite', false, dirname(plugin_basename(__FILE__)) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- translations ship in languages/.
         echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__('Stackless Lite is idle because Stackless is active. Stackless includes every Lite module and uses the same settings and data, so you can deactivate and delete Stackless Lite.', 'stackless-lite') . '</p></div>';
     });
     return;
 }
 
-define('STACKLESS_LITE_VERSION', '2.3.0');
+define('STACKLESS_LITE_VERSION', '2.4.0');
 define('STACKLESS_VERSION', STACKLESS_LITE_VERSION);
 define('STACKLESS_PLUGIN_FILE', __FILE__);
 define('STACKLESS_PLUGIN_PATH', plugin_dir_path(__FILE__));
@@ -82,6 +83,8 @@ add_action('before_woocommerce_init', function () {
 });
 
 add_action('plugins_loaded', function () {
+    // Translations ship in languages/ (de_DE, es_ES, fr_FR, it_IT), built from the Stackless ones.
+    load_plugin_textdomain('stackless-lite', false, dirname(plugin_basename(STACKLESS_PLUGIN_FILE)) . '/languages'); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- translations ship in languages/.
     \Stackless\Core\LiteUpdater::boot();
     if (!\Stackless\Core\Requirements::met()) {
         add_action('admin_notices', [\Stackless\Core\Requirements::class, 'notice']);

@@ -31,12 +31,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Pay What You Like', 'stackless-lite');
+        return __('Pay what you like', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Let buyers choose what to pay for a product, with a minimum, a suggested amount, quick amounts and an optional maximum. Works on product pages, block and classic cart and checkout, and buy links.', 'stackless-lite');
+        return __('Let buyers choose what to pay, with a minimum, a suggested amount, quick amounts and an optional maximum.', 'stackless-lite');
     }
 
     public function group(): string

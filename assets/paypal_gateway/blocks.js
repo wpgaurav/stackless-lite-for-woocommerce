@@ -29,6 +29,11 @@
 		return !!(ext && ext.requires_vault);
 	}
 
+	function renewsByInvoice(cart) {
+		var ext = cart && cart.extensions ? cart.extensions.stackless_paypal_gateway : null;
+		return !!(ext && ext.renews_by_invoice);
+	}
+
 	function currencySupported(code) {
 		return (data.currencies || []).indexOf(String(code || '').toUpperCase()) !== -1;
 	}
@@ -51,6 +56,9 @@
 			return select('wc/store/cart').getCartData();
 		}, []);
 		var vault = requiresVault(cart);
+		var byInvoice = !vault && renewsByInvoice(cart);
+		// Subscription orders are always captured, saved or not.
+		var intent = vault || byInvoice ? 'capture' : data.intent;
 		var currency = props.billing && props.billing.currency ? props.billing.currency.code : '';
 		var minor = props.billing && props.billing.currency ? props.billing.currency.minorUnit : 2;
 		var total = props.billing && props.billing.cartTotal ? props.billing.cartTotal.value : 0;
@@ -71,7 +79,7 @@
 				return undefined;
 			}
 			var cancelled = false;
-			var common = { currency: currency, intent: data.intent, vault: vault, context: 'checkout' };
+			var common = { currency: currency, intent: intent, vault: vault, context: 'checkout' };
 			if (cardEl.current) {
 				var start = data.fastlane ? window.stacklessPayPal.fastlane(data, Object.assign({ el: cardEl.current }, common)) : Promise.resolve(null);
 				start.then(function (fast) {
@@ -119,7 +127,7 @@
 			return function () {
 				cancelled = true;
 			};
-		}, [mode, vault, currency]);
+		}, [mode, vault, intent, currency]);
 
 		useEffect(function () {
 			if (extras.current.fastlane && email) {
@@ -144,7 +152,7 @@
 			window.stacklessPayPal.render(data, container.current, {
 				mode: mode,
 				vault: vault,
-				intent: data.intent,
+				intent: intent,
 				currency: currency,
 				context: 'checkout',
 				amount: amount,
@@ -177,7 +185,7 @@
 				}
 			};
 		// Re-render only when the flow or currency changes; totals are re-checked on the server.
-		}, [mode, vault, currency]);
+		}, [mode, vault, intent, currency]);
 
 		useEffect(function () {
 			function success() {
@@ -236,6 +244,7 @@
 		return el('div', { className: 'stackless-paypal stackless-paypal--blocks' },
 			data.description ? el('div', { className: 'stackless-paypal__description', dangerouslySetInnerHTML: { __html: data.description } }) : null,
 			vault ? el('p', { className: 'stackless-paypal__vault-note' }, data.i18n.saving) : null,
+			byInvoice ? el('p', { className: 'stackless-paypal__vault-note' }, data.i18n.invoiceRenewals) : null,
 			el('div', { className: 'stackless-paypal__buttons', ref: container }),
 			el('div', { className: 'stackless-paypal__messages', ref: messages }),
 			el('div', { className: 'stackless-paypal__wallets', ref: walletsEl }),

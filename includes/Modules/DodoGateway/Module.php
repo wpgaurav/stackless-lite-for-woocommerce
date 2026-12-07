@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Dodo Payments as a merchant of record: hosted checkout with sales tax, VAT and GST handled for you, cards, UPI, wallets and local methods, one-time orders in any currency Dodo supports, pay links, and single-product subscriptions with free trials that Dodo renews. Payments, renewals, refunds and cancellations sync both ways through signed webhooks.', 'stackless-lite');
+        return __('Dodo Payments as merchant of record: hosted checkout with tax handled, UPI and local methods, and subscriptions Dodo renews.', 'stackless-lite');
     }
 
     public function group(): string

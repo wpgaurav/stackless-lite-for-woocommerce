@@ -21,15 +21,15 @@ final class Module extends BaseModule
 
     public function title(): string
     {
-        return __('Extra Enhancements', 'stackless-lite');
+        return __('Extra enhancements', 'stackless-lite');
     }
 
     public function description(): string
     {
         if (!self::hasAlerts()) {
-            return __('Small fixes with their own switches: payment methods and an after-purchase link per product, ?coupon= links that stick, internal test emails that skip accounts and integrations, a checkout guard against throwaway emails and card testing, and no empty payment section when the only method is a hosted checkout.', 'stackless-lite');
+            return __('Small fixes with their own switches: payment methods per product, sticky ?coupon= links, internal test emails and a card-testing guard.', 'stackless-lite');
         }
-        return __('Small fixes with their own switches: email alerts for failed live payments, payment methods and an after-purchase link per product, ?coupon= links that stick, internal test emails that skip accounts and integrations, a checkout guard against throwaway emails and card testing, and no empty payment section when the only method is a hosted checkout.', 'stackless-lite');
+        return __('Small fixes with their own switches: failed-payment alerts, payment methods per product, sticky ?coupon= links and a card-testing guard.', 'stackless-lite');
     }
 
     public function group(): string
@@ -64,11 +64,13 @@ final class Module extends BaseModule
 
     private static function otherFields(string $p): array
     {
-        return [
+        return array_merge([
             ['type' => 'title', 'id' => $p . 'checkout_section', 'title' => __('Checkout', 'stackless-lite')],
             ['type' => 'checkbox', 'id' => $p . 'product_checkout', 'title' => __('Per-product checkout', 'stackless-lite'), 'desc' => __('Choose payment methods and an after-purchase link on each product (Product data → Checkout)', 'stackless-lite'), 'default' => 'yes'],
             ['type' => 'checkbox', 'id' => $p . 'single_payment_hide', 'title' => __('Hosted-only payment', 'stackless-lite'), 'desc' => __('Hide the payment section when the only payment method is a hosted checkout (Polar, Paddle, Dodo Payments)', 'stackless-lite'), 'default' => 'yes'],
             ['type' => 'checkbox', 'id' => $p . 'coupon_links', 'title' => __('Coupon links', 'stackless-lite'), 'desc' => __('Any store link with ?coupon=CODE keeps the code for a day and applies it once the visitor has a cart', 'stackless-lite'), 'default' => 'yes'],
+        // Stackless Lite leaves out payment method links.
+        ], class_exists(PaymentMethodLinks::class) ? [PaymentMethodLinks::field($p)] : [], [
             ['type' => 'sectionend', 'id' => $p . 'checkout_section'],
 
             ['type' => 'title', 'id' => $p . 'internal_section', 'title' => __('Internal and test emails', 'stackless-lite'), 'desc' => __('Orders from these addresses or domains are recorded as usual but don’t create a customer account and don’t run integrations (Stackless FluentCRM sync and WooCommerce webhooks). Use it for your own test purchases.', 'stackless-lite')],
@@ -82,7 +84,7 @@ final class Module extends BaseModule
             ['type' => 'textarea', 'id' => $p . 'guard_domains', 'title' => __('Also refuse', 'stackless-lite'), 'default' => '', 'placeholder' => 'example-spam.com', 'desc' => __('More domains, one per line.', 'stackless-lite'), 'css' => 'min-width:300px;height:70px'],
             ['type' => 'number', 'id' => $p . 'guard_hourly_limit', 'title' => __('Orders per hour', 'stackless-lite'), 'default' => '10', 'desc' => __('Most order attempts one connection may make in an hour. 0 turns the limit off.', 'stackless-lite'), 'css' => 'width:90px', 'custom_attributes' => ['min' => '0', 'step' => '1']],
             ['type' => 'sectionend', 'id' => $p . 'guard_section'],
-        ];
+        ]);
     }
 
     private function on(string $key): bool
@@ -103,6 +105,9 @@ final class Module extends BaseModule
         }
         if ($this->on('coupon_links')) {
             (new CouponLinks())->register();
+        }
+        if (class_exists(PaymentMethodLinks::class) && $this->on('payment_method_links')) {
+            (new PaymentMethodLinks())->register();
         }
         $internal = InternalEmails::parse((string) $this->option('internal_emails', ''));
         if ($internal) {

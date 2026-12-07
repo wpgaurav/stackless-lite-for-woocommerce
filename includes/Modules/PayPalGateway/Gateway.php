@@ -57,6 +57,10 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
 
         $this->init_form_fields();
         $this->init_settings();
+        if (!$this->savesPaymentMethods()) {
+            // Nothing is saved at PayPal, so My Account → Add payment method has nothing to offer.
+            $this->supports = array_values(array_diff($this->supports, ['add_payment_method']));
+        }
 
         $this->title = (string) $this->get_option('title');
         $this->description = (string) $this->get_option('description');
@@ -158,6 +162,16 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
                     'authorize' => __('Authorize only (capture when the order moves to Processing or Completed)', 'stackless-lite'),
                 ],
                 'description' => __('Subscription orders are always captured immediately.', 'stackless-lite'),
+            ],
+            'vault' => [
+                'title' => __('Subscription renewals', 'stackless-lite'),
+                'type' => 'select',
+                'default' => 'yes',
+                'options' => [
+                    'yes' => __('Save the PayPal account or card and charge renewals automatically (needs Vault)', 'stackless-lite'),
+                    'no' => __('Don’t save PayPal accounts or cards; renewals are paid by emailed invoice', 'stackless-lite'),
+                ],
+                'description' => __('Saving needs Vault (Save payment methods) turned on for your PayPal app. If PayPal refuses to save one, the purchase still goes through and that subscription renews by invoice. Free trials need a saved account, so PayPal isn’t offered for them when nothing is saved.', 'stackless-lite'),
             ],
             'brand_name' => [
                 'title' => __('Brand name', 'stackless-lite'),
@@ -301,6 +315,8 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
         foreach ($before as $api) {
             $api->forgetToken();
         }
+        // Saving the settings (after turning on Vault in PayPal, say) lets checkouts ask PayPal to save again.
+        Vault::forgetRefusals();
         foreach (['live', 'sandbox'] as $environment) {
             $this->ensureWebhook($environment);
         }
@@ -325,25 +341,38 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
 
     /**
      * Find or create this site's webhook in the PayPal app and save its ID, so the merchant only
-     * pastes the client ID and secret. PayPal lists webhook IDs, so an existing one is reused.
+     * pastes the client ID and secret. PayPal lists webhook IDs, so an existing one is reused, and
+     * a webhook made by an older version is given the events it lacks (disputes, say).
      */
     private function ensureWebhook(string $environment): void
     {
         $api = $this->apiFor($environment);
-        if ($this->webhookId($environment) !== '' || !$api->hasCredentials() || !\Stackless\Core\WebhookSetup::reachable(self::webhookUrl())) {
+        if (!$api->hasCredentials() || !\Stackless\Core\WebhookSetup::reachable(self::webhookUrl())) {
             return;
         }
+        $stored = $this->webhookId($environment);
         $label = $environment === 'sandbox' ? __('sandbox', 'stackless-lite') : __('live', 'stackless-lite');
-        $id = '';
+        $found = null;
         $list = $api->request('GET', 'v1/notifications/webhooks');
         if (is_array($list)) {
             foreach ((array) ($list['webhooks'] ?? []) as $webhook) {
-                if (is_array($webhook) && (string) ($webhook['url'] ?? '') === self::webhookUrl()) {
-                    $id = (string) ($webhook['id'] ?? '');
+                if (!is_array($webhook) || empty($webhook['id'])) {
+                    continue;
+                }
+                if ($stored !== '' ? (string) $webhook['id'] === $stored : (string) ($webhook['url'] ?? '') === self::webhookUrl()) {
+                    $found = $webhook;
                     break;
                 }
             }
         }
+        if ($found) {
+            $this->addMissingEvents($api, $found, $label);
+        }
+        if ($stored !== '') {
+            return;
+        }
+
+        $id = $found ? (string) $found['id'] : '';
         if ($id === '') {
             $created = $api->request('POST', 'v1/notifications/webhooks', [
                 'url' => self::webhookUrl(),
@@ -364,6 +393,31 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
         $this->update_option(($environment === 'sandbox' ? 'sandbox_' : '') . 'webhook_id', $id);
         /* translators: %s: sandbox or live */
         \WC_Admin_Settings::add_message(sprintf(__('PayPal %s webhook connected.', 'stackless-lite'), $label));
+    }
+
+    /** Subscribe an existing webhook to the events this version handles that it lacks. */
+    private function addMissingEvents(Api $api, array $webhook, string $label): void
+    {
+        $current = (array) ($webhook['event_types'] ?? []);
+        $missing = Webhook::missingEvents($current);
+        if (!$missing) {
+            return;
+        }
+        $kept = array_filter(array_map(static function ($type): string {
+            return strtoupper((string) (is_array($type) ? ($type['name'] ?? '') : $type));
+        }, $current));
+        $updated = $api->updateWebhookEvents((string) $webhook['id'], array_values(array_unique(array_merge($kept, Webhook::EVENTS))));
+        if (is_wp_error($updated)) {
+            /* translators: 1: sandbox or live, 2: PayPal error message */
+            \WC_Admin_Settings::add_error(sprintf(__('Adding the new events to the %1$s PayPal webhook failed: %2$s', 'stackless-lite'), $label, $updated->get_error_message()));
+            return;
+        }
+        \WC_Admin_Settings::add_message(sprintf(
+            /* translators: 1: sandbox or live, 2: number of events */
+            _n('PayPal %1$s webhook now also sends %2$d new event.', 'PayPal %1$s webhook now also sends %2$d new events.', count($missing), 'stackless-lite'),
+            $label,
+            count($missing)
+        ));
     }
 
     /* ---- Configuration ------------------------------------------------- */
@@ -455,6 +509,28 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
         return $this->get_option('paylater_messaging', 'yes') === 'yes';
     }
 
+    /** The "Subscription renewals" setting: save PayPal accounts and cards for automatic renewals. */
+    public function savesPaymentMethods(): bool
+    {
+        return $this->get_option('vault', 'yes') !== 'no';
+    }
+
+    /**
+     * Whether checkouts ask PayPal to save the payment method now: the setting is on and PayPal
+     * has not refused to save one in this environment in the last 12 hours.
+     */
+    public function savesAccounts(string $environment = ''): bool
+    {
+        return $this->savesPaymentMethods() && Vault::refusal($environment !== '' ? $environment : $this->environment()) === null;
+    }
+
+    /** Why subscriptions bought now renew by invoice (order and subscription notes). */
+    public function invoiceReason(string $environment = ''): string
+    {
+        $refusal = Vault::refusal($environment !== '' ? $environment : $this->environment());
+        return Vault::reason($this->savesPaymentMethods(), $refusal ? $refusal['issue'] : null);
+    }
+
     public function cardFieldsEnabled(): bool
     {
         return $this->get_option('card_fields', self::cardFieldsDefault()) === 'yes';
@@ -522,8 +598,24 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
         if (!Amount::supported($currency)) {
             return false;
         }
+        // A free trial (nothing to pay today) only works with a saved account.
+        if (!$this->savesAccounts() && $this->needsSetupOnly($order)) {
+            return false;
+        }
 
         return parent::is_available();
+    }
+
+    /** Nothing to pay now, and a subscription needs a saved method: a free trial. */
+    private function needsSetupOnly(?\WC_Order $order): bool
+    {
+        if ($order) {
+            return (float) $order->get_total() <= 0 && stackless_order_requires_saved_payment_method($order);
+        }
+        if (!function_exists('WC') || !WC()->cart || (function_exists('is_add_payment_method_page') && is_add_payment_method_page())) {
+            return false;
+        }
+        return (float) WC()->cart->get_total('edit') <= 0 && stackless_cart_requires_saved_payment_method();
     }
 
     /** @return string[] ISO codes, read by Currency-Aware Payment Gateways. */
@@ -549,9 +641,12 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
     {
         $context = 'checkout';
         $order = $this->orderPayOrder();
+        $byInvoice = false;
         if ($order) {
             $context = 'order-pay';
             $requiresVault = stackless_order_requires_saved_payment_method($order);
+            // A renewal invoice paid without saving keeps its subscription as it is: no notice.
+            $byInvoice = $requiresVault && !$this->savesAccounts() && !Vault::keepsRenewalMode($order);
             $total = (float) $order->get_total();
             $currency = $order->get_currency();
         } elseif (function_exists('is_add_payment_method_page') && is_add_payment_method_page()) {
@@ -561,8 +656,14 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
             $currency = get_woocommerce_currency();
         } else {
             $requiresVault = stackless_cart_requires_saved_payment_method();
+            $byInvoice = $requiresVault && !$this->savesAccounts();
             $total = WC()->cart ? (float) WC()->cart->get_total('edit') : 0.0;
             $currency = stackless_current_currency();
+        }
+        // Subscription orders are always captured, whether or not the account is saved.
+        $capture = $requiresVault;
+        if ($context !== 'add-payment-method' && !$this->savesAccounts()) {
+            $requiresVault = false;
         }
 
         stackless_get_template('paypal_gateway/payment-fields.php', [
@@ -571,7 +672,8 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
             'context' => $context,
             'mode' => ($requiresVault && $total <= 0) ? 'setup' : 'order',
             'requires_vault' => $requiresVault,
-            'intent' => $requiresVault ? 'capture' : $this->intent(),
+            'renews_by_invoice' => $byInvoice,
+            'intent' => $capture ? 'capture' : $this->intent(),
             'currency' => strtoupper($currency),
             'total' => Amount::format($total, $currency),
             'order_id' => $order ? $order->get_id() : 0,
@@ -660,6 +762,10 @@ class Gateway extends \WC_Payment_Gateway implements SubscriptionGateway, SavedM
 
     public function stackless_supports(string $feature): bool
     {
+        if ($feature === 'zero_total_setup' && !$this->savesAccounts()) {
+            // Starting a free trial needs a saved account; without one, PayPal can't start it.
+            return false;
+        }
         return in_array($feature, self::STACKLESS_FEATURES, true);
     }
 

@@ -90,15 +90,14 @@ class Payments
             return new \WP_Error('stackless_paypal_currency', sprintf(__('PayPal cannot take payments in %s.', 'stackless-lite'), $currency));
         }
 
-        $vault = stackless_cart_requires_saved_payment_method();
+        $vault = stackless_cart_requires_saved_payment_method() && $this->gateway->savesAccounts();
         if ((float) $cart->get_total('edit') <= 0) {
             return new \WP_Error('stackless_paypal_zero', __('Nothing to pay today. Use the PayPal button again to save your account for future payments.', 'stackless-lite'));
         }
 
-        $response = $this->gateway->api()->createOrder($this->builder->fromCart($cart, $vault, $funding));
-        if (is_wp_error($response) && $this->isShippingError($response)) {
-            $response = $this->gateway->api()->createOrder($this->builder->fromCart($cart, $vault, $funding, false));
-        }
+        $response = $this->createWithVaultFallback($vault, function (bool $vault, bool $withShipping) use ($cart, $funding) {
+            return $this->gateway->api()->createOrder($this->builder->fromCart($cart, $vault, $funding, $withShipping));
+        });
         if (is_wp_error($response)) {
             $this->gateway->log('Create order (cart) failed: ' . $response->get_error_message() . ' ' . wp_json_encode($response->get_error_data()), 'error');
             return $response;
@@ -130,11 +129,10 @@ class Payments
             return new \WP_Error('stackless_paypal_zero', __('Nothing to pay today. Use the PayPal button again to save your account for future payments.', 'stackless-lite'));
         }
 
-        $vault = stackless_order_requires_saved_payment_method($order);
-        $response = $this->gateway->api()->createOrder($this->builder->fromOrder($order, $vault, $funding));
-        if (is_wp_error($response) && $this->isShippingError($response)) {
-            $response = $this->gateway->api()->createOrder($this->builder->fromOrder($order, $vault, $funding, '', false));
-        }
+        $vault = stackless_order_requires_saved_payment_method($order) && $this->gateway->savesAccounts();
+        $response = $this->createWithVaultFallback($vault, function (bool $vault, bool $withShipping) use ($order, $funding) {
+            return $this->gateway->api()->createOrder($this->builder->fromOrder($order, $vault, $funding, '', $withShipping));
+        });
         if (is_wp_error($response)) {
             $this->gateway->log('Create order for #' . $order->get_id() . ' failed: ' . $response->get_error_message(), 'error');
             return $response;
@@ -157,7 +155,16 @@ class Payments
      */
     public function createSetupToken(string $returnUrl, string $cancelUrl, ?\WC_Order $order = null)
     {
+        if (!$this->gateway->savesAccounts()) {
+            return self::noTrial();
+        }
         $response = $this->gateway->api()->createSetupToken($this->builder->setupToken($returnUrl, $cancelUrl));
+        if (Vault::isRejection($response)) {
+            /** @var \WP_Error $response */
+            Vault::rememberRefusal($this->gateway->environment(), Vault::issue($response));
+            $this->gateway->log('PayPal refused to save an account (' . Vault::issue($response) . '); saving is paused for 12 hours.', 'warning');
+            return self::noTrial();
+        }
         if (is_wp_error($response)) {
             $this->gateway->log('Create setup token failed: ' . $response->get_error_message(), 'error');
             return $response;
@@ -195,6 +202,9 @@ class Payments
                 $order->payment_complete();
                 return ['result' => 'success', 'redirect' => $this->gateway->get_return_url($order)];
             }
+            if (!$this->gateway->savesAccounts()) {
+                return ['result' => 'failure', 'message' => self::noTrial()->get_error_message()];
+            }
             if ($setupToken !== '') {
                 if (!$this->isRemembered($setupToken) && $setupToken !== (string) $order->get_meta(Gateway::META_SETUP_TOKEN)) {
                     return ['result' => 'failure', 'message' => __('Your PayPal session expired. Please use the PayPal button again.', 'stackless-lite')];
@@ -224,11 +234,10 @@ class Payments
         }
 
         // Redirect fallback: create the PayPal order for this WooCommerce order and send the buyer to approve it.
-        $body = $this->builder->fromOrder($order, $requiresVault, 'paypal', $this->returnUrl($order, 'order'));
-        $response = $this->gateway->api()->createOrder($body);
-        if (is_wp_error($response) && $this->isShippingError($response)) {
-            $response = $this->gateway->api()->createOrder($this->builder->fromOrder($order, $requiresVault, 'paypal', $this->returnUrl($order, 'order'), false));
-        }
+        $returnUrl = $this->returnUrl($order, 'order');
+        $response = $this->createWithVaultFallback($requiresVault && $this->gateway->savesAccounts(), function (bool $vault, bool $withShipping) use ($order, $returnUrl) {
+            return $this->gateway->api()->createOrder($this->builder->fromOrder($order, $vault, 'paypal', $returnUrl, $withShipping));
+        });
         if (is_wp_error($response)) {
             $this->gateway->log('Create order (redirect) for #' . $order->get_id() . ' failed: ' . $response->get_error_message(), 'error');
             return ['result' => 'failure', 'message' => $response->get_error_message()];
@@ -488,7 +497,11 @@ class Payments
 
         if ($vaultId === '' || ($vault['status'] ?? 'VAULTED') !== 'VAULTED') {
             if (stackless_order_requires_saved_payment_method($order) && (string) $order->get_meta(SubscriptionData::META_TOKEN_ID) === '') {
-                $order->add_order_note(__('PayPal is still saving the buyer’s account for renewals; it will be attached when PayPal confirms it.', 'stackless-lite'));
+                if (self::vaultPending($vault)) {
+                    $order->add_order_note(__('PayPal is still saving the buyer’s account for renewals; it will be attached when PayPal confirms it.', 'stackless-lite'));
+                } else {
+                    Vault::renewByInvoice($order, $this->gateway->invoiceReason((string) $order->get_meta(Gateway::META_ENV)));
+                }
             }
             return;
         }
@@ -510,7 +523,11 @@ class Payments
         $vaultId = (string) ($vault['id'] ?? '');
         if ($vaultId === '' || ($vault['status'] ?? 'VAULTED') !== 'VAULTED') {
             if (stackless_order_requires_saved_payment_method($order) && (string) $order->get_meta(SubscriptionData::META_TOKEN_ID) === '') {
-                $order->add_order_note(__('PayPal is still saving the card for renewals; it will be attached when PayPal confirms it.', 'stackless-lite'));
+                if (self::vaultPending($vault)) {
+                    $order->add_order_note(__('PayPal is still saving the card for renewals; it will be attached when PayPal confirms it.', 'stackless-lite'));
+                } else {
+                    Vault::renewByInvoice($order, $this->gateway->invoiceReason((string) $order->get_meta(Gateway::META_ENV)));
+                }
             }
             return;
         }
@@ -671,9 +688,16 @@ class Payments
             if ($order->is_paid()) {
                 return ['result' => 'success', 'redirect' => $this->gateway->get_return_url($order)];
             }
-            $vault = stackless_order_requires_saved_payment_method($order);
+            $vault = stackless_order_requires_saved_payment_method($order) && $this->gateway->savesAccounts();
             $requestId = 'stackless-fastlane-' . $order->get_id() . '-' . substr(md5($token), 0, 16);
             $response = $this->gateway->api()->createOrder($this->builder->fromSingleUseToken($order, $token, $vault, $this->returnUrl($order, 'order')), $requestId);
+            if ($vault && Vault::isRejection($response)) {
+                /** @var \WP_Error $response */
+                $this->vaultRefused($response);
+                // A different body needs its own PayPal-Request-Id, or PayPal replays the refusal.
+                $requestId .= '-nv';
+                $response = $this->gateway->api()->createOrder($this->builder->fromSingleUseToken($order, $token, false, $this->returnUrl($order, 'order')), $requestId);
+            }
             if (is_wp_error($response)) {
                 $this->gateway->log('Fastlane order for #' . $order->get_id() . ' failed: ' . $response->get_error_message(), 'error');
                 /* translators: %s: PayPal error */
@@ -1033,6 +1057,56 @@ class Payments
         $order->update_meta_data('_stackless_paypal_voided', 'yes');
         $order->save();
         $order->add_order_note(__('PayPal authorization voided.', 'stackless-lite'));
+    }
+
+    /* ---- Saving at PayPal ----------------------------------------------------------- */
+
+    /**
+     * PayPal took the request to save but has not finished (status APPROVED, or a vault id
+     * without a status): VAULT.PAYMENT-TOKEN.CREATED attaches it later. No vault attribute at
+     * all means nothing is being saved.
+     */
+    public static function vaultPending(array $vault): bool
+    {
+        return (string) ($vault['id'] ?? '') !== '' || in_array(strtoupper((string) ($vault['status'] ?? '')), ['APPROVED', 'CREATED'], true);
+    }
+
+    /**
+     * Create a PayPal order, asking PayPal to save the payment method when $vault is true. A
+     * refusal to save is remembered (checkouts skip saving for 12 hours) and the order is
+     * created again without saving, so the purchase still goes through. A shipping address
+     * PayPal rejects is dropped, as before.
+     *
+     * @param callable $create fn(bool $vault, bool $withShipping): array|\WP_Error
+     * @return array|\WP_Error
+     */
+    public function createWithVaultFallback(bool $vault, callable $create)
+    {
+        $attempt = function (bool $vault) use ($create) {
+            $response = $create($vault, true);
+            if (is_wp_error($response) && $this->isShippingError($response)) {
+                $response = $create($vault, false);
+            }
+            return $response;
+        };
+        $response = $attempt($vault);
+        if ($vault && Vault::isRejection($response)) {
+            /** @var \WP_Error $response */
+            $this->vaultRefused($response);
+            $response = $attempt(false);
+        }
+        return $response;
+    }
+
+    private function vaultRefused(\WP_Error $error): void
+    {
+        Vault::rememberRefusal($this->gateway->environment(), Vault::issue($error));
+        $this->gateway->log('PayPal refused to save the payment method (' . Vault::issue($error) . ': ' . $error->get_error_message() . '). The order goes through without saving; checkouts skip saving for 12 hours.', 'warning');
+    }
+
+    public static function noTrial(): \WP_Error
+    {
+        return new \WP_Error('stackless_paypal_no_vault', __('PayPal can’t start this subscription without a payment today. Choose another payment method.', 'stackless-lite'));
     }
 
     /* ---- Helpers ------------------------------------------------------------------ */

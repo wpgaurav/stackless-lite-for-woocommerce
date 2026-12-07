@@ -36,7 +36,7 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Hide Price Until Login', 'stackless-lite');
+        return __('Hide price until login', 'stackless-lite');
     }
 
     public function description(): string

@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Polar as a merchant of record: hosted checkout with sales tax and VAT handled for you, one-time orders, pay links, and single-product subscriptions with free trials that Polar renews. Payments, renewals, refunds and cancellations sync both ways through signed webhooks.', 'stackless-lite');
+        return __('Polar as merchant of record: hosted checkout with tax handled, pay links, and subscriptions with trials that Polar renews.', 'stackless-lite');
     }
 
     public function group(): string

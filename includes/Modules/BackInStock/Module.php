@@ -13,6 +13,7 @@ defined('ABSPATH') || exit;
 class Module extends \Stackless\Core\Module
 {
     public const ACTION = 'stackless_back_in_stock_send';
+    public const CLEANUP = 'stackless_back_in_stock_cleanup';
     public const GROUP = 'stackless-back_in_stock';
     public const NONCE = 'stackless_back_in_stock';
     public const QUERY = 'stackless_stock_alert';
@@ -30,7 +31,7 @@ class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Back-in-stock Alerts', 'stackless-lite');
+        return __('Back-in-stock alerts', 'stackless-lite');
     }
 
     public function description(): string
@@ -115,6 +116,8 @@ class Module extends \Stackless\Core\Module
         add_action('woocommerce_variation_set_stock_status', [$this, 'stockStatusChanged'], 20, 3);
         add_action(self::ACTION, [$this, 'processBatch'], 10, 2);
         add_action('before_delete_post', [$this, 'productDeleted']);
+        add_action(self::CLEANUP, [$this, 'cleanup']);
+        add_action('init', [$this, 'scheduleCleanup']);
 
         (new Agent($this->repo(), [$this, 'queue'], $this->option('backorders', 'no') === 'yes'))->register();
 
@@ -551,6 +554,44 @@ class Module extends \Stackless\Core\Module
         }
         wp_safe_redirect(add_query_arg(['page' => AdminScreen::SLUG, 'queued' => $queued], admin_url('admin.php')));
         exit;
+    }
+
+    /* ------------------------------------------------------------------
+     * Retention
+     * ---------------------------------------------------------------- */
+
+    /** Daily cleanup in the module's Action Scheduler group. */
+    public function scheduleCleanup(): void
+    {
+        if ((is_admin() || wp_doing_cron()) && function_exists('as_has_scheduled_action') && function_exists('as_schedule_recurring_action') && !as_has_scheduled_action(self::CLEANUP, [], self::GROUP)) {
+            as_schedule_recurring_action(time() + HOUR_IN_SECONDS, DAY_IN_SECONDS, self::CLEANUP, [], self::GROUP);
+        }
+    }
+
+    /**
+     * Unconfirmed sign-ups expire after seven days; emailed, failed and unsubscribed alerts
+     * go after the retention period. Confirmed alerts waiting for stock are kept.
+     * Deletes in batches and queues the next batch while rows remain.
+     *
+     * @param int|string $continued 1 when queued by a previous full batch
+     */
+    public function cleanup($continued = 0): void
+    {
+        /**
+         * Days to keep finished alerts (emailed, failed or unsubscribed). Minimum 1.
+         *
+         * @param int $days
+         */
+        $days = Batch::retentionDays(apply_filters('stackless_back_in_stock_retention_days', Batch::RETENTION_DAYS));
+        $cutoffs = Batch::purgeCutoffs(time(), $days);
+        $deleted = $this->repo()->purge($cutoffs['pending'], $cutoffs['finished'], Batch::PURGE_BATCH);
+        if ($deleted > 0) {
+            $this->log(sprintf('Cleanup removed %d expired or finished alert(s).', $deleted));
+        }
+        $next = ['continued' => 1];
+        if (Batch::purgeContinues($deleted) && function_exists('as_enqueue_async_action') && function_exists('as_has_scheduled_action') && !as_has_scheduled_action(self::CLEANUP, $next, self::GROUP)) {
+            as_enqueue_async_action(self::CLEANUP, $next, self::GROUP);
+        }
     }
 
     /** @param int|string $post_id */

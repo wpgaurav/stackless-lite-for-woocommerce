@@ -27,7 +27,7 @@ final class Module extends \Stackless\Core\Module
 
     public function description(): string
     {
-        return __('Take cards, Apple Pay, Google Pay, Link and local payment methods with Stripe, save cards, and renew subscriptions automatically. Includes Stripe Managed Payments, with Stripe as merchant of record for digital products.', 'stackless-lite');
+        return __('Cards, Apple Pay, Google Pay, Link and local methods with Stripe, saved cards and renewals, plus Stripe Managed Payments.', 'stackless-lite');
     }
 
     public function group(): string

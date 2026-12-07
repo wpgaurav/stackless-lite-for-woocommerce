@@ -35,12 +35,12 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Checkout Enhancements', 'stackless-lite');
+        return __('Checkout enhancements', 'stackless-lite');
     }
 
     public function description(): string
     {
-        return __('Consent checkboxes with stored proof, a shorter checkout for free and digital orders, a "Get it for free" button, your own checkout wording, and a trust block under the payment methods.', 'stackless-lite');
+        return __('Consent checkboxes with stored proof, a shorter checkout for free and digital orders, your own wording and a trust block.', 'stackless-lite');
     }
 
     public function group(): string

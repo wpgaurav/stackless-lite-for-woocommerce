@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Take UPI, cards, netbanking and wallets with Razorpay Checkout, and renew subscriptions automatically through card e-mandates, UPI Autopay and eNACH. Renewal debits start early to cover the bank’s pre-debit notice, and settle, refund and sync through Razorpay’s signed webhook.', 'stackless-lite');
+        return __('UPI, cards, netbanking and wallets with Razorpay Checkout, and automatic renewals through e-mandates and UPI Autopay.', 'stackless-lite');
     }
 
     public function group(): string

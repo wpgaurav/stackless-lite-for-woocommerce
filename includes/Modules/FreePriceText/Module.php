@@ -27,7 +27,7 @@ final class Module extends \Stackless\Core\Module
 
     public function title(): string
     {
-        return __('Free Price Text', 'stackless-lite');
+        return __('Free price text', 'stackless-lite');
     }
 
     public function description(): string

@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Flutterwave for stores selling across Africa and beyond: cards, bank transfer, mobile money and USSD on Flutterwave’s hosted checkout, in naira, cedis, shillings, rand, CFA francs, dollars, euros and pounds. Each payment is verified with Flutterwave before the order is marked paid, refunds go back through Flutterwave, and webhooks bring in payments and refunds made in Flutterwave.', 'stackless-lite');
+        return __('Flutterwave\'s hosted checkout for stores across Africa: cards, bank transfer, mobile money and USSD. Refunds sync.', 'stackless-lite');
     }
 
     public function group(): string

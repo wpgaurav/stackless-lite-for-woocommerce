@@ -1,35 +1,36 @@
-/* Stackless Lite: Pro cards, details screens and the Upgrade link. Radius stays at 2-4px. */
+/* Stackless Lite: the "In Stackless" cards, the details screens and the Upgrade link. Everything else
+   comes from the shared admin.css; these rules only add what Lite has and Stackless doesn't. */
 .stackless-pro-badge { display: inline-flex; align-items: center; flex: none; height: 20px; padding: 0 6px; border-radius: var(--stackless-radius-sm, 2px); background: #1d2327; color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1; }
 
-.stackless-header__link--upgrade { color: var(--stackless-accent); font-weight: 600; }
+.stackless-header__link--upgrade { color: var(--stackless-accent); }
 .stackless-header__link--upgrade:hover { color: var(--stackless-accent); background: var(--stackless-accent-soft); }
 
+/* Dashboard: one intro with the one primary action, then the Stackless groups. */
 .stackless-group--pro { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--stackless-border); }
-.stackless-pro-intro { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
-.stackless-pro-intro p { margin: 0; color: var(--stackless-muted); max-width: 760px; }
+.stackless-pro-intro { display: flex; align-items: center; gap: 12px 16px; }
+.stackless-pro-intro__text { flex: 1 1 320px; min-width: 0; }
+.stackless-pro-intro p { margin: 0; color: var(--stackless-muted); max-width: 720px; }
 .stackless-pro-intro .stackless-group__title { margin-bottom: 4px; }
-.stackless-pro-intro__cta.button-primary, .stackless-pro-details__actions .button { display: inline-flex; align-items: center; min-height: var(--stackless-control-h, 40px); padding: 0 18px; border-radius: var(--stackless-radius-sm, 2px); flex: none; }
-.stackless-pro-intro__cta { margin-left: auto !important; }
+.stackless-pro-intro .stackless-pro-intro__cta { display: inline-flex; align-items: center; flex: none; min-height: 36px; margin: 0; padding: 0 14px; border-radius: var(--stackless-radius-sm, 2px); }
+.stackless-pro-group { margin-top: 24px; }
+.stackless-card__link--upgrade { margin-left: auto; gap: 4px; }
 
-.stackless-card--pro { background: #fbfbfc; }
-.stackless-card--pro .stackless-card__title { color: var(--stackless-text); }
-.stackless-card__group { margin: -4px 0 0; font-size: 12px; color: var(--stackless-muted); }
-
+/* Settings: the Pro group in the sidebar and a module's read-only details. */
 .stackless-sidebar__pro .stackless-sidebar__link { color: var(--stackless-muted); }
 .stackless-sidebar__pro .stackless-sidebar__link span:not(.stackless-pro-badge) { flex: 1; }
 .stackless-sidebar__pro .stackless-pro-badge { height: 18px; font-size: 10px; }
 
-.stackless-pro-details { padding: 4px 24px 24px; }
-.stackless-pro-details h2 { display: flex; align-items: center; gap: 8px; }
+.stackless-pro-details { padding-bottom: 24px; }
+.stackless-pro-details .stackless-panel__head h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .stackless-pro-details__group { margin: 16px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--stackless-muted); }
 .stackless-pro-details h3 { margin: 16px 0 8px; font-size: 14px; }
 .stackless-pro-details__features { margin: 0; }
 .stackless-pro-details__features li { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; line-height: 1.5; }
 .stackless-pro-details__features .stackless-icon { flex: none; margin-top: 3px; color: var(--stackless-accent); }
 .stackless-pro-details__note { margin: 16px 0; color: var(--stackless-muted); max-width: 720px; }
-.stackless-pro-details__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.stackless-pro-details__actions .button-primary { display: inline-flex; align-items: center; min-height: var(--stackless-control-h, 40px); margin: 0; padding: 0 18px; border-radius: var(--stackless-radius-sm, 2px); }
 
 @media (max-width: 782px) {
-  .stackless-pro-intro { flex-direction: column; align-items: flex-start; }
-  .stackless-pro-intro__cta { margin-left: 0 !important; }
+  .stackless-pro-intro { flex-wrap: wrap; }
+  .stackless-pro-intro .stackless-pro-intro__cta { min-height: 40px; }
 }

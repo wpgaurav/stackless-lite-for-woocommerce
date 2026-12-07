@@ -25,10 +25,10 @@ final class Toast
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
     }
 
-    /** On every screen under the Stackless menu: the dashboard, settings and module screens. */
+    /** On every Stackless screen: the dashboard, settings and module screens, in the menu or not. */
     public static function enqueue(): void
     {
-        if (!function_exists('get_admin_page_parent') || get_admin_page_parent() !== SettingsPage::PARENT) {
+        if (!UI::isScreen()) {
             return;
         }
         wp_enqueue_style(self::HANDLE, STACKLESS_PLUGIN_URL . 'assets/css/toast.css', [], STACKLESS_VERSION);

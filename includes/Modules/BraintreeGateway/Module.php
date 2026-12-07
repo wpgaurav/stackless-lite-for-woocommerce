@@ -20,7 +20,7 @@ final class Module extends BaseModule
 
     public function description(): string
     {
-        return __('Take cards with Braintree’s Hosted Fields and 3-D Secure on classic and block checkout, save cards, and renew subscriptions automatically. Charges each currency through its own merchant account; refunds, voids and disputes sync from Braintree.', 'stackless-lite');
+        return __('Cards with Braintree Hosted Fields and 3-D Secure on both checkouts, saved cards and automatic renewals. Refunds and disputes sync.', 'stackless-lite');
     }
 
     public function group(): string
