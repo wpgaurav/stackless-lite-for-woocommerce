@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Stackless Lite for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
-"POT-Creation-Date: 2026-12-07T16:48:43+00:00\n"
+"POT-Creation-Date: 2026-12-08T04:03:04+00:00\n"
 "PO-Revision-Date: 2026-12-07 12:00+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: Spanish (Spain)\n"
@@ -99,7 +99,8 @@ msgstr "Detalles del producto"
 msgid "A specifications table on the product page. Empty boxes fill in from WooCommerce data and also feed product schema."
 msgstr "Una tabla de especificaciones en la página del producto. Los campos vacíos se rellenan con los datos de WooCommerce y también alimentan el esquema del producto."
 
-#: includes/Admin/Documentation.php:173 includes/Modules/BuyLinks/Module.php:70
+#: includes/Admin/Documentation.php:173 includes/Admin/EmailTemplates.php:402
+#: includes/Modules/BuyLinks/Module.php:70
 #: includes/Modules/CustomCartText/Module.php:57
 #: includes/Modules/HidePriceUntilLogin/Module.php:83
 msgid "Button text"
@@ -109,7 +110,7 @@ msgstr "Texto del botón"
 msgid "Renames the add to cart button for this product only."
 msgstr "Cambia el nombre del botón de añadir al carrito solo para este producto."
 
-#: includes/Admin/Documentation.php:174 includes/Admin/SettingsPage.php:257
+#: includes/Admin/Documentation.php:174 includes/Admin/SettingsPage.php:259
 #: includes/Lite/ProCatalog.php:25
 #: includes/Modules/BraintreeGateway/Gateway.php:151
 #: includes/Modules/BuyLinks/Admin.php:83
@@ -201,7 +202,7 @@ msgstr "Ayuda: %s"
 msgid "Help"
 msgstr "Ayuda"
 
-#: includes/Admin/Documentation.php:262 includes/Admin/SettingsPage.php:85
+#: includes/Admin/Documentation.php:262 includes/Admin/SettingsPage.php:87
 #: includes/Admin/UI.php:289 includes/Admin/UI.php:369
 #: includes/Core/WebhookSetup.php:51 includes/Lite/Upgrade.php:54
 #: includes/Lite/Upgrade.php:70 includes/Lite/Upgrade.php:123
@@ -209,253 +210,629 @@ msgstr "Ayuda"
 msgid "(opens in a new tab)"
 msgstr "(se abre en una pestaña nueva)"
 
-#: includes/Admin/SettingsPage.php:77 includes/Admin/SettingsPage.php:454
-#: includes/Admin/SettingsPage.php:455 includes/Admin/SettingsPage.php:457
-msgid "Modules"
-msgstr "Módulos"
+#: includes/Admin/EmailTemplates.php:70
+msgid "Sending…"
+msgstr "Enviando…"
 
-#: includes/Admin/SettingsPage.php:85
-msgid "Changelog"
-msgstr "Registro de cambios"
+#: includes/Admin/EmailTemplates.php:71
+msgid "Updating preview…"
+msgstr "Actualizando la vista previa…"
 
-#: includes/Admin/SettingsPage.php:95 includes/Admin/SettingsPage.php:96
-#: includes/Admin/SettingsPage.php:314 includes/Admin/UI.php:349
-#: includes/Modules/GatewayTools/Module.php:88
-msgid "Stackless"
-msgstr "Stackless"
+#: includes/Admin/EmailTemplates.php:72
+msgid "The preview could not load. Check your connection and try again."
+msgstr "No se pudo cargar la vista previa. Comprueba tu conexión e inténtalo de nuevo."
 
-#: includes/Admin/SettingsPage.php:103
-msgid "Stackless modules"
-msgstr "Módulos de Stackless"
+#: includes/Admin/EmailTemplates.php:73
+msgid "You have unsaved changes."
+msgstr "Tienes cambios sin guardar."
 
-#: includes/Admin/SettingsPage.php:103 includes/Admin/UI.php:343
-msgid "Dashboard"
-msgstr "Panel"
+#: includes/Admin/EmailTemplates.php:74
+msgid "Put back the default wording for this email? Your changes to it are removed."
+msgstr "¿Restaurar el texto predeterminado de este correo? Se eliminarán tus cambios."
 
-#: includes/Admin/SettingsPage.php:108
-msgid "Stackless settings"
-msgstr "Ajustes de Stackless"
+#: includes/Admin/EmailTemplates.php:75
+msgid "Choose a logo"
+msgstr "Elige un logotipo"
 
-#: includes/Admin/SettingsPage.php:108 includes/Admin/SettingsPage.php:390
-#: includes/Admin/SettingsPage.php:424 includes/Admin/UI.php:271
-#: includes/Admin/UI.php:344
-msgid "Settings"
-msgstr "Ajustes"
+#: includes/Admin/EmailTemplates.php:76
+msgid "Use this logo"
+msgstr "Usar este logotipo"
 
-#: includes/Admin/SettingsPage.php:109 includes/Admin/SettingsPage.php:573
+#: includes/Admin/EmailTemplates.php:77
+msgid "WooCommerce email header image, or the store name"
+msgstr "Imagen de cabecera de los correos de WooCommerce o el nombre de la tienda"
+
+#: includes/Admin/EmailTemplates.php:112 includes/Admin/EmailTemplates.php:144
+#: includes/Admin/EmailTemplates.php:194
+msgid "You do not have permission to edit email templates."
+msgstr "No tienes permiso para editar las plantillas de correo."
+
+#: includes/Admin/EmailTemplates.php:152
+msgid "No email templates are available. Turn on a module that sends one."
+msgstr "No hay plantillas de correo disponibles. Activa un módulo que envíe alguna."
+
+#. translators: %s: email subject.
+#: includes/Admin/EmailTemplates.php:173
+#, php-format
+msgid "[Test] %s"
+msgstr "[Prueba] %s"
+
+#: includes/Admin/EmailTemplates.php:175
+msgid "The test email could not be sent. Check your mail setup, or an SMTP plugin's log."
+msgstr "No se pudo enviar el correo de prueba. Revisa la configuración de correo o el registro de tu plugin SMTP."
+
+#. translators: %s: email address.
+#: includes/Admin/EmailTemplates.php:178
+#, php-format
+msgid "Test sent to %s."
+msgstr "Prueba enviada a %s."
+
+#: includes/Admin/EmailTemplates.php:205 includes/Admin/EmailTemplates.php:214
+#: includes/Admin/SettingsPage.php:111
 #: includes/Modules/ServiceProducts/Module.php:60
 msgid "Emails"
 msgstr "Correos"
 
-#: includes/Admin/SettingsPage.php:111 includes/Admin/SettingsPage.php:146
-msgid "Stackless license"
-msgstr "Licencia de Stackless"
+#: includes/Admin/EmailTemplates.php:206
+msgid "Edit the wording and look of the emails Stackless sends to customers. The rest are managed in WooCommerce."
+msgstr "Edita el texto y el aspecto de los correos que Stackless envía a los clientes. El resto se gestionan en WooCommerce."
 
-#: includes/Admin/SettingsPage.php:111 includes/Admin/SettingsPage.php:513
-#: includes/Admin/UI.php:347 includes/Modules/ProductEnhancements/Fields.php:39
-msgid "License"
-msgstr "Licencia"
+#: includes/Admin/EmailTemplates.php:213
+msgid "Email sections"
+msgstr "Secciones de correo"
 
-#: includes/Admin/SettingsPage.php:185 includes/Admin/SettingsPage.php:321
-#: includes/Admin/SettingsPage.php:594
-msgid "On"
-msgstr "Activado"
+#: includes/Admin/EmailTemplates.php:214
+#: includes/Modules/PayPalGateway/Gateway.php:193
+msgid "Layout"
+msgstr "Diseño"
 
-#: includes/Admin/SettingsPage.php:186 includes/Admin/SettingsPage.php:321
-#: includes/Admin/SettingsPage.php:594
+#: includes/Admin/EmailTemplates.php:235
+msgid "Email saved. It is used from the next one sent."
+msgstr "Correo guardado. Se usará a partir del próximo envío."
+
+#: includes/Admin/EmailTemplates.php:236
+msgid "Default wording put back."
+msgstr "Texto predeterminado restaurado."
+
+#: includes/Admin/EmailTemplates.php:237
+msgid "Layout saved. Every designed email uses it."
+msgstr "Diseño guardado. Todos los correos con diseño lo usan."
+
+#: includes/Admin/EmailTemplates.php:239
+msgid "That email template is not available. Its module may be switched off."
+msgstr "Esa plantilla de correo no está disponible. Puede que su módulo esté desactivado."
+
+#: includes/Admin/EmailTemplates.php:285
+msgid "No Stackless emails yet"
+msgstr "Aún no hay correos de Stackless"
+
+#: includes/Admin/EmailTemplates.php:286
+msgid "Emails appear here when a module that sends them is on, such as Back-in-stock alerts."
+msgstr "Los correos aparecen aquí cuando está activado un módulo que los envía, como Avisos de nuevo en stock."
+
+#: includes/Admin/EmailTemplates.php:287 includes/Admin/SettingsPage.php:479
+msgid "Open Dashboard"
+msgstr "Abrir el panel"
+
+#: includes/Admin/EmailTemplates.php:299 includes/Admin/EmailTemplates.php:446
+#: includes/Admin/EmailTemplates.php:564 includes/Admin/SettingsPage.php:589
+#: includes/Modules/BackInStock/Module.php:647
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: includes/Admin/EmailTemplates.php:299 includes/Admin/SettingsPage.php:589
+msgid "Recipient"
+msgstr "Destinatario"
+
+#: includes/Admin/EmailTemplates.php:299
+msgid "Wording"
+msgstr "Texto"
+
+#: includes/Admin/EmailTemplates.php:299 includes/Admin/SettingsPage.php:589
+msgid "Actions"
+msgstr "Acciones"
+
+#: includes/Admin/EmailTemplates.php:313
+msgid "Customized"
+msgstr "Personalizado"
+
+#: includes/Admin/EmailTemplates.php:313
+msgid "Default"
+msgstr "Por defecto"
+
+#: includes/Admin/EmailTemplates.php:315
+msgid "Turned off in WooCommerce → Settings → Emails"
+msgstr "Desactivado en WooCommerce → Ajustes → Correos electrónicos"
+
+#: includes/Admin/EmailTemplates.php:315 includes/Admin/SettingsPage.php:188
+#: includes/Admin/SettingsPage.php:323 includes/Admin/SettingsPage.php:598
 #: includes/Modules/BraintreeGateway/Gateway.php:162
 msgid "Off"
 msgstr "Desactivado"
 
-#: includes/Admin/SettingsPage.php:187
+#. translators: %s: email name
+#: includes/Admin/EmailTemplates.php:319
+#, php-format
+msgid "Edit %s"
+msgstr "Editar %s"
+
+#. translators: %s: email name
+#: includes/Admin/EmailTemplates.php:319
+msgid "Edit"
+msgstr "Editar"
+
+#: includes/Admin/EmailTemplates.php:328
+msgid "Managed in WooCommerce"
+msgstr "Gestionados en WooCommerce"
+
+#: includes/Admin/EmailTemplates.php:329
+msgid "These emails keep their subject, heading and text in WooCommerce → Settings → Emails."
+msgstr "El asunto, el encabezado y el texto de estos correos se siguen definiendo en WooCommerce → Ajustes → Correos electrónicos."
+
+#: includes/Admin/EmailTemplates.php:398 includes/Admin/EmailTemplates.php:566
+msgid "Subject"
+msgstr "Asunto"
+
+#: includes/Admin/EmailTemplates.php:398
+msgid "Required. Left empty, it goes back to the default."
+msgstr "Obligatorio. Si lo dejas vacío, vuelve al texto predeterminado."
+
+#: includes/Admin/EmailTemplates.php:399
+msgid "Preview text"
+msgstr "Texto de vista previa"
+
+#: includes/Admin/EmailTemplates.php:399
+msgid "Most inboxes show this after the subject. Leave empty for none."
+msgstr "La mayoría de las bandejas de entrada lo muestran después del asunto. Déjalo vacío para no mostrar nada."
+
+#: includes/Admin/EmailTemplates.php:400
+#: includes/Modules/CheckoutEnhancements/Admin.php:62
+#: includes/Modules/PayWhatYouLike/Module.php:59
+#: includes/Modules/ServiceProducts/Module.php:50
+msgid "Heading"
+msgstr "Encabezado"
+
+#: includes/Admin/EmailTemplates.php:401
+msgid "Message"
+msgstr "Mensaje"
+
+#: includes/Admin/EmailTemplates.php:401
+msgid "A blank line starts a new paragraph. Web addresses become links."
+msgstr "Una línea en blanco empieza un párrafo nuevo. Las direcciones web se convierten en enlaces."
+
+#: includes/Admin/EmailTemplates.php:402
+msgid "Leave empty to hide the button."
+msgstr "Déjalo vacío para ocultar el botón."
+
+#: includes/Admin/EmailTemplates.php:403
+msgid "Note under the button"
+msgstr "Nota bajo el botón"
+
+#: includes/Admin/EmailTemplates.php:411
+msgid "All emails"
+msgstr "Todos los correos"
+
+#. translators: %s: theme file path
+#: includes/Admin/EmailTemplates.php:418
+#, php-format
+msgid "Your theme overrides this email with %s, so that file still sets its text and look. Remove the file to send the design below. The subject and heading set here apply either way."
+msgstr "Tu tema sobrescribe este correo con %s, así que ese archivo sigue definiendo su texto y su aspecto. Elimina el archivo para enviar el diseño de abajo. El asunto y el encabezado definidos aquí se aplican en cualquier caso."
+
+#. translators: %s: link to the email's WooCommerce settings
+#: includes/Admin/EmailTemplates.php:426
+#, php-format
+msgid "This email is turned off, so nothing is sent. Turn it on in %s."
+msgstr "Este correo está desactivado, así que no se envía nada. Actívalo en %s."
+
+#: includes/Admin/EmailTemplates.php:427 includes/Admin/EmailTemplates.php:537
+msgid "WooCommerce → Settings → Emails"
+msgstr "WooCommerce → Ajustes → Correos electrónicos"
+
+#: includes/Admin/EmailTemplates.php:436
+msgid "Placeholders"
+msgstr "Marcadores"
+
+#: includes/Admin/EmailTemplates.php:436
+msgid "Click one to add it where your cursor is. A line whose placeholder has no value is left out."
+msgstr "Haz clic en uno para añadirlo donde está el cursor. Se omite toda línea cuyo marcador no tenga valor."
+
+#: includes/Admin/EmailTemplates.php:442
+msgid "Inbox"
+msgstr "Bandeja de entrada"
+
+#: includes/Admin/EmailTemplates.php:454
+msgid "Details box"
+msgstr "Cuadro de detalles"
+
+#: includes/Admin/EmailTemplates.php:454
+msgid "Labels in the box that shows the details. A row with no value is left out."
+msgstr "Etiquetas del cuadro que muestra los detalles. Se omite toda fila sin valor."
+
+#: includes/Admin/EmailTemplates.php:455
+#: includes/Modules/BackInStock/EmailTemplates.php:57
+#: includes/Modules/BackInStock/EmailTemplates.php:91
+msgid "Small print"
+msgstr "Letra pequeña"
+
+#: includes/Admin/EmailTemplates.php:455
+msgid "Shown last, in small text. The link opens the page that stops these emails."
+msgstr "Se muestra al final, en letra pequeña. El enlace abre la página que detiene estos correos."
+
+#: includes/Admin/EmailTemplates.php:456
+msgid "More text"
+msgstr "Más texto"
+
+#: includes/Admin/EmailTemplates.php:476
+msgid "Save email"
+msgstr "Guardar correo"
+
+#: includes/Admin/EmailTemplates.php:477
+msgid "Fill in the default wording"
+msgstr "Rellenar con el texto predeterminado"
+
+#: includes/Admin/EmailTemplates.php:482
+msgid "Reset this email to its default"
+msgstr "Restablecer este correo a su versión predeterminada"
+
+#. translators: %s: link to the Layout tab.
+#: includes/Admin/EmailTemplates.php:487
+#, php-format
+msgid "Sample values. Style, button color and format come from the %s."
+msgstr "Valores de ejemplo. El estilo, el color del botón y el formato vienen del %s."
+
+#: includes/Admin/EmailTemplates.php:488
+msgid "layout"
+msgstr "diseño"
+
+#: includes/Admin/EmailTemplates.php:508
+msgid "Style"
+msgstr "Estilo"
+
+#: includes/Admin/EmailTemplates.php:510
+msgid "Your WooCommerce emails"
+msgstr "Tus correos de WooCommerce"
+
+#: includes/Admin/EmailTemplates.php:510
+msgid "WooCommerce's header image, colors and footer, so these match your order emails."
+msgstr "La imagen de cabecera, los colores y el pie de página de WooCommerce, para que coincidan con tus correos de pedidos."
+
+#: includes/Admin/EmailTemplates.php:511
+msgid "Stackless layout"
+msgstr "Diseño de Stackless"
+
+#: includes/Admin/EmailTemplates.php:511
+msgid "A clean card with your logo, the button color and your own small print."
+msgstr "Una tarjeta limpia con tu logotipo, el color del botón y tu propia letra pequeña."
+
+#: includes/Admin/EmailTemplates.php:518
+#: includes/Modules/ProductEnhancements/Fields.php:46
+#: includes/Modules/ProductEnhancements/Fields.php:56
+msgid "Format"
+msgstr "Formato"
+
+#: includes/Admin/EmailTemplates.php:520
+msgid "Designed"
+msgstr "Con diseño"
+
+#: includes/Admin/EmailTemplates.php:520
+msgid "HTML with a button and a details box, plus a plain-text copy for mail apps that block HTML."
+msgstr "HTML con un botón y un cuadro de detalles, más una copia en texto sin formato para las aplicaciones de correo que bloquean el HTML."
+
+#: includes/Admin/EmailTemplates.php:521 includes/Admin/EmailTemplates.php:564
+msgid "Plain text"
+msgstr "Texto sin formato"
+
+#: includes/Admin/EmailTemplates.php:521
+msgid "Text only, like a personal email."
+msgstr "Solo texto, como un correo personal."
+
+#: includes/Admin/EmailTemplates.php:528
+msgid "Button"
+msgstr "Botón"
+
+#: includes/Admin/EmailTemplates.php:529
+msgid "Use one button color for every email"
+msgstr "Usar un mismo color de botón en todos los correos"
+
+#: includes/Admin/EmailTemplates.php:530
+msgid "Button color"
+msgstr "Color del botón"
+
+#: includes/Admin/EmailTemplates.php:531
+msgid "Without one, each email keeps its usual button color. Button text turns dark or light to stay readable."
+msgstr "Sin él, cada correo mantiene su color de botón habitual. El texto del botón se vuelve oscuro o claro para que siga siendo legible."
+
+#. translators: %s: link to WooCommerce's email settings
+#: includes/Admin/EmailTemplates.php:536
+#, php-format
+msgid "Uses your WooCommerce email header image and footer. Change them in %s."
+msgstr "Usa la imagen de cabecera y el pie de página de tus correos de WooCommerce. Cámbialos en %s."
+
+#: includes/Admin/EmailTemplates.php:540
+msgid "Logo"
+msgstr "Logotipo"
+
+#: includes/Admin/EmailTemplates.php:541
+msgid "Show a logo above the email"
+msgstr "Mostrar un logotipo encima del correo"
+
+#: includes/Admin/EmailTemplates.php:543
+msgid "Choose logo"
+msgstr "Elegir logotipo"
+
+#: includes/Admin/EmailTemplates.php:544
+msgid "Use WooCommerce's header image"
+msgstr "Usar la imagen de cabecera de WooCommerce"
+
+#: includes/Admin/EmailTemplates.php:545
+msgid "Without a logo chosen here, WooCommerce's email header image is used. Without either, the store name is shown."
+msgstr "Si no eliges un logotipo aquí, se usa la imagen de cabecera de los correos de WooCommerce. Si no hay ninguno, se muestra el nombre de la tienda."
+
+#: includes/Admin/EmailTemplates.php:548
+msgid "Footer"
+msgstr "Pie de página"
+
+#: includes/Admin/EmailTemplates.php:549
+msgid "Small print under every email"
+msgstr "Letra pequeña bajo cada correo"
+
+#: includes/Admin/EmailTemplates.php:549
+msgid "Such as your business address or a support email. {store_name} and {shop_url} work here. Leave empty for none."
+msgstr "Por ejemplo, la dirección de tu empresa o un correo de soporte. Aquí funcionan {store_name} y {shop_url}. Déjalo vacío para no mostrar nada."
+
+#: includes/Admin/EmailTemplates.php:552
+msgid "Save layout"
+msgstr "Guardar diseño"
+
+#. translators: %s: email name, such as Gift card.
+#: includes/Admin/EmailTemplates.php:555
+#, php-format
+msgid "Shown with the %s email and sample values."
+msgstr "Se muestra con el correo %s y valores de ejemplo."
+
+#: includes/Admin/EmailTemplates.php:563
+msgid "Preview"
+msgstr "Vista previa"
+
+#: includes/Admin/EmailTemplates.php:564
+msgid "Preview format"
+msgstr "Formato de la vista previa"
+
+#: includes/Admin/EmailTemplates.php:565
+msgid "Preview width"
+msgstr "Ancho de la vista previa"
+
+#: includes/Admin/EmailTemplates.php:565
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: includes/Admin/EmailTemplates.php:565
+#: includes/Modules/CheckoutEnhancements/Settings.php:90
+#: includes/Modules/CheckoutEnhancements/Settings.php:104
+msgid "Phone"
+msgstr "Teléfono"
+
+#: includes/Admin/EmailTemplates.php:567
+msgid "Email preview"
+msgstr "Vista previa del correo"
+
+#: includes/Admin/EmailTemplates.php:569
+msgid "Send a test to me"
+msgstr "Enviarme una prueba"
+
+#. translators: %s: email address.
+#: includes/Admin/EmailTemplates.php:571
+#, php-format
+msgid "Sends what you see, saved or not, to %s."
+msgstr "Envía lo que ves, guardado o no, a %s."
+
+#: includes/Admin/SettingsPage.php:79 includes/Admin/SettingsPage.php:456
+#: includes/Admin/SettingsPage.php:457 includes/Admin/SettingsPage.php:459
+msgid "Modules"
+msgstr "Módulos"
+
+#: includes/Admin/SettingsPage.php:87
+msgid "Changelog"
+msgstr "Registro de cambios"
+
+#: includes/Admin/SettingsPage.php:97 includes/Admin/SettingsPage.php:98
+#: includes/Admin/SettingsPage.php:316 includes/Admin/UI.php:349
+#: includes/Modules/GatewayTools/Module.php:88
+msgid "Stackless"
+msgstr "Stackless"
+
+#: includes/Admin/SettingsPage.php:105
+msgid "Stackless modules"
+msgstr "Módulos de Stackless"
+
+#: includes/Admin/SettingsPage.php:105 includes/Admin/UI.php:343
+msgid "Dashboard"
+msgstr "Panel"
+
+#: includes/Admin/SettingsPage.php:110
+msgid "Stackless settings"
+msgstr "Ajustes de Stackless"
+
+#: includes/Admin/SettingsPage.php:110 includes/Admin/SettingsPage.php:392
+#: includes/Admin/SettingsPage.php:426 includes/Admin/UI.php:271
+#: includes/Admin/UI.php:344
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/Admin/SettingsPage.php:113 includes/Admin/SettingsPage.php:148
+msgid "Stackless license"
+msgstr "Licencia de Stackless"
+
+#: includes/Admin/SettingsPage.php:113 includes/Admin/SettingsPage.php:515
+#: includes/Admin/UI.php:347 includes/Modules/ProductEnhancements/Fields.php:39
+msgid "License"
+msgstr "Licencia"
+
+#: includes/Admin/SettingsPage.php:187 includes/Admin/SettingsPage.php:323
+#: includes/Admin/SettingsPage.php:598
+msgid "On"
+msgstr "Activado"
+
+#: includes/Admin/SettingsPage.php:189
 msgid "Could not save. Reload and try again."
 msgstr "No se pudo guardar. Recarga e inténtalo de nuevo."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:189
+#: includes/Admin/SettingsPage.php:191
 #, php-format
 msgid "%s is on."
 msgstr "%s está activado."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:191
+#: includes/Admin/SettingsPage.php:193
 #, php-format
 msgid "%s is off."
 msgstr "%s está desactivado."
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:193 includes/Admin/SettingsPage.php:326
+#: includes/Admin/SettingsPage.php:195 includes/Admin/SettingsPage.php:328
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr "%1$d de %2$d activados"
 
-#: includes/Admin/SettingsPage.php:194 includes/Admin/UI.php:422
+#: includes/Admin/SettingsPage.php:196 includes/Admin/UI.php:422
 msgid "Copied"
 msgstr "Copiado"
 
-#: includes/Admin/SettingsPage.php:205
+#: includes/Admin/SettingsPage.php:207
 msgid "You are not allowed to change modules."
 msgstr "No tienes permiso para cambiar los módulos."
 
-#: includes/Admin/SettingsPage.php:210
+#: includes/Admin/SettingsPage.php:212
 msgid "Unknown module."
 msgstr "Módulo desconocido."
 
-#: includes/Admin/SettingsPage.php:255 includes/Lite/ProCatalog.php:24
+#: includes/Admin/SettingsPage.php:257 includes/Lite/ProCatalog.php:24
 #: includes/Lite/ProCatalog.php:56
 #: includes/Modules/RazorpayGateway/Gateway.php:147
 msgid "Subscriptions"
 msgstr "Suscripciones"
 
-#: includes/Admin/SettingsPage.php:256
+#: includes/Admin/SettingsPage.php:258
 #: includes/Modules/PayPalGateway/Gateway.php:153
 msgid "Payments"
 msgstr "Pagos"
 
-#: includes/Admin/SettingsPage.php:258 includes/Lite/ProCatalog.php:26
+#: includes/Admin/SettingsPage.php:260 includes/Lite/ProCatalog.php:26
 msgid "Sales & invoices"
 msgstr "Ventas y facturas"
 
-#: includes/Admin/SettingsPage.php:259 includes/Lite/ProCatalog.php:27
+#: includes/Admin/SettingsPage.php:261 includes/Lite/ProCatalog.php:27
 msgid "Currency"
 msgstr "Moneda"
 
-#: includes/Admin/SettingsPage.php:260 includes/Lite/ProCatalog.php:28
+#: includes/Admin/SettingsPage.php:262 includes/Lite/ProCatalog.php:28
 msgid "Access & licensing"
 msgstr "Acceso y licencias"
 
-#: includes/Admin/SettingsPage.php:261 includes/Lite/ProCatalog.php:29
+#: includes/Admin/SettingsPage.php:263 includes/Lite/ProCatalog.php:29
 msgid "Catalog"
 msgstr "Catálogo"
 
-#: includes/Admin/SettingsPage.php:262 includes/Lite/ProCatalog.php:30
+#: includes/Admin/SettingsPage.php:264 includes/Lite/ProCatalog.php:30
 msgid "Store tools"
 msgstr "Herramientas de la tienda"
 
-#: includes/Admin/SettingsPage.php:263 includes/Lite/ProCatalog.php:31
+#: includes/Admin/SettingsPage.php:265 includes/Lite/ProCatalog.php:31
 #: includes/Modules/WooCommerceOptimizer/Module.php:59
 msgid "Admin"
 msgstr "Administración"
 
-#: includes/Admin/SettingsPage.php:294
+#: includes/Admin/SettingsPage.php:296
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: includes/Admin/SettingsPage.php:314
+#: includes/Admin/SettingsPage.php:316
 msgid "You don't need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code."
 msgstr "No necesitas ningún otro complemento para WooCommerce. Activa solo lo que uses; los módulos desactivados no cargan código."
 
-#: includes/Admin/SettingsPage.php:318 includes/Admin/SettingsPage.php:319
+#: includes/Admin/SettingsPage.php:320 includes/Admin/SettingsPage.php:321
 msgid "Search modules"
 msgstr "Buscar módulos"
 
-#: includes/Admin/SettingsPage.php:320
+#: includes/Admin/SettingsPage.php:322
 msgid "Filter modules"
 msgstr "Filtrar módulos"
 
-#: includes/Admin/SettingsPage.php:321
+#: includes/Admin/SettingsPage.php:323
 msgid "All"
 msgstr "Todos"
 
-#: includes/Admin/SettingsPage.php:341
+#: includes/Admin/SettingsPage.php:343
 msgid "No modules match your search."
 msgstr "Ningún módulo coincide con tu búsqueda."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:367
+#: includes/Admin/SettingsPage.php:369
 #, php-format
 msgid "Enable %s"
 msgstr "Activar %s"
 
-#: includes/Admin/SettingsPage.php:375 includes/Admin/UI.php:368
+#: includes/Admin/SettingsPage.php:377 includes/Admin/UI.php:368
 msgid "Docs"
 msgstr "Documentación"
 
-#: includes/Admin/SettingsPage.php:383 includes/Modules/BuyLinks/Admin.php:83
+#: includes/Admin/SettingsPage.php:385 includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/PayPalGateway/Disputes.php:107
 msgid "Open"
 msgstr "Abrir"
 
-#: includes/Admin/SettingsPage.php:424
+#: includes/Admin/SettingsPage.php:426
 msgid "Configure the modules you have switched on."
 msgstr "Configura los módulos que has activado."
 
-#: includes/Admin/SettingsPage.php:465
+#: includes/Admin/SettingsPage.php:467
 msgid "That module is switched off or has no settings."
 msgstr "Ese módulo está desactivado o no tiene ajustes."
 
-#: includes/Admin/SettingsPage.php:475
+#: includes/Admin/SettingsPage.php:477
 msgid "No module settings yet"
 msgstr "Aún no hay ajustes de módulos"
 
-#: includes/Admin/SettingsPage.php:476
+#: includes/Admin/SettingsPage.php:478
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr "Activa un módulo desde el panel para configurarlo aquí."
 
-#: includes/Admin/SettingsPage.php:477 includes/Admin/SettingsPage.php:579
-msgid "Open Dashboard"
-msgstr "Abrir el panel"
-
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:487
+#: includes/Admin/SettingsPage.php:489
 #, php-format
 msgid "How to set up %s"
 msgstr "Cómo configurar %s"
 
-#: includes/Admin/SettingsPage.php:501
+#: includes/Admin/SettingsPage.php:503
 msgid "Save changes"
 msgstr "Guardar cambios"
 
-#: includes/Admin/SettingsPage.php:513
+#: includes/Admin/SettingsPage.php:515
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr "Activa tu licencia para recibir actualizaciones automáticas y soporte. Todas las funciones operan sin ella."
 
-#: includes/Admin/SettingsPage.php:526
+#: includes/Admin/SettingsPage.php:528
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr "Activa el módulo Licencia y actualizaciones en el Panel para gestionar tu licencia."
 
-#: includes/Admin/SettingsPage.php:573
-msgid "Every email the modules you switched on can send. Each one is managed in WooCommerce's email settings."
-msgstr "Todos los correos que pueden enviar los módulos que has activado. Cada uno se gestiona en los ajustes de correo de WooCommerce."
-
-#: includes/Admin/SettingsPage.php:577
-msgid "No Stackless emails yet"
-msgstr "Aún no hay correos de Stackless"
-
-#: includes/Admin/SettingsPage.php:578
-msgid "Switch on a module that sends email, such as Subscriptions, Software licensing, Invoices or Quotes, to see its emails here."
-msgstr "Activa un módulo que envíe correos, como Suscripciones, Licencias de software, Facturas o Presupuestos, para ver aquí sus correos."
-
-#: includes/Admin/SettingsPage.php:585
-#: includes/Modules/BackInStock/Module.php:638
-msgid "Email"
-msgstr "Correo electrónico"
-
-#: includes/Admin/SettingsPage.php:585
+#: includes/Admin/SettingsPage.php:589
 msgid "Module"
 msgstr "Módulo"
 
-#: includes/Admin/SettingsPage.php:585
-msgid "Recipient"
-msgstr "Destinatario"
-
-#: includes/Admin/SettingsPage.php:585
+#: includes/Admin/SettingsPage.php:589
 #: includes/Modules/BackInStock/AdminScreen.php:110
-#: includes/Modules/BackInStock/Module.php:639
+#: includes/Modules/BackInStock/Module.php:648
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:51
 #: includes/Modules/StripeGateway/Admin.php:250
 msgid "Status"
 msgstr "Estado"
 
-#: includes/Admin/SettingsPage.php:585
-msgid "Actions"
-msgstr "Acciones"
-
-#: includes/Admin/SettingsPage.php:589
+#: includes/Admin/SettingsPage.php:593
 msgid "Customer"
 msgstr "Cliente"
 
-#: includes/Admin/SettingsPage.php:595
+#: includes/Admin/SettingsPage.php:599
 #: includes/Modules/GatewayTools/Module.php:178
 msgid "Manage"
 msgstr "Gestionar"
@@ -463,6 +840,24 @@ msgstr "Gestionar"
 #: includes/Admin/UI.php:422 includes/Modules/BuyLinks/Admin.php:88
 msgid "Copy"
 msgstr "Copiar"
+
+#: includes/Core/Email/Envelope.php:37
+msgid "Stackless email"
+msgstr "Correo de Stackless"
+
+#: includes/Core/Email/Templates.php:160
+msgid "Store name"
+msgstr "Nombre de la tienda"
+
+#: includes/Core/Email/Templates.php:161
+msgid "Shop page address"
+msgstr "Dirección de la página de la tienda"
+
+#. translators: How a label and its value read in a plain-text email, such as "Your code: GIFT-ABCD". 1: label, 2: value.
+#: includes/Core/Email/Templates.php:516
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
 
 #: includes/Core/Installer.php:264
 msgid "Stackless could not finish setting up these modules:"
@@ -556,7 +951,7 @@ msgstr "Mantener en pausa y ocultar este aviso"
 msgid "Details"
 msgstr "Detalles"
 
-#: includes/Core/LiveStore.php:426 includes/Modules/BackInStock/Module.php:544
+#: includes/Core/LiveStore.php:426 includes/Modules/BackInStock/Module.php:553
 msgid "You are not allowed to do that."
 msgstr "No tienes permiso para hacer eso."
 
@@ -2265,7 +2660,7 @@ msgid "Clear filters"
 msgstr "Borrar filtros"
 
 #: includes/Modules/BackInStock/AdminScreen.php:121
-#: includes/Modules/BackInStock/Module.php:637
+#: includes/Modules/BackInStock/Module.php:646
 #: includes/Modules/CheckoutEnhancements/Admin.php:159
 #: includes/Modules/Wishlist/Module.php:797
 msgid "Product"
@@ -2293,183 +2688,273 @@ msgstr "Ningún producto coincide con estos filtros."
 msgid "Sign-ups appear here after customers ask to be notified about an out-of-stock product."
 msgstr "Las altas aparecen aquí después de que los clientes pidan que se les avise de un producto agotado."
 
-#: includes/Modules/BackInStock/Module.php:34
-#: includes/Modules/BackInStock/Module.php:64
-#: includes/Modules/BackInStock/Module.php:613
-#: includes/Modules/BackInStock/Module.php:620
-#: includes/Modules/BackInStock/Module.php:634
+#: includes/Modules/BackInStock/EmailTemplates.php:28
+msgid "Product name"
+msgstr "Nombre del producto"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:29
+#: includes/Modules/CustomCartText/Module.php:61
+msgid "Product page"
+msgstr "Página de producto"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:30
+msgid "Link that stops the alert"
+msgstr "Enlace que detiene la alerta"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:38
+msgid "Back-in-stock confirmation"
+msgstr "Confirmación del aviso de nuevo en stock"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:39
+msgid "Sent when a shopper signs up for an alert, to confirm the address. Nothing else is sent until they confirm."
+msgstr "Se envía cuando un comprador se apunta a una alerta, para confirmar la dirección. No se envía nada más hasta que confirme."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:40
+#: includes/Modules/BackInStock/EmailTemplates.php:74
+msgid "Shopper who signed up"
+msgstr "Comprador que se apuntó"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:41
+#: includes/Modules/BackInStock/EmailTemplates.php:75
+#: includes/Modules/BackInStock/Module.php:36
+#: includes/Modules/BackInStock/Module.php:66
+#: includes/Modules/BackInStock/Module.php:622
+#: includes/Modules/BackInStock/Module.php:629
+#: includes/Modules/BackInStock/Module.php:643
 msgid "Back-in-stock alerts"
 msgstr "Avisos de nuevo en stock"
 
-#: includes/Modules/BackInStock/Module.php:39
+#: includes/Modules/BackInStock/EmailTemplates.php:43
+msgid "Link that confirms the alert"
+msgstr "Enlace que confirma la alerta"
+
+#. translators: {product_name} is a placeholder; keep it as is.
+#: includes/Modules/BackInStock/EmailTemplates.php:46
+msgid "Confirm your alert for {product_name}"
+msgstr "Confirma tu alerta de {product_name}"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:48
+msgid "Confirm your availability alert"
+msgstr "Confirma tu alerta de disponibilidad"
+
+#. translators: {product_name} is a placeholder; keep it as is.
+#: includes/Modules/BackInStock/EmailTemplates.php:50
+msgid "You asked to hear when {product_name} is back in stock."
+msgstr "Pediste que te avisáramos cuando {product_name} volviera a estar en stock."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:51
+#: includes/Modules/BackInStock/Module.php:392
+#: templates/back_in_stock/email-confirm.php:21
+msgid "Confirm my alert"
+msgstr "Confirmar mi alerta"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:52
+#: templates/back_in_stock/email-confirm.php:22
+msgid "We will send one email when it is available. The link expires in 7 days."
+msgstr "Enviaremos un correo cuando esté disponible. El enlace caduca en 7 días."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:53
+#: templates/back_in_stock/email-confirm.php:24
+msgid "Did not ask for this? Ignore this email and nothing will be sent."
+msgstr "¿No lo pediste? Ignora este correo y no se enviará nada."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:54
+#: includes/Modules/BackInStock/Module.php:392
+#: templates/back_in_stock/email-confirm.php:25
+msgid "Stop this alert"
+msgstr "Detener esta alerta"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:58
+#: includes/Modules/BackInStock/EmailTemplates.php:92
+msgid "Unsubscribe link text"
+msgstr "Texto del enlace de baja"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:72
+msgid "Back in stock"
+msgstr "De nuevo en stock"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:73
+msgid "Sent once to each confirmed shopper when the product they asked about is back in stock."
+msgstr "Se envía una vez a cada comprador confirmado cuando el producto por el que preguntó vuelve a estar en stock."
+
+#. translators: {product_name} is a placeholder; keep it as is.
+#: includes/Modules/BackInStock/EmailTemplates.php:80
+msgid "{product_name} is back in stock"
+msgstr "{product_name} vuelve a estar en stock"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:82
+msgid "It is back"
+msgstr "Ya está disponible"
+
+#. translators: {product_name} is a placeholder; keep it as is.
+#: includes/Modules/BackInStock/EmailTemplates.php:84
+msgid "Good news: {product_name} is back in stock."
+msgstr "Buenas noticias: {product_name} vuelve a estar en stock."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:85
+#: templates/back_in_stock/email-available.php:24
+#: templates/wishlist/list.php:61
+msgid "View product"
+msgstr "Ver producto"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:86
+#: templates/back_in_stock/email-available.php:25
+msgid "Stock is limited and items are not reserved, so it may sell out again."
+msgstr "El stock es limitado y los artículos no se reservan, así que puede volver a agotarse."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:87
+#: templates/back_in_stock/email-available.php:27
+msgid "This was a one-time alert you asked for."
+msgstr "Esta fue una alerta de un solo uso que solicitaste."
+
+#: includes/Modules/BackInStock/EmailTemplates.php:88
+#: templates/back_in_stock/email-available.php:28
+msgid "Manage this alert"
+msgstr "Gestionar esta alerta"
+
+#: includes/Modules/BackInStock/EmailTemplates.php:127
+msgid "Linen apron, sand"
+msgstr "Delantal de lino, arena"
+
+#: includes/Modules/BackInStock/Module.php:41
 msgid "A \"Notify me\" form on out-of-stock products and variations, confirmed by email, with one availability email when stock returns."
 msgstr "Un formulario «Avísame» en los productos y variaciones agotados, confirmado por correo, con un correo de disponibilidad cuando vuelva el stock."
 
-#: includes/Modules/BackInStock/Module.php:68
+#: includes/Modules/BackInStock/Module.php:70
 msgid "Form heading"
 msgstr "Título del formulario"
 
-#: includes/Modules/BackInStock/Module.php:69
-#: includes/Modules/BackInStock/Module.php:208
+#: includes/Modules/BackInStock/Module.php:71
+#: includes/Modules/BackInStock/Module.php:211
 msgid "Email me when it is back"
 msgstr "Avísame por correo cuando vuelva"
 
-#: includes/Modules/BackInStock/Module.php:74
+#: includes/Modules/BackInStock/Module.php:76
 msgid "Guests"
 msgstr "Invitados"
 
-#: includes/Modules/BackInStock/Module.php:75
+#: includes/Modules/BackInStock/Module.php:77
 msgid "Let visitors without an account sign up"
 msgstr "Permitir que los visitantes sin cuenta se apunten"
 
-#: includes/Modules/BackInStock/Module.php:81
+#: includes/Modules/BackInStock/Module.php:83
 msgid "Signed-in customers"
 msgstr "Clientes con sesión iniciada"
 
-#: includes/Modules/BackInStock/Module.php:82
+#: includes/Modules/BackInStock/Module.php:84
 msgid "Skip the confirmation email when a signed-in customer uses their account email"
 msgstr "Omitir el correo de confirmación cuando un cliente con sesión iniciada use el correo de su cuenta"
 
-#: includes/Modules/BackInStock/Module.php:88
+#: includes/Modules/BackInStock/Module.php:90
 #: includes/Modules/StockUrgency/Module.php:54
 msgid "Backorders"
 msgstr "Pedidos pendientes de stock"
 
-#: includes/Modules/BackInStock/Module.php:89
+#: includes/Modules/BackInStock/Module.php:91
 msgid "Also notify when a product becomes available on backorder"
 msgstr "Avisar también cuando un producto esté disponible para reserva"
 
-#: includes/Modules/BackInStock/Module.php:95
+#: includes/Modules/BackInStock/Module.php:97
 msgid "Sign-ups per visitor per hour"
 msgstr "Altas por visitante y hora"
 
-#: includes/Modules/BackInStock/Module.php:96
+#: includes/Modules/BackInStock/Module.php:98
 msgid "Limits abuse of the form. Store managers are never limited."
 msgstr "Limita el abuso del formulario. Los gestores de la tienda nunca tienen límite."
 
-#: includes/Modules/BackInStock/Module.php:153
+#: includes/Modules/BackInStock/Module.php:156
 #: includes/Modules/Wishlist/Module.php:485
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Inténtalo de nuevo."
 
-#: includes/Modules/BackInStock/Module.php:265
+#: includes/Modules/BackInStock/Module.php:268
 #: includes/Modules/SavedCarts/Module.php:225
 #: includes/Modules/Wishlist/Module.php:411
 msgid "Your session expired. Please try again."
 msgstr "Tu sesión ha caducado. Inténtalo de nuevo."
 
-#: includes/Modules/BackInStock/Module.php:282
+#: includes/Modules/BackInStock/Module.php:285
 msgid "Check your email to confirm the alert. If you already confirmed, you are on the list."
 msgstr "Revisa tu correo para confirmar el aviso. Si ya lo confirmaste, estás en la lista."
 
-#: includes/Modules/BackInStock/Module.php:287
+#: includes/Modules/BackInStock/Module.php:290
 msgid "Tick the box to confirm you want an availability email."
 msgstr "Marca la casilla para confirmar que quieres un correo de disponibilidad."
 
-#: includes/Modules/BackInStock/Module.php:290
+#: includes/Modules/BackInStock/Module.php:293
 msgid "Sign in to get availability alerts."
 msgstr "Inicia sesión para recibir alertas de disponibilidad."
 
-#: includes/Modules/BackInStock/Module.php:295
+#: includes/Modules/BackInStock/Module.php:298
 msgid "Choose a product option and enter a valid email address."
 msgstr "Elige una opción del producto e introduce una dirección de correo electrónico válida."
 
-#: includes/Modules/BackInStock/Module.php:299
+#: includes/Modules/BackInStock/Module.php:302
 #: includes/Modules/Wishlist/Module.php:321
 #: includes/Modules/Wishlist/Module.php:356
 msgid "This product is not available."
 msgstr "Este producto no está disponible."
 
-#: includes/Modules/BackInStock/Module.php:302
+#: includes/Modules/BackInStock/Module.php:305
 msgid "Good news: this option is available now. You can add it to your cart."
 msgstr "Buenas noticias: esta opción ya está disponible. Puedes añadirla a tu carrito."
 
-#: includes/Modules/BackInStock/Module.php:305
+#: includes/Modules/BackInStock/Module.php:308
 msgid "Too many requests. Please try again in an hour."
 msgstr "Demasiadas solicitudes. Inténtalo de nuevo dentro de una hora."
 
-#: includes/Modules/BackInStock/Module.php:317
+#: includes/Modules/BackInStock/Module.php:320
 msgid "Your alert could not be saved. Please try again."
 msgstr "No se pudo guardar tu alerta. Inténtalo de nuevo."
 
-#: includes/Modules/BackInStock/Module.php:320
+#: includes/Modules/BackInStock/Module.php:323
 msgid "You are on the list. We will email you once when this is back in stock."
 msgstr "Estás en la lista. Te enviaremos un correo una sola vez cuando esto vuelva a estar en stock."
 
-#: includes/Modules/BackInStock/Module.php:324
+#: includes/Modules/BackInStock/Module.php:327
 msgid "The confirmation email could not be sent. Please try again later."
 msgstr "No se pudo enviar el correo de confirmación. Inténtalo de nuevo más tarde."
 
-#: includes/Modules/BackInStock/Module.php:357
+#: includes/Modules/BackInStock/Module.php:360
 msgid "Product availability"
 msgstr "Disponibilidad del producto"
 
-#: includes/Modules/BackInStock/Module.php:359
+#: includes/Modules/BackInStock/Module.php:362
 msgid "This alert link is not valid any more."
 msgstr "Este enlace de alerta ya no es válido."
 
-#: includes/Modules/BackInStock/Module.php:363
+#: includes/Modules/BackInStock/Module.php:366
 #: includes/Modules/PayWhatYouLike/Cart.php:395
 msgid "this product"
 msgstr "este producto"
 
-#: includes/Modules/BackInStock/Module.php:370
+#: includes/Modules/BackInStock/Module.php:373
 msgid "You will not get an availability email for this product."
 msgstr "No recibirás un correo de disponibilidad para este producto."
 
-#: includes/Modules/BackInStock/Module.php:373
+#: includes/Modules/BackInStock/Module.php:376
 msgid "This confirmation link expired. Please sign up again on the product page."
 msgstr "Este enlace de confirmación ha caducado. Vuelve a apuntarte en la página del producto."
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:383
+#: includes/Modules/BackInStock/Module.php:386
 #, php-format
 msgid "Your alert is confirmed. We will email you once when %s is back in stock."
 msgstr "Tu alerta está confirmada. Te enviaremos un correo una sola vez cuando %s vuelva a estar en stock."
 
-#: includes/Modules/BackInStock/Module.php:389
-#: templates/back_in_stock/email-confirm.php:25
-msgid "Stop this alert"
-msgstr "Detener esta alerta"
-
-#: includes/Modules/BackInStock/Module.php:389
-#: templates/back_in_stock/email-confirm.php:21
-msgid "Confirm my alert"
-msgstr "Confirmar mi alerta"
-
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:392
+#: includes/Modules/BackInStock/Module.php:395
 #, php-format
 msgid "Stop the availability email for %s?"
 msgstr "¿Detener el correo de disponibilidad de %s?"
 
 #. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:394
+#: includes/Modules/BackInStock/Module.php:397
 #, php-format
 msgid "Confirm that you want one email when %s is back in stock."
 msgstr "Confirma que quieres un correo cuando %s vuelva a estar en stock."
 
-#. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:423
-#, php-format
-msgid "Confirm your alert for %s"
-msgstr "Confirma tu alerta de %s"
-
-#: includes/Modules/BackInStock/Module.php:424
-msgid "Confirm your availability alert"
-msgstr "Confirma tu alerta de disponibilidad"
-
-#. translators: %s: product name
-#: includes/Modules/BackInStock/Module.php:441
-#, php-format
-msgid "%s is back in stock"
-msgstr "%s vuelve a estar en stock"
-
-#: includes/Modules/BackInStock/Module.php:442
-msgid "It is back"
-msgstr "Ya está disponible"
-
-#: includes/Modules/BackInStock/Module.php:640
+#: includes/Modules/BackInStock/Module.php:649
 msgid "Signed up"
 msgstr "Apuntado"
 
@@ -3403,7 +3888,7 @@ msgid "Also on simple products in shop and category grids"
 msgstr "También en productos simples en las cuadrículas de la tienda y de categorías"
 
 #: includes/Modules/BuyLinks/Module.php:70
-#: includes/Modules/BuyLinks/Module.php:313
+#: includes/Modules/BuyLinks/Module.php:316
 msgid "Buy now"
 msgstr "Comprar ahora"
 
@@ -3427,20 +3912,20 @@ msgstr "Este enlace de compra ha caducado. Pide a la tienda uno nuevo."
 msgid "This buy link does not include any products."
 msgstr "Este enlace de compra no incluye ningún producto."
 
-#: includes/Modules/BuyLinks/Module.php:212
+#: includes/Modules/BuyLinks/Module.php:215
 msgid "Some products in this link could not be read and were skipped."
 msgstr "Algunos productos de este enlace no se pudieron leer y se omitieron."
 
 #. translators: %d: product ID
-#: includes/Modules/BuyLinks/Module.php:255
-#: includes/Modules/BuyLinks/Module.php:271
+#: includes/Modules/BuyLinks/Module.php:258
+#: includes/Modules/BuyLinks/Module.php:274
 #, php-format
 msgid "Product #%d from this link is not available."
 msgstr "El producto n.º %d de este enlace no está disponible."
 
 #. translators: %s: product name
-#: includes/Modules/BuyLinks/Module.php:260
-#: includes/Modules/BuyLinks/Module.php:278
+#: includes/Modules/BuyLinks/Module.php:263
+#: includes/Modules/BuyLinks/Module.php:281
 #, php-format
 msgid "Choose the options for \"%s\" to add it to your cart."
 msgstr "Elige las opciones de «%s» para añadirlo a tu carrito."
@@ -3591,12 +4076,6 @@ msgstr "Mostrar el bloque de confianza"
 #: includes/Modules/CheckoutEnhancements/Admin.php:61
 msgid "Show the trust block at checkout"
 msgstr "Mostrar el bloque de confianza en el pago"
-
-#: includes/Modules/CheckoutEnhancements/Admin.php:62
-#: includes/Modules/PayWhatYouLike/Module.php:59
-#: includes/Modules/ServiceProducts/Module.php:50
-msgid "Heading"
-msgstr "Encabezado"
 
 #: includes/Modules/CheckoutEnhancements/Admin.php:62
 #: includes/Modules/CheckoutEnhancements/Settings.php:283
@@ -3915,11 +4394,6 @@ msgstr "Provincia / Condado"
 #: includes/Modules/CheckoutEnhancements/Settings.php:103
 msgid "Postcode / ZIP"
 msgstr "Código postal"
-
-#: includes/Modules/CheckoutEnhancements/Settings.php:90
-#: includes/Modules/CheckoutEnhancements/Settings.php:104
-msgid "Phone"
-msgstr "Teléfono"
 
 #: includes/Modules/CheckoutEnhancements/Settings.php:116
 msgid "Contact information heading (block checkout)"
@@ -4590,10 +5064,6 @@ msgstr "Deja un cuadro en blanco para conservar el texto de WooCommerce. El text
 #: includes/Modules/CustomCartText/Module.php:60
 msgid "Shop grids and product blocks"
 msgstr "Cuadrículas de la tienda y bloques de productos"
-
-#: includes/Modules/CustomCartText/Module.php:61
-msgid "Product page"
-msgstr "Página de producto"
 
 #: includes/Modules/CustomCartText/Module.php:71
 msgid "Select options"
@@ -7647,10 +8117,6 @@ msgstr "PayPal rechaza números de factura repetidos, así que usa un prefijo ú
 msgid "Buttons"
 msgstr "Botones"
 
-#: includes/Modules/PayPalGateway/Gateway.php:193
-msgid "Layout"
-msgstr "Diseño"
-
 #: includes/Modules/PayPalGateway/Gateway.php:196
 msgid "Vertical"
 msgstr "Vertical"
@@ -9520,11 +9986,6 @@ msgstr "Edición"
 #: includes/Modules/ProductEnhancements/Fields.php:45
 msgid "Language"
 msgstr "Idioma"
-
-#: includes/Modules/ProductEnhancements/Fields.php:46
-#: includes/Modules/ProductEnhancements/Fields.php:56
-msgid "Format"
-msgstr "Formato"
 
 #: includes/Modules/ProductEnhancements/Fields.php:46
 msgid "Paperback"
@@ -13176,36 +13637,11 @@ msgstr "Stackless Lite está inactivo porque Stackless está activo. Stackless i
 msgid "Good news: %s is back in stock."
 msgstr "Buenas noticias: %s vuelve a estar en stock."
 
-#: templates/back_in_stock/email-available.php:24
-#: templates/wishlist/list.php:61
-msgid "View product"
-msgstr "Ver producto"
-
-#: templates/back_in_stock/email-available.php:25
-msgid "Stock is limited and items are not reserved, so it may sell out again."
-msgstr "El stock es limitado y los artículos no se reservan, así que puede volver a agotarse."
-
-#: templates/back_in_stock/email-available.php:27
-msgid "This was a one-time alert you asked for."
-msgstr "Esta fue una alerta de un solo uso que solicitaste."
-
-#: templates/back_in_stock/email-available.php:28
-msgid "Manage this alert"
-msgstr "Gestionar esta alerta"
-
 #. translators: %s: product name
 #: templates/back_in_stock/email-confirm.php:18
 #, php-format
 msgid "You asked to hear when %s is back in stock."
 msgstr "Pediste que te avisáramos cuando %s volviera a estar en stock."
-
-#: templates/back_in_stock/email-confirm.php:22
-msgid "We will send one email when it is available. The link expires in 7 days."
-msgstr "Enviaremos un correo cuando esté disponible. El enlace caduca en 7 días."
-
-#: templates/back_in_stock/email-confirm.php:24
-msgid "Did not ask for this? Ignore this email and nothing will be sent."
-msgstr "¿No lo pediste? Ignora este correo y no se enviará nada."
 
 #: templates/back_in_stock/form.php:37
 msgid "Send me one email when this is available again."

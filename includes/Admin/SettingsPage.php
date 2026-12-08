@@ -14,7 +14,8 @@ defined('ABSPATH') || exit;
  *  Stackless → Dashboard   module cards with instant on/off switches, search and filters
  *            → (module screens: Subscriptions, Invoices, Licenses… register under PARENT)
  *            → Settings    grouped sidebar of enabled modules, WooCommerce-native fields
- *            → Emails      every WooCommerce email Stackless adds, linked to its WooCommerce settings
+ *            → Emails      the designed customer emails (EmailTemplates) and every other WooCommerce
+ *                          email Stackless adds, linked to its WooCommerce settings
  *            → License     plugin license + updates
  *
  * Shared screen parts (header, empty state, menu order) live in UI.
@@ -72,6 +73,7 @@ final class SettingsPage
         Toast::register();
         Documentation::register();
         UI::register();
+        EmailTemplates::register();
         add_filter('woocommerce_screen_ids', [$this, 'screenIds']);
         add_filter('plugin_action_links_' . plugin_basename(STACKLESS_PLUGIN_FILE), function ($links) {
             array_unshift($links, '<a href="' . esc_url(self::url()) . '">' . esc_html__('Modules', 'stackless-lite') . '</a>');
@@ -566,21 +568,23 @@ final class SettingsPage
         return '';
     }
 
+    /**
+     * Stackless → Emails: the emails designed under Stackless (EmailTemplates), then the other
+     * Stackless WooCommerce emails, linked to WooCommerce's email settings.
+     */
     public function renderEmails(): void
     {
         $emails = function_exists('WC') && WC() ? self::stacklessEmails((array) WC()->mailer()->get_emails()) : [];
-        echo '<div class="wrap stackless-admin stackless-screen stackless-emails">';
-        $this->header(__('Emails', 'stackless-lite'), __('Every email the modules you switched on can send. Each one is managed in WooCommerce\'s email settings.', 'stackless-lite'), 'dashboard');
-        $this->notices();
-        if (!$emails) {
-            echo UI::emptyState( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in UI::emptyState().
-                __('No Stackless emails yet', 'stackless-lite'),
-                __('Switch on a module that sends email, such as Subscriptions, Software licensing, Invoices or Quotes, to see its emails here.', 'stackless-lite'),
-                [__('Open Dashboard', 'stackless-lite'), self::url()]
-            );
-            echo '</div>';
-            return;
-        }
+        EmailTemplates::screen($emails, [$this, 'emailsTable']);
+    }
+
+    /**
+     * The Stackless emails managed in WooCommerce → Settings → Emails.
+     *
+     * @param array<string,\WC_Email> $emails key => email.
+     */
+    public function emailsTable(array $emails): void
+    {
         echo '<div class="stackless-table-scroll"><table class="widefat striped stackless-table"><thead><tr>';
         echo '<th scope="col">' . esc_html__('Email', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Module', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Recipient', 'stackless-lite') . '</th><th scope="col">' . esc_html__('Status', 'stackless-lite') . '</th><th scope="col"><span class="screen-reader-text">' . esc_html__('Actions', 'stackless-lite') . '</span></th>';
         echo '</tr></thead><tbody>';
@@ -595,6 +599,6 @@ final class SettingsPage
             echo '<td><a class="button" href="' . esc_url($url) . '">' . esc_html__('Manage', 'stackless-lite') . '</a></td>';
             echo '</tr>';
         }
-        echo '</tbody></table></div></div>';
+        echo '</tbody></table></div>';
     }
 }

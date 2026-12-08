@@ -189,7 +189,10 @@ final class Module extends \Stackless\Core\Module
         $before = null;
         if ($clear) {
             $before = ['contents' => WC()->cart->get_cart_contents(), 'coupons' => WC()->cart->get_applied_coupons()];
+            // Replacing the cart isn't the shopper emptying it, so a ?paycurrency= lock stays.
+            add_filter('stackless_currency_keep_lock', '__return_true');
             WC()->cart->empty_cart();
+            remove_filter('stackless_currency_keep_lock', '__return_true');
         }
 
         $added = 0;

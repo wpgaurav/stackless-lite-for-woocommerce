@@ -2,6 +2,8 @@
 
 namespace Stackless\Modules\BackInStock;
 
+use Stackless\Core\Email\Templates;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -104,6 +106,7 @@ class Module extends \Stackless\Core\Module
 
     public function boot(): void
     {
+        EmailTemplates::register();
         add_action('wp_enqueue_scripts', [$this, 'registerAssets']);
         add_action('woocommerce_single_product_summary', [$this, 'renderSummary'], 31);
         add_filter('render_block_woocommerce/add-to-cart-form', [$this, 'renderBlock'], 10, 3);
@@ -401,33 +404,42 @@ class Module extends \Stackless\Core\Module
      * Emails
      * ---------------------------------------------------------------- */
 
-    /** @param array<string, mixed> $vars */
-    private function mail(string $to, string $subject, string $heading, string $template, array $vars): bool
+    /**
+     * Sends an alert email from its template under Stackless → Emails. While the theme overrides the
+     * email's older template file, that file is still used inside WooCommerce's wrapper, as before.
+     *
+     * @param array<string, string> $vars     Placeholder values.
+     * @param array<string, mixed>  $legacy   Variables for the older template file.
+     */
+    private function mail(string $to, string $id, string $template, array $vars, array $legacy): bool
     {
         if (!function_exists('WC') || !\Stackless\Core\LiveStore::allowsCustomerEmail('back_in_stock_' . $template)) {
             return false;
         }
-        ob_start();
-        stackless_get_template('back_in_stock/' . $template, $vars + ['heading' => $heading]);
-        $body = (string) ob_get_clean();
-        $mailer = WC()->mailer();
-        return (bool) $mailer->send($to, $subject, $mailer->wrap_message($heading, $body), "Content-Type: text/html\r\n");
+        $email = Templates::render($id, $vars);
+        if (!$email) {
+            return false;
+        }
+        if (Templates::legacyOverrides($id)) {
+            ob_start();
+            stackless_get_template('back_in_stock/' . $template, $legacy + ['heading' => $email['heading']]);
+            $mailer = WC()->mailer();
+            return (bool) $mailer->send($to, $email['subject'], $mailer->wrap_message($email['heading'], (string) ob_get_clean()), "Content-Type: text/html\r\n");
+        }
+        return Templates::send($to, $email, ['template' => $id]);
     }
 
     /** @param array<string, mixed> $row */
     private function sendConfirmation(array $row, \WC_Product $product): bool
     {
+        $confirm = $this->linkUrl($row, 'confirm');
+        $unsubscribe = $this->linkUrl($row, 'unsubscribe');
         return $this->mail(
             (string) $row['email'],
-            /* translators: %s: product name */
-            sprintf(__('Confirm your alert for %s', 'stackless-lite'), $product->get_name()),
-            __('Confirm your availability alert', 'stackless-lite'),
+            EmailTemplates::CONFIRM,
             'email-confirm.php',
-            [
-                'product' => $product,
-                'confirm_url' => $this->linkUrl($row, 'confirm'),
-                'unsubscribe_url' => $this->linkUrl($row, 'unsubscribe'),
-            ]
+            EmailTemplates::vars($product, $product->get_permalink(), $unsubscribe, $confirm),
+            ['product' => $product, 'confirm_url' => $confirm, 'unsubscribe_url' => $unsubscribe]
         );
     }
 
@@ -435,17 +447,14 @@ class Module extends \Stackless\Core\Module
     private function sendAvailable(array $row, \WC_Product $product): bool
     {
         $parent = $product->is_type('variation') ? wc_get_product($product->get_parent_id()) : $product;
+        $url = $parent ? $product->get_permalink() : home_url('/');
+        $unsubscribe = $this->linkUrl($row, 'unsubscribe');
         return $this->mail(
             (string) $row['email'],
-            /* translators: %s: product name */
-            sprintf(__('%s is back in stock', 'stackless-lite'), $product->get_name()),
-            __('It is back', 'stackless-lite'),
+            EmailTemplates::AVAILABLE,
             'email-available.php',
-            [
-                'product' => $product,
-                'product_url' => $parent ? $product->get_permalink() : home_url('/'),
-                'unsubscribe_url' => $this->linkUrl($row, 'unsubscribe'),
-            ]
+            EmailTemplates::vars($product, $url, $unsubscribe),
+            ['product' => $product, 'product_url' => $url, 'unsubscribe_url' => $unsubscribe]
         );
     }
 

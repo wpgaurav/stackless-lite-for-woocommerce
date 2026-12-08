@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.3
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,10 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.5.0 =
+* New: Email templates for the Back in stock emails. Edit the confirmation and the "back in stock" email under Stackless → Emails, with placeholders, a live preview on desktop and phone, the plain-text copy and a test sent to yourself. The Layout tab keeps your WooCommerce email styling by default, or switches to the Stackless layout or plain text.
+* Fixed: on a dark page PayPal's buttons sit on a white card, so PayPal's own text stays readable.
 
 = 2.4.0 =
 * New: German, Spanish, French and Italian translations, including the block editor strings.
