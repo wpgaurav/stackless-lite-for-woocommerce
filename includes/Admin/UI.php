@@ -247,7 +247,16 @@ final class UI
             $html .= '<p class="stackless-header__back"><a href="' . esc_url((string) $back[1]) . '">&larr; ' . esc_html((string) $back[0]) . '</a></p>';
         }
         $html .= '<div class="stackless-header">';
-        $html .= '<span class="stackless-header__logo">' . Icons::svg($icon, 24) . '</span>';
+        $logo = Icons::svg($icon, 24);
+        if ($icon === 'stackless') {
+            /**
+             * The logo beside the Dashboard, Settings, Emails and License titles (escaped markup).
+             *
+             * @param string $logo Inline SVG of the plugin's logo.
+             */
+            $logo = (string) apply_filters('stackless_admin_logo_html', $logo);
+        }
+        $html .= '<span class="stackless-header__logo">' . $logo . '</span>';
         $html .= '<div class="stackless-header__text"><div class="stackless-header__titlebar"><h1 class="stackless-header__title">' . esc_html((string) $args['title']) . '</h1>';
         if ($docs !== '') {
             $html .= self::docsLink($docs);
@@ -278,12 +287,16 @@ final class UI
         return $html . '</div><hr class="wp-header-end">';
     }
 
-    /** "Documentation" beside a title: a text link that opens the docs page in a new tab. */
+    /** "Documentation" beside a title: a text link that opens the docs page in a new tab ('' when the docs URL is empty). */
     public static function docsLink(string $key): string
     {
+        $url = Documentation::url($key);
+        if ($url === '') {
+            return '';
+        }
         return sprintf(
             '<a href="%s" class="stackless-header__docs" target="_blank" rel="noopener noreferrer">%s%s<span class="screen-reader-text"> %s</span></a>',
-            esc_url(Documentation::url($key)),
+            esc_url($url),
             esc_html__('Documentation', 'stackless-lite'),
             Icons::svg('external-link', 14),
             esc_html__('(opens in a new tab)', 'stackless-lite')
@@ -346,8 +359,17 @@ final class UI
         if (class_exists(Plugin::class) && Plugin::instance()->modules()->get('plugin_license')) {
             $links[SettingsPage::LICENSE] = ['license', __('License', 'stackless-lite'), admin_url('admin.php?page=' . SettingsPage::LICENSE)];
         }
+        /**
+         * The header's own links: page slug => [icon, label, URL]. Return fewer to hide some.
+         *
+         * @param array<string, array{0: string, 1: string, 2: string}> $links
+         */
+        $links = (array) apply_filters('stackless_admin_header_links', $links);
         $html = '<nav class="stackless-header__nav" aria-label="' . esc_attr__('Stackless', 'stackless-lite') . '">';
         foreach ($links as $page => $link) {
+            if (!is_array($link) || count($link) < 3) {
+                continue;
+            }
             $html .= sprintf(
                 '<a href="%s" class="stackless-header__link%s"%s>%s<span>%s</span></a>',
                 esc_url($link[2]),
@@ -361,13 +383,16 @@ final class UI
         /** Extra header links after Dashboard/Settings/License (echo `.stackless-header__link` anchors). */
         do_action('stackless_admin_header_nav', $current);
         $html .= (string) ob_get_clean();
-        $html .= sprintf(
-            '<a href="%s" class="stackless-header__link" target="_blank" rel="noopener noreferrer">%s<span>%s</span><span class="screen-reader-text"> %s</span></a>',
-            esc_url(Documentation::url()),
-            Icons::svg('book', 18),
-            esc_html__('Docs', 'stackless-lite'),
-            esc_html__('(opens in a new tab)', 'stackless-lite')
-        );
+        $docs = Documentation::url();
+        if ($docs !== '') {
+            $html .= sprintf(
+                '<a href="%s" class="stackless-header__link" target="_blank" rel="noopener noreferrer">%s<span>%s</span><span class="screen-reader-text"> %s</span></a>',
+                esc_url($docs),
+                Icons::svg('book', 18),
+                esc_html__('Docs', 'stackless-lite'),
+                esc_html__('(opens in a new tab)', 'stackless-lite')
+            );
+        }
         return $html . '</nav>';
     }
 

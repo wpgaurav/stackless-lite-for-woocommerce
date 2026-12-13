@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.3
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,9 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.6.0 =
+* New: the Dashboard's Stackless cards list White label, which puts an agency's name, icon and links in place of Stackless and tidies the WooCommerce admin on client sites. It's part of Stackless 2.6.0.
 
 = 2.5.0 =
 * New: Email templates for the Back in stock emails. Edit the confirmation and the "back in stock" email under Stackless → Emails, with placeholders, a live preview on desktop and phone, the plain-text copy and a test sent to yourself. The Layout tab keeps your WooCommerce email styling by default, or switches to the Stackless layout or plain text.

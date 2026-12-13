@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for WooCommerce 2.5.0\n"
+"Project-Id-Version: Stackless Lite for WooCommerce 2.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T04:03:04+00:00\n"
+"POT-Creation-Date: 2026-12-13T13:57:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-lite\n"
@@ -39,72 +39,72 @@ msgstr ""
 msgid "https://gauravtiwari.org"
 msgstr ""
 
-#: includes/Admin/Documentation.php:71
-#: includes/Admin/UI.php:287
-#: includes/Admin/UI.php:395
+#: includes/Admin/Documentation.php:79
+#: includes/Admin/UI.php:300
+#: includes/Admin/UI.php:420
 #: includes/Lite/Upgrade.php:174
 #: includes/Modules/ProductEnhancements/Fields.php:53
 msgid "Documentation"
 msgstr ""
 
-#: includes/Admin/Documentation.php:82
-#: includes/Admin/Documentation.php:194
+#: includes/Admin/Documentation.php:90
+#: includes/Admin/Documentation.php:202
 msgid "How this works"
 msgstr ""
 
-#: includes/Admin/Documentation.php:88
-#: includes/Admin/Documentation.php:200
+#: includes/Admin/Documentation.php:96
+#: includes/Admin/Documentation.php:208
 msgid "Step-by-step guide"
 msgstr ""
 
-#: includes/Admin/Documentation.php:168
+#: includes/Admin/Documentation.php:176
 #: includes/Modules/BuyLinks/Admin.php:58
 #: includes/Modules/BuyLinks/Module.php:25
 #: includes/Modules/BuyLinks/Module.php:48
 msgid "Buy links"
 msgstr ""
 
-#: includes/Admin/Documentation.php:168
+#: includes/Admin/Documentation.php:176
 msgid "A link that fills the cart with this product and opens checkout, with an optional coupon and a signature so it cannot be edited."
 msgstr ""
 
-#: includes/Admin/Documentation.php:169
+#: includes/Admin/Documentation.php:177
 #: includes/Modules/HidePriceUntilLogin/Module.php:39
 #: includes/Modules/HidePriceUntilLogin/Module.php:605
 msgid "Hide price until login"
 msgstr ""
 
-#: includes/Admin/Documentation.php:169
+#: includes/Admin/Documentation.php:177
 msgid "Hides this product's price and buying from guests, with a login link in place of the price."
 msgstr ""
 
-#: includes/Admin/Documentation.php:170
+#: includes/Admin/Documentation.php:178
 msgid "External products"
 msgstr ""
 
-#: includes/Admin/Documentation.php:170
+#: includes/Admin/Documentation.php:178
 msgid "How this product's outbound link opens and is counted. External products can never be added to the cart."
 msgstr ""
 
-#: includes/Admin/Documentation.php:171
+#: includes/Admin/Documentation.php:179
 #: includes/Modules/QuantityLimits/Module.php:526
 #: includes/Modules/QuantityLimits/Module.php:595
 msgid "Quantity limits"
 msgstr ""
 
-#: includes/Admin/Documentation.php:171
+#: includes/Admin/Documentation.php:179
 msgid "Minimum, maximum and step quantities for this product, enforced in the cart and at checkout."
 msgstr ""
 
-#: includes/Admin/Documentation.php:172
+#: includes/Admin/Documentation.php:180
 msgid "Product details"
 msgstr ""
 
-#: includes/Admin/Documentation.php:172
+#: includes/Admin/Documentation.php:180
 msgid "A specifications table on the product page. Empty boxes fill in from WooCommerce data and also feed product schema."
 msgstr ""
 
-#: includes/Admin/Documentation.php:173
+#: includes/Admin/Documentation.php:181
 #: includes/Admin/EmailTemplates.php:402
 #: includes/Modules/BuyLinks/Module.php:70
 #: includes/Modules/CustomCartText/Module.php:57
@@ -112,12 +112,12 @@ msgstr ""
 msgid "Button text"
 msgstr ""
 
-#: includes/Admin/Documentation.php:173
+#: includes/Admin/Documentation.php:181
 msgid "Renames the add to cart button for this product only."
 msgstr ""
 
-#: includes/Admin/Documentation.php:174
-#: includes/Admin/SettingsPage.php:259
+#: includes/Admin/Documentation.php:182
+#: includes/Admin/SettingsPage.php:263
 #: includes/Lite/ProCatalog.php:25
 #: includes/Modules/BraintreeGateway/Gateway.php:151
 #: includes/Modules/BuyLinks/Admin.php:83
@@ -132,11 +132,11 @@ msgstr ""
 msgid "Checkout"
 msgstr ""
 
-#: includes/Admin/Documentation.php:174
+#: includes/Admin/Documentation.php:182
 msgid "Which payment methods can pay for this product, and where buyers land after paying."
 msgstr ""
 
-#: includes/Admin/Documentation.php:175
+#: includes/Admin/Documentation.php:183
 #: includes/Modules/PayWhatYouLike/Cart.php:600
 #: includes/Modules/PayWhatYouLike/Module.php:34
 #: includes/Modules/PayWhatYouLike/Module.php:58
@@ -145,74 +145,74 @@ msgstr ""
 msgid "Pay what you like"
 msgstr ""
 
-#: includes/Admin/Documentation.php:175
+#: includes/Admin/Documentation.php:183
 msgid "Buyers choose what to pay, within the minimum and optional maximum you set."
 msgstr ""
 
-#: includes/Admin/Documentation.php:176
+#: includes/Admin/Documentation.php:184
 msgid "Stock urgency"
 msgstr ""
 
-#: includes/Admin/Documentation.php:176
+#: includes/Admin/Documentation.php:184
 msgid "Shows an \"Only 3 left\" style label when this product's stock runs low."
 msgstr ""
 
-#: includes/Admin/Documentation.php:177
+#: includes/Admin/Documentation.php:185
 #: includes/Modules/SoldCount/Module.php:25
 msgid "Sold count"
 msgstr ""
 
-#: includes/Admin/Documentation.php:177
+#: includes/Admin/Documentation.php:185
 msgid "Shows an \"X sold\" badge once sales pass the threshold, using WooCommerce's own sales counter."
 msgstr ""
 
-#: includes/Admin/Documentation.php:178
+#: includes/Admin/Documentation.php:186
 #: includes/Modules/ServiceProducts/Module.php:143
 #: includes/Modules/ServiceProducts/Module.php:154
 msgid "Service"
 msgstr ""
 
-#: includes/Admin/Documentation.php:178
+#: includes/Admin/Documentation.php:186
 msgid "No shipping, plus instructions and an optional booking link the customer gets after paying."
 msgstr ""
 
-#: includes/Admin/Documentation.php:179
+#: includes/Admin/Documentation.php:187
 #: includes/Modules/FreePriceText/Module.php:30
 #: includes/Modules/FreePriceText/Module.php:47
 #: includes/Modules/FreePriceText/Module.php:284
 msgid "Free price text"
 msgstr ""
 
-#: includes/Admin/Documentation.php:179
+#: includes/Admin/Documentation.php:187
 msgid "Text shown instead of the price when this product costs nothing."
 msgstr ""
 
-#: includes/Admin/Documentation.php:180
+#: includes/Admin/Documentation.php:188
 #: includes/Modules/PolarGateway/Copies.php:67
 #: includes/Modules/PolarGateway/Module.php:18
 #: includes/Modules/PolarGateway/Module.php:42
 msgid "Polar"
 msgstr ""
 
-#: includes/Admin/Documentation.php:180
+#: includes/Admin/Documentation.php:188
 msgid "Links this product to a Polar product, so Polar's hosted checkout can sell it with sales tax and VAT handled for you."
 msgstr ""
 
 #. translators: %s: section name, such as "Subscriptions"
-#: includes/Admin/Documentation.php:192
+#: includes/Admin/Documentation.php:200
 #, php-format
 msgid "Help: %s"
 msgstr ""
 
 #. translators: %s: section name, such as "Subscriptions"
-#: includes/Admin/Documentation.php:192
+#: includes/Admin/Documentation.php:200
 msgid "Help"
 msgstr ""
 
-#: includes/Admin/Documentation.php:262
-#: includes/Admin/SettingsPage.php:87
-#: includes/Admin/UI.php:289
-#: includes/Admin/UI.php:369
+#: includes/Admin/Documentation.php:277
+#: includes/Admin/SettingsPage.php:91
+#: includes/Admin/UI.php:302
+#: includes/Admin/UI.php:393
 #: includes/Core/WebhookSetup.php:51
 #: includes/Lite/Upgrade.php:54
 #: includes/Lite/Upgrade.php:70
@@ -282,7 +282,7 @@ msgstr ""
 
 #: includes/Admin/EmailTemplates.php:205
 #: includes/Admin/EmailTemplates.php:214
-#: includes/Admin/SettingsPage.php:111
+#: includes/Admin/SettingsPage.php:115
 #: includes/Modules/ServiceProducts/Module.php:60
 msgid "Emails"
 msgstr ""
@@ -325,20 +325,20 @@ msgid "Emails appear here when a module that sends them is on, such as Back-in-s
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:287
-#: includes/Admin/SettingsPage.php:479
+#: includes/Admin/SettingsPage.php:483
 msgid "Open Dashboard"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
 #: includes/Admin/EmailTemplates.php:446
 #: includes/Admin/EmailTemplates.php:564
-#: includes/Admin/SettingsPage.php:589
+#: includes/Admin/SettingsPage.php:597
 #: includes/Modules/BackInStock/Module.php:647
 msgid "Email"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
-#: includes/Admin/SettingsPage.php:589
+#: includes/Admin/SettingsPage.php:597
 msgid "Recipient"
 msgstr ""
 
@@ -347,7 +347,7 @@ msgid "Wording"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
-#: includes/Admin/SettingsPage.php:589
+#: includes/Admin/SettingsPage.php:597
 msgid "Actions"
 msgstr ""
 
@@ -364,9 +364,9 @@ msgid "Turned off in WooCommerce → Settings → Emails"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:315
-#: includes/Admin/SettingsPage.php:188
-#: includes/Admin/SettingsPage.php:323
-#: includes/Admin/SettingsPage.php:598
+#: includes/Admin/SettingsPage.php:192
+#: includes/Admin/SettingsPage.php:327
+#: includes/Admin/SettingsPage.php:606
 #: includes/Modules/BraintreeGateway/Gateway.php:162
 msgid "Off"
 msgstr ""
@@ -651,223 +651,223 @@ msgid "Sends what you see, saved or not, to %s."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:79
-#: includes/Admin/SettingsPage.php:456
-#: includes/Admin/SettingsPage.php:457
-#: includes/Admin/SettingsPage.php:459
+#: includes/Admin/SettingsPage.php:460
+#: includes/Admin/SettingsPage.php:461
+#: includes/Admin/SettingsPage.php:463
 msgid "Modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:87
+#: includes/Admin/SettingsPage.php:91
 msgid "Changelog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:97
-#: includes/Admin/SettingsPage.php:98
-#: includes/Admin/SettingsPage.php:316
-#: includes/Admin/UI.php:349
-#: includes/Modules/GatewayTools/Module.php:88
+#: includes/Admin/SettingsPage.php:101
+#: includes/Admin/SettingsPage.php:102
+#: includes/Admin/SettingsPage.php:320
+#: includes/Admin/UI.php:368
+#: includes/Modules/GatewayTools/Module.php:99
 msgid "Stackless"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:105
+#: includes/Admin/SettingsPage.php:109
 msgid "Stackless modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:105
-#: includes/Admin/UI.php:343
+#: includes/Admin/SettingsPage.php:109
+#: includes/Admin/UI.php:356
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:110
+#: includes/Admin/SettingsPage.php:114
 msgid "Stackless settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:110
-#: includes/Admin/SettingsPage.php:392
-#: includes/Admin/SettingsPage.php:426
-#: includes/Admin/UI.php:271
-#: includes/Admin/UI.php:344
+#: includes/Admin/SettingsPage.php:114
+#: includes/Admin/SettingsPage.php:396
+#: includes/Admin/SettingsPage.php:430
+#: includes/Admin/UI.php:280
+#: includes/Admin/UI.php:357
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:113
-#: includes/Admin/SettingsPage.php:148
+#: includes/Admin/SettingsPage.php:117
+#: includes/Admin/SettingsPage.php:152
 msgid "Stackless license"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:113
-#: includes/Admin/SettingsPage.php:515
-#: includes/Admin/UI.php:347
+#: includes/Admin/SettingsPage.php:117
+#: includes/Admin/SettingsPage.php:523
+#: includes/Admin/UI.php:360
 #: includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:187
-#: includes/Admin/SettingsPage.php:323
-#: includes/Admin/SettingsPage.php:598
+#: includes/Admin/SettingsPage.php:191
+#: includes/Admin/SettingsPage.php:327
+#: includes/Admin/SettingsPage.php:606
 msgid "On"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:189
+#: includes/Admin/SettingsPage.php:193
 msgid "Could not save. Reload and try again."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:191
+#: includes/Admin/SettingsPage.php:195
 #, php-format
 msgid "%s is on."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:197
 #, php-format
 msgid "%s is off."
 msgstr ""
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:195
-#: includes/Admin/SettingsPage.php:328
+#: includes/Admin/SettingsPage.php:199
+#: includes/Admin/SettingsPage.php:332
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:196
-#: includes/Admin/UI.php:422
+#: includes/Admin/SettingsPage.php:200
+#: includes/Admin/UI.php:447
 msgid "Copied"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:207
+#: includes/Admin/SettingsPage.php:211
 msgid "You are not allowed to change modules."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:212
+#: includes/Admin/SettingsPage.php:216
 msgid "Unknown module."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:257
+#: includes/Admin/SettingsPage.php:261
 #: includes/Lite/ProCatalog.php:24
 #: includes/Lite/ProCatalog.php:56
 #: includes/Modules/RazorpayGateway/Gateway.php:147
 msgid "Subscriptions"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:258
+#: includes/Admin/SettingsPage.php:262
 #: includes/Modules/PayPalGateway/Gateway.php:153
 msgid "Payments"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:260
+#: includes/Admin/SettingsPage.php:264
 #: includes/Lite/ProCatalog.php:26
 msgid "Sales & invoices"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:261
+#: includes/Admin/SettingsPage.php:265
 #: includes/Lite/ProCatalog.php:27
 msgid "Currency"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:262
+#: includes/Admin/SettingsPage.php:266
 #: includes/Lite/ProCatalog.php:28
 msgid "Access & licensing"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:263
+#: includes/Admin/SettingsPage.php:267
 #: includes/Lite/ProCatalog.php:29
 msgid "Catalog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:264
+#: includes/Admin/SettingsPage.php:268
 #: includes/Lite/ProCatalog.php:30
 msgid "Store tools"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:265
+#: includes/Admin/SettingsPage.php:269
 #: includes/Lite/ProCatalog.php:31
 #: includes/Modules/WooCommerceOptimizer/Module.php:59
 msgid "Admin"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:296
+#: includes/Admin/SettingsPage.php:300
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:316
+#: includes/Admin/SettingsPage.php:320
 msgid "You don't need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:320
-#: includes/Admin/SettingsPage.php:321
+#: includes/Admin/SettingsPage.php:324
+#: includes/Admin/SettingsPage.php:325
 msgid "Search modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:322
+#: includes/Admin/SettingsPage.php:326
 msgid "Filter modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:323
+#: includes/Admin/SettingsPage.php:327
 msgid "All"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:343
+#: includes/Admin/SettingsPage.php:347
 msgid "No modules match your search."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:369
+#: includes/Admin/SettingsPage.php:373
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:377
-#: includes/Admin/UI.php:368
+#: includes/Admin/SettingsPage.php:381
+#: includes/Admin/UI.php:392
 msgid "Docs"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:385
+#: includes/Admin/SettingsPage.php:389
 #: includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/PayPalGateway/Disputes.php:107
 msgid "Open"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:426
+#: includes/Admin/SettingsPage.php:430
 msgid "Configure the modules you have switched on."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:467
+#: includes/Admin/SettingsPage.php:471
 msgid "That module is switched off or has no settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:477
+#: includes/Admin/SettingsPage.php:481
 msgid "No module settings yet"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:478
+#: includes/Admin/SettingsPage.php:482
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:489
+#: includes/Admin/SettingsPage.php:493
 #, php-format
 msgid "How to set up %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:503
+#: includes/Admin/SettingsPage.php:511
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:515
+#: includes/Admin/SettingsPage.php:523
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:528
+#: includes/Admin/SettingsPage.php:536
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:589
+#: includes/Admin/SettingsPage.php:597
 msgid "Module"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:589
+#: includes/Admin/SettingsPage.php:597
 #: includes/Modules/BackInStock/AdminScreen.php:110
 #: includes/Modules/BackInStock/Module.php:648
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:51
@@ -875,16 +875,16 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:593
+#: includes/Admin/SettingsPage.php:601
 msgid "Customer"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:599
-#: includes/Modules/GatewayTools/Module.php:178
+#: includes/Admin/SettingsPage.php:607
+#: includes/Modules/GatewayTools/Module.php:189
 msgid "Manage"
 msgstr ""
 
-#: includes/Admin/UI.php:422
+#: includes/Admin/UI.php:447
 #: includes/Modules/BuyLinks/Admin.php:88
 msgid "Copy"
 msgstr ""
@@ -1717,22 +1717,42 @@ msgid "They ask you before anything reaches a customer"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:450
-msgid "Woo redesign"
+msgid "White label"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:453
-msgid "A clean, modern look for the WooCommerce admin in the same design as Stackless. Your storefront doesn't change."
+msgid "Your agency's name, icon and links on every admin screen, and a cleaner WooCommerce admin for the client sites you hand over."
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:455
-msgid "Orders, products, coupons, settings, status and analytics restyled"
+msgid "Your brand name, menu icon and links across the admin"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:456
-msgid "Pick the areas, the accent color and the table density"
+msgid "Named admins keep the module settings to themselves"
 msgstr ""
 
 #: includes/Lite/ProCatalog.php:457
+msgid "A cleaner WooCommerce admin: menu, promotions and email footer"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:462
+msgid "Woo redesign"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:465
+msgid "A clean, modern look for the WooCommerce admin in the same design as Stackless. Your storefront doesn't change."
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:467
+msgid "Orders, products, coupons, settings, status and analytics restyled"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:468
+msgid "Pick the areas, the accent color and the table density"
+msgstr ""
+
+#: includes/Lite/ProCatalog.php:469
 msgid "Nothing changes on your storefront"
 msgstr ""
 
@@ -6232,71 +6252,71 @@ msgstr ""
 msgid "Run a second Polar, Paddle, Dodo Payments or Creem account as a copy of the gateway, and label every Stackless gateway."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:91
+#: includes/Modules/GatewayTools/Module.php:102
 msgid "Added by Stackless for WooCommerce."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:92
+#: includes/Modules/GatewayTools/Module.php:103
 msgid "A copy with its own account and settings."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:93
+#: includes/Modules/GatewayTools/Module.php:104
 msgid "Badge label for the new copy (optional, for example “EU account”). It starts switched off; connect it from its settings."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:94
+#: includes/Modules/GatewayTools/Module.php:105
 msgid "Badge label for this copy. Leave it empty to show “Copy N”."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:95
+#: includes/Modules/GatewayTools/Module.php:106
 msgid "Remove this copy and its saved settings? This only works while it has no orders or subscriptions."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:96
+#: includes/Modules/GatewayTools/Module.php:107
 msgid "That did not work. Reload the page and try again."
 msgstr ""
 
 #. translators: 1: gateway name, 2: link to the original gateway
-#: includes/Modules/GatewayTools/Module.php:160
+#: includes/Modules/GatewayTools/Module.php:171
 #, php-format
 msgid "This is a copy of %1$s with its own account, keys, webhook URL and orders. %2$s"
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:162
+#: includes/Modules/GatewayTools/Module.php:173
 msgid "Open the original"
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:164
+#: includes/Modules/GatewayTools/Module.php:175
 msgid "Rename badge"
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:166
+#: includes/Modules/GatewayTools/Module.php:177
 msgid "Has orders, so it cannot be removed. Switch it off instead."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:167
+#: includes/Modules/GatewayTools/Module.php:178
 msgid "Remove copy"
 msgstr ""
 
 #. translators: %s: gateway name
-#: includes/Modules/GatewayTools/Module.php:173
+#: includes/Modules/GatewayTools/Module.php:184
 #, php-format
 msgid "Take payments with a second %s account: each copy has its own keys, webhook URL, badge and orders, and starts switched off."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:179
+#: includes/Modules/GatewayTools/Module.php:190
 msgid "Rename"
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:182
+#: includes/Modules/GatewayTools/Module.php:193
 msgid "Duplicate this gateway"
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:190
+#: includes/Modules/GatewayTools/Module.php:201
 msgid "You are not allowed to change payment gateways."
 msgstr ""
 
-#: includes/Modules/GatewayTools/Module.php:207
+#: includes/Modules/GatewayTools/Module.php:218
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:101
 msgid "Unknown action."
 msgstr ""

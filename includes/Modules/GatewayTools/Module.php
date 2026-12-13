@@ -76,6 +76,17 @@ final class Module extends BaseModule
         wp_add_inline_script('stackless-gateway_tools-admin', 'window.stacklessGatewayTools=' . wp_json_encode(self::config()) . ';', 'before');
     }
 
+    /**
+     * The marker every Stackless gateway carries in its admin name, "(Stackless)" unless a
+     * white-labeled site renamed the plugin (the gateway titles are translated strings).
+     */
+    public static function marker(): string
+    {
+        /** @param string $marker */
+        $marker = (string) apply_filters('stackless_gateway_marker', '(Stackless)');
+        return $marker !== '' ? $marker : '(Stackless)';
+    }
+
     /** @return array<string,mixed> */
     private static function config(): array
     {
@@ -84,7 +95,7 @@ final class Module extends BaseModule
             'action' => self::AJAX,
             'nonce' => wp_create_nonce(self::AJAX),
             'settingsUrl' => admin_url('admin.php?page=wc-settings&tab=checkout&section='),
-            'marker' => '(Stackless)',
+            'marker' => self::marker(),
             'label' => __('Stackless', 'stackless-lite'),
             'gateways' => (object) self::stacklessTitles(),
             'i18n' => [
@@ -112,7 +123,7 @@ final class Module extends BaseModule
         }
         foreach (WC()->payment_gateways()->payment_gateways() as $id => $gateway) {
             // Every gateway Stackless adds carries the marker in its admin name (Stripe's id has no prefix).
-            if (!$gateway instanceof \WC_Payment_Gateway || strpos((string) $gateway->get_method_title(), '(Stackless)') === false) {
+            if (!$gateway instanceof \WC_Payment_Gateway || strpos((string) $gateway->get_method_title(), self::marker()) === false) {
                 continue;
             }
             $title = trim(wp_strip_all_tags((string) $gateway->get_title()));

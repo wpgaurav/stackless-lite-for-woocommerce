@@ -54,6 +54,13 @@ final class Documentation
         'polar_gateway' => 'guides/sell-digital-products-without-sales-tax',
     ];
 
+    /** The changelog page, '' when a white-labeled site hides it. */
+    public static function changelogUrl(): string
+    {
+        /** @param string $url Changelog URL; return '' to hide every changelog link. */
+        return (string) apply_filters('stackless_changelog_url', self::CHANGELOG);
+    }
+
     public static function url(string $key = ''): string
     {
         $page = self::PAGES[$key] ?? '';
@@ -68,6 +75,7 @@ final class Documentation
      */
     public static function link(string $key, string $label = '', string $class = ''): string
     {
+        // The stackless_documentation_url filter may return '' to hide a link.
         return self::anchor(self::url($key), $label !== '' ? $label : __('Documentation', 'stackless-lite'), $class);
     }
 
@@ -87,7 +95,7 @@ final class Documentation
             $url = (string) apply_filters('stackless_documentation_url', self::DOCS . '/' . self::GUIDES[$key] . '/', $key . '_guide');
             $links[] = self::anchor($url, __('Step-by-step guide', 'stackless-lite'));
         }
-        return implode('<span class="stackless-docs-sep" aria-hidden="true">·</span>', $links);
+        return implode('<span class="stackless-docs-sep" aria-hidden="true">·</span>', array_filter($links));
     }
 
     /**
@@ -208,7 +216,10 @@ final class Documentation
         if ($summary !== '') {
             $html .= '<p class="stackless-help__text">' . esc_html($summary) . '</p>';
         }
-        $html .= '<ul class="stackless-help__links"><li>' . implode('</li><li>', $links) . '</li></ul>';
+        $links = array_filter($links);
+        if ($links) {
+            $html .= '<ul class="stackless-help__links"><li>' . implode('</li><li>', $links) . '</li></ul>';
+        }
         return $html . '</div></details>';
     }
 
@@ -252,8 +263,12 @@ final class Documentation
         }
     }
 
+    /** An escaped new-tab link, or '' when $url is empty (a white-labeled site without docs). */
     private static function anchor(string $url, string $label, string $class = ''): string
     {
+        if ($url === '') {
+            return '';
+        }
         return sprintf(
             '<a href="%s" class="stackless-docs-link%s" target="_blank" rel="noopener noreferrer">%s<span class="screen-reader-text"> %s</span></a>',
             esc_url($url),

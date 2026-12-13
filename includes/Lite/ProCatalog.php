@@ -446,6 +446,18 @@ final class ProCatalog
                 ],
                 'docs' => 'getting-started/ai-agents/',
             ],
+            'white-label' => [
+                'title' => __('White label', 'stackless-lite'),
+                'group' => 'admin',
+                'icon' => 'palette',
+                'summary' => __('Your agency\'s name, icon and links on every admin screen, and a cleaner WooCommerce admin for the client sites you hand over.', 'stackless-lite'),
+                'features' => [
+                    __('Your brand name, menu icon and links across the admin', 'stackless-lite'),
+                    __('Named admins keep the module settings to themselves', 'stackless-lite'),
+                    __('A cleaner WooCommerce admin: menu, promotions and email footer', 'stackless-lite'),
+                ],
+                'docs' => 'store-tools/white-label/',
+            ],
             'woo-redesign' => [
                 'title' => __('Woo redesign', 'stackless-lite'),
                 'group' => 'admin',
