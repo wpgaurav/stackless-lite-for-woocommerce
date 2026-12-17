@@ -32,6 +32,7 @@ final class Plugin
 
     public function boot(): void
     {
+        Staff::boot();
         Assets::register();
         OrderQuery::boot();
         LiveStore::boot();

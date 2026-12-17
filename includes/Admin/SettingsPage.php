@@ -112,7 +112,7 @@ final class SettingsPage
     public function menuBottom(): void
     {
         $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Stackless settings', 'stackless-lite'), __('Settings', 'stackless-lite'), self::CAP, self::SETTINGS, [$this, 'renderSettings']);
-        $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Emails', 'stackless-lite'), __('Emails', 'stackless-lite'), self::CAP, self::EMAILS, [$this, 'renderEmails']);
+        $this->hooks[] = (string) add_submenu_page(\Stackless\Core\Staff::parentPage(), __('Emails', 'stackless-lite'), __('Emails', 'stackless-lite'), \Stackless\Core\Staff::EMAILS, self::EMAILS, [$this, 'renderEmails']);
         if ($this->modules->get(self::LICENSE_MODULE)) {
             $this->hooks[] = (string) add_submenu_page(self::PARENT, __('Stackless license', 'stackless-lite'), __('License', 'stackless-lite'), self::CAP, self::LICENSE, [$this, 'renderLicense']);
         }

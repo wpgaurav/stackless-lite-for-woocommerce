@@ -395,9 +395,9 @@ class Checkout
             'total' => $money($order->get_total()),
             'recurring' => $recurring,
             'trial' => $trial,
-            'tax_note' => $this->gateway->taxBehavior() === 'inclusive'
+            'tax_note' => (float) $order->get_total() <= 0 ? '' : ($this->gateway->taxBehavior() === 'inclusive'
                 ? __('Prices include tax. Stripe works out the tax for your location.', 'stackless-lite')
-                : __('Stripe adds sales tax or VAT for your location before you pay.', 'stackless-lite'),
+                : __('Stripe adds sales tax or VAT for your location before you pay.', 'stackless-lite')),
             'seller_note' => __('Stripe is the merchant of record for this purchase and emails your receipt.', 'stackless-lite'),
         ];
     }

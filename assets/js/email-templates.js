@@ -14,6 +14,23 @@
   var preheader = editor.querySelector('[data-preview-preheader]');
   var template = editor.getAttribute('data-template') || '';
   var dirty = false;
+  var state = editor.querySelector('[data-save-state]');
+  var picker = editor.querySelector('[data-preview-template]');
+  function markDirty() {
+    if (dirty) { return; }
+    dirty = true;
+    if (state) {
+      state.textContent = i18n.unsaved;
+      state.classList.add('is-dirty');
+    }
+  }
+  if (picker) {
+    picker.addEventListener('change', function () {
+      template = picker.value;
+      editor.setAttribute('data-template', template);
+      refresh();
+    });
+  }
   var timer = 0;
   var request = 0;
   var lastField = null;
@@ -133,7 +150,7 @@
   if (fill) {
     fill.addEventListener('click', function () {
       form.querySelectorAll('[data-default]').forEach(function (field) { field.value = field.getAttribute('data-default'); });
-      dirty = true;
+      markDirty();
       refresh();
     });
   }
@@ -185,7 +202,7 @@
           img.alt = '';
           logoPreview.appendChild(img);
           if (clear) { clear.hidden = false; }
-          dirty = true;
+          markDirty();
           refresh();
         });
       }
@@ -200,7 +217,7 @@
       clear.hidden = true;
       logoPreview.textContent = i18n.storeLogo || '';
       logoPreview.classList.add('is-store');
-      dirty = true;
+      markDirty();
       refresh();
       if (pick) { pick.focus(); }
     });
@@ -230,8 +247,19 @@
     });
   }
 
-  form.addEventListener('input', function () { dirty = true; schedule(); });
-  form.addEventListener('change', function () { dirty = true; layoutState(); schedule(); });
+  form.addEventListener('input', function () { markDirty(); schedule(); });
+  form.addEventListener('change', function (event) {
+    markDirty();
+    layoutState();
+    if (event.target.name === 'layout[format]') {
+      editor.removeAttribute('data-view-picked');
+      show(event.target.value === 'plain' ? 'text' : 'html', false);
+      clearTimeout(timer);
+      refresh();
+    } else {
+      schedule();
+    }
+  });
   form.addEventListener('submit', function () { dirty = false; });
   window.addEventListener('beforeunload', function (event) {
     if (dirty) { event.preventDefault(); event.returnValue = i18n.unsaved || ''; }

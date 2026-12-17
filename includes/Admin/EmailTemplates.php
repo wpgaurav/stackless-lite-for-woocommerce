@@ -48,7 +48,7 @@ final class EmailTemplates
 
     public static function assets(): void
     {
-        if (UI::page() !== SettingsPage::EMAILS || !current_user_can(SettingsPage::CAP)) {
+        if (UI::page() !== SettingsPage::EMAILS || !current_user_can(\Stackless\Core\Staff::EMAILS)) {
             return;
         }
         [$tab, $id] = self::view();
@@ -108,7 +108,7 @@ final class EmailTemplates
 
     public static function handle(): void
     {
-        if (!current_user_can(SettingsPage::CAP)) {
+        if (!current_user_can(\Stackless\Core\Staff::EMAILS)) {
             wp_die(esc_html__('You do not have permission to edit email templates.', 'stackless-lite'), '', ['response' => 403]);
         }
         $do = isset($_POST['do']) ? sanitize_key(wp_unslash($_POST['do'])) : '';
@@ -140,7 +140,7 @@ final class EmailTemplates
      */
     private static function posted(): array
     {
-        if (!current_user_can(SettingsPage::CAP)) {
+        if (!current_user_can(\Stackless\Core\Staff::EMAILS)) {
             wp_send_json_error(['message' => __('You do not have permission to edit email templates.', 'stackless-lite')], 403);
         }
         check_ajax_referer(self::ACTION . '_ajax', 'nonce');
@@ -190,7 +190,7 @@ final class EmailTemplates
      */
     public static function screen(array $wcEmails, callable $table): void
     {
-        if (!current_user_can(SettingsPage::CAP)) {
+        if (!current_user_can(\Stackless\Core\Staff::EMAILS)) {
             wp_die(esc_html__('You do not have permission to edit email templates.', 'stackless-lite'), '', ['response' => 403]);
         }
         [$tab, $id] = self::view();
@@ -498,7 +498,6 @@ final class EmailTemplates
         $own = (int) $layout['logo_id'] > 0;
         $custom = $layout['accent'] !== '';
         $stackless = $layout['style'] === 'stackless';
-        $first = reset($all);
 
         echo '<div class="stackless-et-editor" data-template="' . esc_attr((string) key($all)) . '" data-layout-only>';
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="stackless-et-form" id="stackless-et-form">';
@@ -515,7 +514,7 @@ final class EmailTemplates
         }
         echo '</div></fieldset>';
 
-        echo '<fieldset class="stackless-et-group"><legend>' . esc_html__('Format', 'stackless-lite') . '</legend><div class="stackless-et-choices">';
+        echo '<fieldset class="stackless-et-group"><legend>' . esc_html__('Sending format', 'stackless-lite') . '</legend><div class="stackless-et-choices">';
         $formats = [
             'html'  => [__('Designed', 'stackless-lite'), __('HTML with a button and a details box, plus a plain-text copy for mail apps that block HTML.', 'stackless-lite')],
             'plain' => [__('Plain text', 'stackless-lite'), __('Text only, like a personal email.', 'stackless-lite')],
@@ -538,7 +537,7 @@ final class EmailTemplates
         ) . '</p>';
 
         echo '<fieldset class="stackless-et-group" data-html-only data-stackless-only' . ($stackless ? '' : ' hidden') . '><legend>' . esc_html__('Logo', 'stackless-lite') . '</legend>';
-        echo '<div class="stackless-et-field"><input type="hidden" name="layout[show_logo]" value="no"><label class="stackless-et-check"><input type="checkbox" name="layout[show_logo]" value="yes"' . checked($layout['show_logo'], 'yes', false) . '> ' . esc_html__('Show a logo above the email', 'stackless-lite') . '</label>';
+        echo '<div class="stackless-et-field"><input type="hidden" name="layout[show_logo]" value="no"><label class="stackless-et-check"><input type="checkbox" name="layout[show_logo]" value="yes"' . checked($layout['show_logo'], 'yes', false) . '> ' . esc_html__('Show the logo or store name above the email', 'stackless-lite') . '</label>';
         echo '<div class="stackless-et-logo"><input type="hidden" name="layout[logo_id]" value="' . esc_attr($layout['logo_id']) . '" data-logo-id><span class="stackless-et-logo__preview' . ($logo === '' ? ' is-store' : '') . '" data-logo-preview>' . ($logo !== '' ? '<img src="' . esc_url($logo) . '" alt="">' : esc_html(Templates::storeName())) . '</span>';
         echo '<button type="button" class="button" data-pick-logo>' . esc_html__('Choose logo', 'stackless-lite') . '</button>';
         echo '<button type="button" class="button-link" data-clear-logo' . ($own ? '' : ' hidden') . '>' . esc_html__('Use WooCommerce\'s header image', 'stackless-lite') . '</button></div>';
@@ -551,17 +550,26 @@ final class EmailTemplates
 
         echo '<div class="stackless-et-actions"><button type="submit" class="button button-primary">' . Icons::svg('device-floppy', 16) . '<span>' . esc_html__('Save layout', 'stackless-lite') . '</span></button></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- local SVG.
         echo '</form>';
-        /* translators: %s: email name, such as Gift card. */
-        self::previewPanel(esc_html(sprintf(__('Shown with the %s email and sample values.', 'stackless-lite'), (string) ($first['title'] ?? ''))));
+        self::previewPanel(esc_html__('The preview uses sample values.', 'stackless-lite'), $all);
         echo '</div>';
     }
 
     /** @param string $note Already escaped. */
-    private static function previewPanel(string $note): void
+    /** @param array<string, array<string, mixed>> $templates */
+    private static function previewPanel(string $note, array $templates = []): void
     {
         $email = (string) wp_get_current_user()->user_email;
         echo '<aside class="stackless-et-preview" aria-label="' . esc_attr__('Preview', 'stackless-lite') . '">';
-        echo '<div class="stackless-et-preview__bar"><div class="stackless-et-seg" role="group" aria-label="' . esc_attr__('Preview format', 'stackless-lite') . '"><button type="button" class="is-active" data-view="html" aria-pressed="true">' . esc_html__('Email', 'stackless-lite') . '</button><button type="button" data-view="text" aria-pressed="false">' . esc_html__('Plain text', 'stackless-lite') . '</button></div>';
+        echo '<div class="stackless-et-preview__tools">';
+        if ($templates) {
+            echo '<label>' . esc_html__('Preview email', 'stackless-lite') . ' <select data-preview-template>';
+            foreach ($templates as $id => $template) {
+                echo '<option value="' . esc_attr($id) . '">' . esc_html((string) $template['title']) . '</option>';
+            }
+            echo '</select></label>';
+        }
+        echo '<span data-save-state role="status">' . esc_html__('Saved', 'stackless-lite') . '</span></div>';
+        echo '<div class="stackless-et-preview__bar"><div class="stackless-et-seg" role="group" aria-label="' . esc_attr__('Preview format', 'stackless-lite') . '"><button type="button" class="is-active" data-view="html" aria-pressed="true">' . esc_html__('HTML', 'stackless-lite') . '</button><button type="button" data-view="text" aria-pressed="false">' . esc_html__('Plain text', 'stackless-lite') . '</button></div>';
         echo '<div class="stackless-et-seg" role="group" aria-label="' . esc_attr__('Preview width', 'stackless-lite') . '"><button type="button" class="is-active" data-width="desktop" aria-pressed="true">' . esc_html__('Desktop', 'stackless-lite') . '</button><button type="button" data-width="phone" aria-pressed="false">' . esc_html__('Phone', 'stackless-lite') . '</button></div></div>';
         echo '<div class="stackless-et-preview__inbox"><span class="stackless-et-preview__label">' . esc_html__('Subject', 'stackless-lite') . '</span><strong data-preview-subject></strong><span class="stackless-et-preview__pre" data-preview-preheader></span></div>';
         echo '<div class="stackless-et-preview__frame" data-preview-frame><iframe title="' . esc_attr__('Email preview', 'stackless-lite') . '" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" data-preview-html></iframe><pre data-preview-text hidden></pre><div class="stackless-et-preview__status" data-preview-status role="status" aria-live="polite"></div></div>';

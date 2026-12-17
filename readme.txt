@@ -5,8 +5,8 @@ Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.9
-WC tested up to: 11.3
-Stable tag: 2.6.1
+WC tested up to: 11.4
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,25 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.7.0 =
+* Improve email previews, show unsaved changes and handle missing placeholders.
+* Allow business buyers to enter billing details on digital orders and improve checkout display.
+* Support WooCommerce 11.4.
+
+= 2.7.0-beta.1 =
+* Test WooCommerce 11.4 support, including checkout fields and shared email previews.
+
+= 2.7.0-alpha.3 =
+* Switch between HTML and plain text previews, choose the sample email and see unsaved edits.
+* Hide the store name along with the logo when branding is off and handle missing email placeholders.
+
+= 2.7.0-alpha.2 =
+* Optionally ask only business buyers for a billing address on digital orders.
+* Hide the Stripe Managed Payments tax note on free orders.
+
+= 2.7.0-alpha.1 =
+* Separate email editing access from general WooCommerce administration.
 
 = 2.6.1 =
 * Fixed: simultaneous Dashboard changes preserve both choices. A module that fails setup stays off and shows how to retry.

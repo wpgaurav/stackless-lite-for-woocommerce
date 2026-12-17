@@ -120,3 +120,30 @@
     }
     placeTrust();
 }());
+
+/* Woo's classic checkout can replace the form, so read the current toggle on each refresh. */
+(function () {
+    'use strict';
+    function businessFields() {
+        var toggle = document.getElementById('stackless_business');
+        if (!toggle) { return; }
+        document.querySelectorAll('.stackless-business-address').forEach(function (row) {
+            row.hidden = !toggle.checked;
+            row.classList.toggle('validate-required', toggle.checked);
+            var input = row.querySelector('input');
+            if (input) {
+                input.disabled = !toggle.checked;
+                input.required = toggle.checked;
+                input.setAttribute('aria-required', String(toggle.checked));
+            }
+            var optional = row.querySelector('.optional');
+            if (optional) { optional.hidden = true; }
+        });
+    }
+    businessFields();
+    document.addEventListener('change', function (event) {
+        if (event.target.id === 'stackless_business') { businessFields(); }
+    });
+    window.addEventListener('pageshow', businessFields);
+    if (window.jQuery) { window.jQuery(document.body).on('updated_checkout', businessFields); }
+}());

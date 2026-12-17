@@ -27,3 +27,5 @@
 @media (max-width:600px){.stackless-order-consents dl>div{grid-template-columns:1fr;gap:2px}.stackless-order-consents dd{text-align:left}}
 .stackless-ce-free-digital .stackless-currency-selector--checkout,.stackless-ce-free-digital .stackless-currency-selector--checkout-block{display:none!important}
 .stackless-ce-hide-country .wp-block-woocommerce-checkout .wc-block-components-address-form__country{display:none!important}
+
+.stackless-business-address[hidden], .stackless-business-address .optional[hidden] { display: none !important; }

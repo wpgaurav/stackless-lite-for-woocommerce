@@ -515,10 +515,23 @@ final class Templates
         /* translators: How a label and its value read in a plain-text email, such as "Your code: GIFT-ABCD". 1: label, 2: value. */
         $layout['pair'] = __('%1$s: %2$s', 'stackless-lite');
         $vars = array_map('strval', array_filter($vars, 'is_scalar')) + self::globals();
-        foreach (self::LEGACY_PLACEHOLDERS as $key) {
+        $fields = self::fields($id, $saved);
+        // Absent values must follow the same fallback path as empty ones, including retired tokens.
+        $used = Renderer::used(implode("\n", $fields) . "\n" . $layout['footer']);
+        foreach (array_merge(self::LEGACY_PLACEHOLDERS, array_keys($def['placeholders']), $used) as $key) {
             $vars[$key] = $vars[$key] ?? '';
         }
-        $rendered = Renderer::render($def, self::fields($id, $saved), $layout, $vars);
+        // Even a customized preview must not promise a missing code or unusable link.
+        if (isset($def['required_value'])) {
+            $key = $def['required_value'];
+            $value = trim($vars[$key] ?? '');
+            if ($value === '' || (($def['link'] ?? '') === '{' . $key . '}' && Renderer::url($value) === '')) {
+                $fields = $def['unavailable'];
+                $def['link'] = '';
+                $def['summary'] = [];
+            }
+        }
+        $rendered = Renderer::render($def, $fields, $layout, $vars);
         if ($rendered['style'] === 'store') {
             $rendered['html'] = self::wrapStore($rendered['heading'], $rendered['html'], $email);
             $rendered['text'] .= self::wooFooterText();

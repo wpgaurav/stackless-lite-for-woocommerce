@@ -87,6 +87,9 @@ final class Module extends \Stackless\Core\Module
 
     public function boot(): void
     {
+        add_filter('stackless_storefront_price_hidden', function ($hidden, $product) {
+            return $hidden || $this->hides($product);
+        }, 10, 2);
         // Prices.
         add_filter('woocommerce_get_price_html', [$this, 'filterPriceHtml'], 9999, 2);
         add_filter('woocommerce_available_variation', [$this, 'filterVariationData'], 9999, 3);

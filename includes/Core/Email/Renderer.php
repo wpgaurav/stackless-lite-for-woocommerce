@@ -601,7 +601,7 @@ final class Renderer
         $brand = '';
         if (($layout['show_logo'] ?? 'yes') === 'yes' && $logo !== '') {
             $brand = '<img src="' . self::esc($logo) . '" alt="' . self::esc($store) . '" style="display:block;max-height:48px;max-width:200px;width:auto;height:auto;border:0;">';
-        } elseif ($store !== '') {
+        } elseif (($layout['show_logo'] ?? 'yes') === 'yes' && $store !== '') {
             $brand = '<span style="font-size:18px;font-weight:600;color:#18181b;">' . self::esc($store) . '</span>';
         }
 

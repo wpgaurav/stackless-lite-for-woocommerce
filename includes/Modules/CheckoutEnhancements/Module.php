@@ -59,6 +59,7 @@ final class Module extends \Stackless\Core\Module
             (new Admin())->register();
         }
 
+        BusinessAddress::register();
         add_action('woocommerce_init', [$this, 'registerBlockFields']);
         if (did_action('woocommerce_blocks_loaded')) {
             $this->registerStoreApi();
@@ -490,6 +491,10 @@ final class Module extends \Stackless\Core\Module
         }
         $facts = $facts ?? $this->valueFacts();
         $hide = Settings::virtualHide() && CartFacts::virtualOnly($facts) ? Settings::virtualHide() : [];
+        if (Settings::flag('business_address') && CartFacts::virtualOnly($facts)
+            && ($this->checkoutContext() === 'classic' || BusinessAddress::supportsBlocks())) {
+            $hide = array_merge($hide, BusinessAddress::FIELDS, ['address_2']);
+        }
         if (Settings::leanEnabled()) {
             $hide = array_merge($hide, $this->lean($facts)['fields']);
         }
@@ -512,7 +517,7 @@ final class Module extends \Stackless\Core\Module
 
     public function resetLocale(): void
     {
-        if ((Settings::virtualHide() || Settings::renamedFields() || Settings::leanEnabled()) && WC()->countries instanceof \WC_Countries) {
+        if ((Settings::flag('business_address') || Settings::virtualHide() || Settings::renamedFields() || Settings::leanEnabled()) && WC()->countries instanceof \WC_Countries) {
             WC()->countries->locale = [];
         }
     }
@@ -523,6 +528,10 @@ final class Module extends \Stackless\Core\Module
             return $fields;
         }
         $hide = $this->hiddenFields();
+        if (Settings::flag('business_address') && $this->checkoutContext() === 'classic' && $this->cartReady()
+            && CartFacts::virtualOnly($this->valueFacts()) && isset($fields['billing'])) {
+            $fields['billing'] = BusinessAddress::classic($fields['billing']);
+        }
         foreach ($hide as $key) {
             if ($key === 'country') {
                 continue;

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Stackless Lite for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
-"POT-Creation-Date: 2026-12-17T12:35:25+00:00\n"
+"POT-Creation-Date: 2026-12-17T15:06:59+00:00\n"
 "PO-Revision-Date: 2026-12-17 18:05+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: French (France)\n"
@@ -65,7 +65,7 @@ msgstr "Un lien qui remplit le panier avec ce produit et ouvre la page de paieme
 
 #: includes/Admin/Documentation.php:177
 #: includes/Modules/HidePriceUntilLogin/Module.php:39
-#: includes/Modules/HidePriceUntilLogin/Module.php:605
+#: includes/Modules/HidePriceUntilLogin/Module.php:608
 msgid "Hide price until login"
 msgstr "Masquer le prix jusqu’à la connexion"
 
@@ -315,7 +315,7 @@ msgid "Open Dashboard"
 msgstr "Ouvrir le tableau de bord"
 
 #: includes/Admin/EmailTemplates.php:299 includes/Admin/EmailTemplates.php:446
-#: includes/Admin/EmailTemplates.php:564 includes/Admin/SettingsPage.php:595
+#: includes/Admin/SettingsPage.php:595
 #: includes/Modules/BackInStock/Module.php:647
 msgid "Email"
 msgstr "E-mail"
@@ -369,7 +369,7 @@ msgstr "Gérés dans WooCommerce"
 msgid "These emails keep their subject, heading and text in WooCommerce → Settings → Emails."
 msgstr "L’objet, le titre et le texte de ces e-mails restent définis dans WooCommerce → Réglages → E-mails."
 
-#: includes/Admin/EmailTemplates.php:398 includes/Admin/EmailTemplates.php:566
+#: includes/Admin/EmailTemplates.php:398 includes/Admin/EmailTemplates.php:574
 msgid "Subject"
 msgstr "Objet"
 
@@ -386,7 +386,7 @@ msgid "Most inboxes show this after the subject. Leave empty for none."
 msgstr "La plupart des boîtes de réception l’affichent après l’objet. Laissez vide pour n’en afficher aucun."
 
 #: includes/Admin/EmailTemplates.php:400
-#: includes/Modules/CheckoutEnhancements/Admin.php:62
+#: includes/Modules/CheckoutEnhancements/Admin.php:63
 #: includes/Modules/PayWhatYouLike/Module.php:59
 #: includes/Modules/ServiceProducts/Module.php:50
 msgid "Heading"
@@ -424,7 +424,7 @@ msgstr "Votre thème remplace cet e-mail par %s : ce fichier définit donc toujo
 msgid "This email is turned off, so nothing is sent. Turn it on in %s."
 msgstr "Cet e-mail est désactivé, donc rien n’est envoyé. Activez-le dans %s."
 
-#: includes/Admin/EmailTemplates.php:427 includes/Admin/EmailTemplates.php:537
+#: includes/Admin/EmailTemplates.php:427 includes/Admin/EmailTemplates.php:536
 msgid "WooCommerce → Settings → Emails"
 msgstr "WooCommerce → Réglages → E-mails"
 
@@ -484,144 +484,152 @@ msgstr "Valeurs d’exemple. Le style, la couleur du bouton et le format provien
 msgid "layout"
 msgstr "mise en page"
 
-#: includes/Admin/EmailTemplates.php:508
+#: includes/Admin/EmailTemplates.php:507
 msgid "Style"
 msgstr "Style"
 
-#: includes/Admin/EmailTemplates.php:510
+#: includes/Admin/EmailTemplates.php:509
 msgid "Your WooCommerce emails"
 msgstr "Vos e-mails WooCommerce"
 
-#: includes/Admin/EmailTemplates.php:510
+#: includes/Admin/EmailTemplates.php:509
 msgid "WooCommerce's header image, colors and footer, so these match your order emails."
 msgstr "L’image d’en-tête, les couleurs et le pied de page de WooCommerce, pour qu’ils correspondent à vos e-mails de commande."
 
-#: includes/Admin/EmailTemplates.php:511
+#: includes/Admin/EmailTemplates.php:510
 msgid "Stackless layout"
 msgstr "Mise en page Stackless"
 
-#: includes/Admin/EmailTemplates.php:511
+#: includes/Admin/EmailTemplates.php:510
 msgid "A clean card with your logo, the button color and your own small print."
 msgstr "Une carte épurée avec votre logo, la couleur du bouton et vos propres mentions en bas de page."
 
-#: includes/Admin/EmailTemplates.php:518
-#: includes/Modules/ProductEnhancements/Fields.php:46
-#: includes/Modules/ProductEnhancements/Fields.php:56
-msgid "Format"
-msgstr "Format"
+#: includes/Admin/EmailTemplates.php:517
+msgid "Sending format"
+msgstr "Format d’envoi"
 
-#: includes/Admin/EmailTemplates.php:520
+#: includes/Admin/EmailTemplates.php:519
 msgid "Designed"
 msgstr "Mis en forme"
 
-#: includes/Admin/EmailTemplates.php:520
+#: includes/Admin/EmailTemplates.php:519
 msgid "HTML with a button and a details box, plus a plain-text copy for mail apps that block HTML."
 msgstr "HTML avec un bouton et un encadré de détails, plus une copie en texte brut pour les messageries qui bloquent le HTML."
 
-#: includes/Admin/EmailTemplates.php:521 includes/Admin/EmailTemplates.php:564
+#: includes/Admin/EmailTemplates.php:520 includes/Admin/EmailTemplates.php:572
 msgid "Plain text"
 msgstr "Texte brut"
 
-#: includes/Admin/EmailTemplates.php:521
+#: includes/Admin/EmailTemplates.php:520
 msgid "Text only, like a personal email."
 msgstr "Texte uniquement, comme un e-mail personnel."
 
-#: includes/Admin/EmailTemplates.php:528
+#: includes/Admin/EmailTemplates.php:527
 msgid "Button"
 msgstr "Bouton"
 
-#: includes/Admin/EmailTemplates.php:529
+#: includes/Admin/EmailTemplates.php:528
 msgid "Use one button color for every email"
 msgstr "Utiliser une seule couleur de bouton pour tous les e-mails"
 
-#: includes/Admin/EmailTemplates.php:530
+#: includes/Admin/EmailTemplates.php:529
 msgid "Button color"
 msgstr "Couleur du bouton"
 
-#: includes/Admin/EmailTemplates.php:531
+#: includes/Admin/EmailTemplates.php:530
 msgid "Without one, each email keeps its usual button color. Button text turns dark or light to stay readable."
 msgstr "Sans cela, chaque e-mail garde sa couleur de bouton habituelle. Le texte du bouton passe en sombre ou en clair pour rester lisible."
 
 #. translators: %s: link to WooCommerce's email settings
-#: includes/Admin/EmailTemplates.php:536
+#: includes/Admin/EmailTemplates.php:535
 #, php-format
 msgid "Uses your WooCommerce email header image and footer. Change them in %s."
 msgstr "Utilise l’image d’en-tête et le pied de page de vos e-mails WooCommerce. Modifiez-les dans %s."
 
-#: includes/Admin/EmailTemplates.php:540
+#: includes/Admin/EmailTemplates.php:539
 msgid "Logo"
 msgstr "Logo"
 
-#: includes/Admin/EmailTemplates.php:541
-msgid "Show a logo above the email"
-msgstr "Afficher un logo au-dessus de l’e-mail"
+#: includes/Admin/EmailTemplates.php:540
+msgid "Show the logo or store name above the email"
+msgstr "Afficher le logo ou le nom de la boutique au-dessus de l’e-mail"
 
-#: includes/Admin/EmailTemplates.php:543
+#: includes/Admin/EmailTemplates.php:542
 msgid "Choose logo"
 msgstr "Choisir le logo"
 
-#: includes/Admin/EmailTemplates.php:544
+#: includes/Admin/EmailTemplates.php:543
 msgid "Use WooCommerce's header image"
 msgstr "Utiliser l’image d’en-tête de WooCommerce"
 
-#: includes/Admin/EmailTemplates.php:545
+#: includes/Admin/EmailTemplates.php:544
 msgid "Without a logo chosen here, WooCommerce's email header image is used. Without either, the store name is shown."
 msgstr "Si aucun logo n’est choisi ici, l’image d’en-tête des e-mails WooCommerce est utilisée. Sans l’un ni l’autre, le nom de la boutique est affiché."
 
-#: includes/Admin/EmailTemplates.php:548
+#: includes/Admin/EmailTemplates.php:547
 msgid "Footer"
 msgstr "Pied de page"
 
-#: includes/Admin/EmailTemplates.php:549
+#: includes/Admin/EmailTemplates.php:548
 msgid "Small print under every email"
 msgstr "Mentions en bas de chaque e-mail"
 
-#: includes/Admin/EmailTemplates.php:549
+#: includes/Admin/EmailTemplates.php:548
 msgid "Such as your business address or a support email. {store_name} and {shop_url} work here. Leave empty for none."
 msgstr "Par exemple votre adresse professionnelle ou un e-mail d’assistance. {store_name} et {shop_url} fonctionnent ici. Laissez vide pour n’en afficher aucune."
 
-#: includes/Admin/EmailTemplates.php:552
+#: includes/Admin/EmailTemplates.php:551
 msgid "Save layout"
 msgstr "Enregistrer la mise en page"
 
-#. translators: %s: email name, such as Gift card.
-#: includes/Admin/EmailTemplates.php:555
-#, php-format
-msgid "Shown with the %s email and sample values."
-msgstr "Affiché avec l’e-mail %s et des valeurs d’exemple."
+#: includes/Admin/EmailTemplates.php:553
+msgid "The preview uses sample values."
+msgstr "L’aperçu utilise des données d’exemple."
 
-#: includes/Admin/EmailTemplates.php:563
+#: includes/Admin/EmailTemplates.php:562
 msgid "Preview"
 msgstr "Aperçu"
 
-#: includes/Admin/EmailTemplates.php:564
+#: includes/Admin/EmailTemplates.php:565
+msgid "Preview email"
+msgstr "Aperçu de l’e-mail"
+
+#: includes/Admin/EmailTemplates.php:571
+msgid "Saved"
+msgstr "Conservés"
+
+#: includes/Admin/EmailTemplates.php:572
 msgid "Preview format"
 msgstr "Format de l’aperçu"
 
-#: includes/Admin/EmailTemplates.php:565
+#: includes/Admin/EmailTemplates.php:572
+msgid "HTML"
+msgstr "HTML"
+
+#: includes/Admin/EmailTemplates.php:573
 msgid "Preview width"
 msgstr "Largeur de l’aperçu"
 
-#: includes/Admin/EmailTemplates.php:565
+#: includes/Admin/EmailTemplates.php:573
 msgid "Desktop"
 msgstr "Ordinateur"
 
-#: includes/Admin/EmailTemplates.php:565
+#: includes/Admin/EmailTemplates.php:573
 #: includes/Modules/CheckoutEnhancements/Settings.php:90
 #: includes/Modules/CheckoutEnhancements/Settings.php:104
 msgid "Phone"
 msgstr "Téléphone"
 
-#: includes/Admin/EmailTemplates.php:567
+#: includes/Admin/EmailTemplates.php:575
 msgid "Email preview"
 msgstr "Aperçu de l’e-mail"
 
-#: includes/Admin/EmailTemplates.php:569
+#: includes/Admin/EmailTemplates.php:577
 msgid "Send a test to me"
 msgstr "M’envoyer un test"
 
 #. translators: %s: email address.
-#: includes/Admin/EmailTemplates.php:571
+#: includes/Admin/EmailTemplates.php:579
 #, php-format
 msgid "Sends what you see, saved or not, to %s."
 msgstr "Envoie ce que vous voyez, enregistré ou non, à %s."
@@ -988,6 +996,42 @@ msgstr "Stackless for WooCommerce nécessite WooCommerce %1$s ou une version plu
 #: includes/Core/Requirements.php:22
 msgid "Stackless for WooCommerce needs WooCommerce installed and active."
 msgstr "Stackless for WooCommerce nécessite que WooCommerce soit installé et activé."
+
+#: includes/Core/Staff.php:47 includes/Core/Staff.php:53
+msgid "Edit email designs"
+msgstr "Modifier les modèles d’e-mail"
+
+#: includes/Core/Staff.php:50
+msgid "View store health"
+msgstr "Voir l’état de la boutique"
+
+#: includes/Core/Staff.php:51
+msgid "Manage invoices"
+msgstr "Gérer les factures"
+
+#: includes/Core/Staff.php:52
+msgid "Manage quotes"
+msgstr "Gérer les devis"
+
+#: includes/Core/Staff.php:54
+msgid "Manage customer licenses"
+msgstr "Gérer les licences des clients"
+
+#: includes/Core/Staff.php:55
+msgid "Manage gift card balances"
+msgstr "Gérer les soldes des cartes cadeaux"
+
+#: includes/Core/Staff.php:56
+msgid "Manage affiliate commissions and payouts"
+msgstr "Gérer les commissions et versements des affiliés"
+
+#: includes/Core/Staff.php:78
+msgid "Stackless store access"
+msgstr "Accès à la boutique Stackless"
+
+#: includes/Core/Staff.php:80
+msgid "Granted tasks appear under Dashboard. Store settings and payment credentials stay restricted."
+msgstr "Les tâches attribuées figurent dans le tableau de bord. Les réglages de la boutique et les identifiants de paiement restent protégés."
 
 #: includes/Core/WebhookSetup.php:60
 msgid "This site is not reachable over public HTTPS, so the webhook was not created automatically. Add it by hand once the site is live."
@@ -2685,7 +2729,7 @@ msgstr "Effacer les filtres"
 
 #: includes/Modules/BackInStock/AdminScreen.php:121
 #: includes/Modules/BackInStock/Module.php:646
-#: includes/Modules/CheckoutEnhancements/Admin.php:159
+#: includes/Modules/CheckoutEnhancements/Admin.php:160
 #: includes/Modules/Wishlist/Module.php:797
 msgid "Product"
 msgstr "Produit"
@@ -4063,199 +4107,236 @@ msgstr "Champs à masquer"
 msgid "Keep State if your tax rates depend on it."
 msgstr "Conservez Région si vos taux de taxe en dépendent."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:47
+#: includes/Modules/CheckoutEnhancements/Admin.php:45
+msgid "Business address"
+msgstr "Adresse de l’entreprise"
+
+#: includes/Modules/CheckoutEnhancements/Admin.php:45
+msgid "Ask only business buyers for a street address, city and postcode on digital orders"
+msgstr "Demander la rue, la ville et le code postal uniquement aux professionnels pour les commandes numériques"
+
+#: includes/Modules/CheckoutEnhancements/Admin.php:45
+msgid "Use only when personal orders do not need these fields for tax or payment. Older Checkout blocks keep the existing address fields."
+msgstr "À utiliser seulement si ces champs sont facultatifs pour les taxes et le paiement des particuliers. Les anciens blocs de commande conservent les champs d’adresse existants."
+
+#: includes/Modules/CheckoutEnhancements/Admin.php:48
 msgid "Checkout wording"
 msgstr "Textes de la page de paiement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:47
+#: includes/Modules/CheckoutEnhancements/Admin.php:48
 msgid "Leave a box empty to keep WooCommerce's text. Field names also change in the matching required-field messages. A custom Place order label replaces payment-method specific button text too."
 msgstr "Laissez une case vide pour conserver le texte de WooCommerce. Les noms de champs changent aussi dans les messages de champ obligatoire correspondants. Un libellé Passer la commande personnalisé remplace aussi les textes de bouton propres à chaque moyen de paiement."
 
 #. translators: %s: checkout field name
-#: includes/Modules/CheckoutEnhancements/Admin.php:51
+#: includes/Modules/CheckoutEnhancements/Admin.php:52
 #, php-format
 msgid "%s field"
 msgstr "Champ %s"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:56
+#: includes/Modules/CheckoutEnhancements/Admin.php:57
 msgid "Place order button"
 msgstr "Bouton Passer la commande"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:56
+#: includes/Modules/CheckoutEnhancements/Admin.php:57
 msgid "Place order"
 msgstr "Passer la commande"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:60
+#: includes/Modules/CheckoutEnhancements/Admin.php:61
 msgid "Trust block under payment"
 msgstr "Bloc de confiance sous le paiement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:60
+#: includes/Modules/CheckoutEnhancements/Admin.php:61
 msgid "A short reassurance under the payment methods: what protects the payment, an optional payment methods image, and a link to your refund policy."
 msgstr "Une courte garantie sous les moyens de paiement : ce qui protège le paiement, une image facultative des moyens de paiement et un lien vers votre politique de remboursement."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:61
+#: includes/Modules/CheckoutEnhancements/Admin.php:62
 msgid "Show trust block"
 msgstr "Afficher le bloc de confiance"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:61
+#: includes/Modules/CheckoutEnhancements/Admin.php:62
 msgid "Show the trust block at checkout"
 msgstr "Afficher le bloc de confiance sur la page de paiement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:62
+#: includes/Modules/CheckoutEnhancements/Admin.php:63
 #: includes/Modules/CheckoutEnhancements/Settings.php:283
 #: templates/stripe_gateway/managed-pay-page.php:77
 msgid "Secure checkout"
 msgstr "Paiement sécurisé"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:63
+#: includes/Modules/CheckoutEnhancements/Admin.php:64
 msgid "Reassurance lines"
 msgstr "Lignes de réassurance"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:63
+#: includes/Modules/CheckoutEnhancements/Admin.php:64
 #: includes/Modules/CheckoutEnhancements/Settings.php:275
 msgid "Payments are encrypted and processed by our payment provider."
 msgstr "Les paiements sont chiffrés et traités par notre prestataire de paiement."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:63
+#: includes/Modules/CheckoutEnhancements/Admin.php:64
 msgid "One per line, up to 6. Keep them true for your store, for example your refund window or support hours."
 msgstr "Une par ligne, jusqu’à 6. Elles doivent être vraies pour votre boutique, par exemple votre délai de remboursement ou vos horaires de support."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:64
+#: includes/Modules/CheckoutEnhancements/Admin.php:65
 msgid "Payment methods image"
 msgstr "Image des moyens de paiement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:64
+#: includes/Modules/CheckoutEnhancements/Admin.php:65
 msgid "Use an image of the payment brands your gateways really accept. Its alt text from the media library is used at checkout."
 msgstr "Utilisez une image des marques de paiement que vos passerelles acceptent réellement. Son texte alternatif de la médiathèque est utilisé sur la page de paiement."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:65
+#: includes/Modules/CheckoutEnhancements/Admin.php:66
 msgid "Refund policy page"
 msgstr "Page de la politique de remboursement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:65
+#: includes/Modules/CheckoutEnhancements/Admin.php:66
 msgid "No link"
 msgstr "Aucun lien"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:66
+#: includes/Modules/CheckoutEnhancements/Admin.php:67
 msgid "Link text"
 msgstr "Texte du lien"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:66
+#: includes/Modules/CheckoutEnhancements/Admin.php:67
 #: includes/Modules/CheckoutEnhancements/Settings.php:287
 msgid "Refund policy"
 msgstr "Politique de remboursement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:93
+#: includes/Modules/CheckoutEnhancements/Admin.php:94
 msgid "Remove this consent? Orders already placed keep their record."
 msgstr "Supprimer ce consentement ? Les commandes déjà passées conservent leur enregistrement."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:94
+#: includes/Modules/CheckoutEnhancements/Admin.php:95
 msgid "Choose a payment methods image"
 msgstr "Choisissez une image des moyens de paiement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:95
+#: includes/Modules/CheckoutEnhancements/Admin.php:96
 msgid "Use this image"
 msgstr "Utiliser cette image"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:121
+#: includes/Modules/CheckoutEnhancements/Admin.php:122
 msgid "No consent checkboxes yet. Add one with the buttons below."
 msgstr "Aucune case de consentement pour le moment. Ajoutez-en une avec les boutons ci-dessous."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:122
+#: includes/Modules/CheckoutEnhancements/Admin.php:123
 msgid "Add a consent checkbox"
 msgstr "Ajouter une case de consentement"
 
 #. translators: %d: maximum number of consent checkboxes
-#: includes/Modules/CheckoutEnhancements/Admin.php:128
+#: includes/Modules/CheckoutEnhancements/Admin.php:129
 #, php-format
 msgid "Up to %d checkboxes. The suggested wording is a starting point; check it against your own policies and local law, especially the EU digital content waiver. Links in the wording show as plain text on the Checkout block."
 msgstr "Jusqu’à %d cases à cocher. Le texte suggéré est un point de départ ; vérifiez-le par rapport à vos propres politiques et à la loi locale, en particulier la renonciation relative aux contenus numériques dans l’UE. Les liens dans le texte s’affichent en texte brut dans le bloc Paiement."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:142
+#: includes/Modules/CheckoutEnhancements/Admin.php:143
 msgid "Required"
 msgstr "Obligatoire"
 
 #. translators: %d: wording version number
-#: includes/Modules/CheckoutEnhancements/Admin.php:145
+#: includes/Modules/CheckoutEnhancements/Admin.php:146
 #, php-format
 msgid "Wording v%d"
 msgstr "Formulation v%d"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:151
+#: includes/Modules/CheckoutEnhancements/Admin.php:152
 #: includes/Modules/StripeGateway/Admin.php:291
 msgid "Type"
 msgstr "Type"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:155
+#: includes/Modules/CheckoutEnhancements/Admin.php:156
 msgid "Show for"
 msgstr "Afficher pour"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:160
+#: includes/Modules/CheckoutEnhancements/Admin.php:161
 msgid "Search for a product"
 msgstr "Rechercher un produit"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:165
+#: includes/Modules/CheckoutEnhancements/Admin.php:166
 msgid "Checkbox text"
 msgstr "Texte de la case"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:166
+#: includes/Modules/CheckoutEnhancements/Admin.php:167
 msgid "Links, bold and italic are allowed on the classic checkout, for example <a href=\"/privacy-policy/\">privacy policy</a>. Changing the text starts a new wording version."
 msgstr "Les liens, le gras et l’italique sont autorisés sur la page de paiement classique, par exemple <a href=\"/privacy-policy/\">politique de confidentialité</a>. Modifier le texte crée une nouvelle version du texte."
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:167
+#: includes/Modules/CheckoutEnhancements/Admin.php:168
 msgid "Customer must tick this to place the order"
 msgstr "Le client doit cocher cette case pour passer commande"
 
 #. translators: %s: product name
-#: includes/Modules/CheckoutEnhancements/Admin.php:168
+#: includes/Modules/CheckoutEnhancements/Admin.php:169
 #: templates/saved_carts/account.php:84 templates/wishlist/list.php:69
 msgid "Remove"
 msgstr "Retirer"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:178
+#: includes/Modules/CheckoutEnhancements/Admin.php:179
 msgid "Choose image"
 msgstr "Choisir une image"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:179
+#: includes/Modules/CheckoutEnhancements/Admin.php:180
 msgid "Remove image"
 msgstr "Retirer l’image"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:189
-#: includes/Modules/CheckoutEnhancements/Module.php:317
-#: includes/Modules/CheckoutEnhancements/Module.php:341
+#: includes/Modules/CheckoutEnhancements/Admin.php:190
+#: includes/Modules/CheckoutEnhancements/Module.php:318
+#: includes/Modules/CheckoutEnhancements/Module.php:342
 msgid "Checkout consents"
 msgstr "Consentements de la page de paiement"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:201
+#: includes/Modules/CheckoutEnhancements/Admin.php:202
 msgid "No consent checkboxes were shown for this order."
 msgstr "Aucune case de consentement n’a été affichée pour cette commande."
 
 #. translators: 1: Accepted or Not accepted, 2: consent wording, 3: wording version
-#: includes/Modules/CheckoutEnhancements/Admin.php:210
-#: includes/Modules/CheckoutEnhancements/Module.php:315
-#: includes/Modules/CheckoutEnhancements/Module.php:371
+#: includes/Modules/CheckoutEnhancements/Admin.php:211
+#: includes/Modules/CheckoutEnhancements/Module.php:316
+#: includes/Modules/CheckoutEnhancements/Module.php:372
 #: templates/checkout_enhancements/order-consents.php:23
 msgid "Accepted"
 msgstr "Accepté"
 
 #. translators: 1: Accepted or Not accepted, 2: consent wording, 3: wording version
-#: includes/Modules/CheckoutEnhancements/Admin.php:210
-#: includes/Modules/CheckoutEnhancements/Module.php:315
-#: includes/Modules/CheckoutEnhancements/Module.php:371
+#: includes/Modules/CheckoutEnhancements/Admin.php:211
+#: includes/Modules/CheckoutEnhancements/Module.php:316
+#: includes/Modules/CheckoutEnhancements/Module.php:372
 #: templates/checkout_enhancements/order-consents.php:23
 msgid "Not accepted"
 msgstr "Non accepté"
 
-#: includes/Modules/CheckoutEnhancements/Admin.php:211
+#: includes/Modules/CheckoutEnhancements/Admin.php:212
 #: templates/checkout_enhancements/consents.php:20
 msgid "required"
 msgstr "obligatoire"
 
 #. translators: 1: wording version, 2: date and time
-#: includes/Modules/CheckoutEnhancements/Admin.php:214
+#: includes/Modules/CheckoutEnhancements/Admin.php:215
 #, php-format
 msgid "Wording v%1$d · %2$s"
 msgstr "Texte v%1$d · %2$s"
+
+#: includes/Modules/CheckoutEnhancements/BusinessAddress.php:32
+#: includes/Modules/CheckoutEnhancements/Settings.php:85
+#: includes/Modules/CheckoutEnhancements/Settings.php:99
+msgid "Street address"
+msgstr "Adresse"
+
+#: includes/Modules/CheckoutEnhancements/BusinessAddress.php:32
+msgid "City"
+msgstr "Ville"
+
+#: includes/Modules/CheckoutEnhancements/BusinessAddress.php:32
+#: includes/Modules/CheckoutEnhancements/Settings.php:89
+#: includes/Modules/CheckoutEnhancements/Settings.php:103
+msgid "Postcode / ZIP"
+msgstr "Code postal"
+
+#: includes/Modules/CheckoutEnhancements/BusinessAddress.php:50
+#: includes/Modules/CheckoutEnhancements/BusinessAddress.php:63
+msgid "I am purchasing as a business"
+msgstr "J’achète en tant que professionnel"
+
+#: includes/Modules/CheckoutEnhancements/BusinessAddress.php:93
+msgid "Enter a street address, city and postcode for your business."
+msgstr "Indiquez la rue, la ville et le code postal de votre entreprise."
 
 #: includes/Modules/CheckoutEnhancements/Module.php:38
 msgid "Checkout enhancements"
@@ -4265,53 +4346,53 @@ msgstr "Améliorations de la page de paiement"
 msgid "Consent checkboxes with stored proof, a shorter checkout for free and digital orders, your own wording and a trust block."
 msgstr "Cases de consentement avec preuve conservée, paiement raccourci pour les commandes gratuites et numériques, vos propres textes et un bloc de confiance."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:127
-#: includes/Modules/CheckoutEnhancements/Module.php:764
+#: includes/Modules/CheckoutEnhancements/Module.php:128
+#: includes/Modules/CheckoutEnhancements/Module.php:773
 msgid "Please tick this box to continue."
 msgstr "Veuillez cocher cette case pour continuer."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:182
+#: includes/Modules/CheckoutEnhancements/Module.php:183
 msgid "Cart has a virtual or downloadable item."
 msgstr "Le panier contient un article virtuel ou téléchargeable."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:183
+#: includes/Modules/CheckoutEnhancements/Module.php:184
 msgid "Something in the cart ships."
 msgstr "Un article du panier est expédié."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:184
+#: includes/Modules/CheckoutEnhancements/Module.php:185
 msgid "Nothing in the cart ships."
 msgstr "Aucun article du panier n’est expédié."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:185
+#: includes/Modules/CheckoutEnhancements/Module.php:186
 msgid "No item price, no fees and no subscription to bill later."
 msgstr "Aucun prix d’article, aucuns frais et aucun abonnement à facturer plus tard."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:186
+#: includes/Modules/CheckoutEnhancements/Module.php:187
 msgid "Nothing to pay at checkout, after coupons, and no subscription to bill later."
 msgstr "Rien à payer lors du paiement, après codes promo, et aucun abonnement à facturer plus tard."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:187
+#: includes/Modules/CheckoutEnhancements/Module.php:188
 msgid "The shorter checkout for free digital products applies."
 msgstr "Le paiement plus court pour les produits numériques gratuits s’applique."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:188
+#: includes/Modules/CheckoutEnhancements/Module.php:189
 msgid "The country field is hidden and a saved country is used."
 msgstr "Le champ pays est masqué et un pays enregistré est utilisé."
 
 #. translators: %s: the consent wording the customer must accept
-#: includes/Modules/CheckoutEnhancements/Module.php:253
+#: includes/Modules/CheckoutEnhancements/Module.php:254
 #, php-format
 msgid "Please confirm: %s"
 msgstr "Veuillez confirmer : %s"
 
 #. translators: 1: Accepted or Not accepted, 2: consent wording, 3: wording version
-#: includes/Modules/CheckoutEnhancements/Module.php:315
+#: includes/Modules/CheckoutEnhancements/Module.php:316
 #, php-format
 msgid "%1$s: %2$s (wording v%3$d)"
 msgstr "%1$s : %2$s (formulation v%3$d)"
 
 #. translators: 1: Accepted or Not accepted, 2: date and time, 3: wording version
-#: includes/Modules/CheckoutEnhancements/Module.php:373
+#: includes/Modules/CheckoutEnhancements/Module.php:374
 #, php-format
 msgid "%1$s on %2$s (wording v%3$d)"
 msgstr "%1$s le %2$s (texte v%3$d)"
@@ -4394,11 +4475,6 @@ msgstr "Entreprise"
 msgid "Country / Region"
 msgstr "Pays / Région"
 
-#: includes/Modules/CheckoutEnhancements/Settings.php:85
-#: includes/Modules/CheckoutEnhancements/Settings.php:99
-msgid "Street address"
-msgstr "Adresse"
-
 #: includes/Modules/CheckoutEnhancements/Settings.php:86
 #: includes/Modules/CheckoutEnhancements/Settings.php:100
 msgid "Apartment, suite, unit"
@@ -4413,11 +4489,6 @@ msgstr "Ville"
 #: includes/Modules/CheckoutEnhancements/Settings.php:102
 msgid "State / County"
 msgstr "Département / Région"
-
-#: includes/Modules/CheckoutEnhancements/Settings.php:89
-#: includes/Modules/CheckoutEnhancements/Settings.php:103
-msgid "Postcode / ZIP"
-msgstr "Code postal"
 
 #: includes/Modules/CheckoutEnhancements/Settings.php:116
 msgid "Contact information heading (block checkout)"
@@ -6321,8 +6392,8 @@ msgid "Price text"
 msgstr "Texte du prix"
 
 #: includes/Modules/HidePriceUntilLogin/Module.php:77
-#: includes/Modules/HidePriceUntilLogin/Module.php:219
-#: includes/Modules/HidePriceUntilLogin/Module.php:220
+#: includes/Modules/HidePriceUntilLogin/Module.php:222
+#: includes/Modules/HidePriceUntilLogin/Module.php:223
 msgid "Log in to see prices"
 msgstr "Connectez-vous pour voir les prix"
 
@@ -6347,9 +6418,9 @@ msgid "WordPress login screen"
 msgstr "Écran de connexion WordPress"
 
 #: includes/Modules/HidePriceUntilLogin/Module.php:83
-#: includes/Modules/HidePriceUntilLogin/Module.php:252
-#: includes/Modules/HidePriceUntilLogin/Module.php:498
-#: includes/Modules/HidePriceUntilLogin/Module.php:522
+#: includes/Modules/HidePriceUntilLogin/Module.php:255
+#: includes/Modules/HidePriceUntilLogin/Module.php:501
+#: includes/Modules/HidePriceUntilLogin/Module.php:525
 msgid "Log in to buy"
 msgstr "Connectez-vous pour acheter"
 
@@ -6357,27 +6428,27 @@ msgstr "Connectez-vous pour acheter"
 msgid "Replaces the add to cart button on hidden products. Leave blank to remove the button."
 msgstr "Remplace le bouton Ajouter au panier sur les produits masqués. Laissez vide pour retirer le bouton."
 
-#: includes/Modules/HidePriceUntilLogin/Module.php:478
+#: includes/Modules/HidePriceUntilLogin/Module.php:481
 msgid "Please log in to buy this product."
 msgstr "Veuillez vous connecter pour acheter ce produit."
 
-#: includes/Modules/HidePriceUntilLogin/Module.php:607
+#: includes/Modules/HidePriceUntilLogin/Module.php:610
 msgid "Follow the store setting"
 msgstr "Suivre le réglage de la boutique"
 
-#: includes/Modules/HidePriceUntilLogin/Module.php:608
+#: includes/Modules/HidePriceUntilLogin/Module.php:611
 msgid "Always hide from guests"
 msgstr "Toujours masquer aux visiteurs non connectés"
 
-#: includes/Modules/HidePriceUntilLogin/Module.php:609
+#: includes/Modules/HidePriceUntilLogin/Module.php:612
 msgid "Never hide"
 msgstr "Ne jamais masquer"
 
-#: includes/Modules/HidePriceUntilLogin/Module.php:612
+#: includes/Modules/HidePriceUntilLogin/Module.php:615
 msgid "Guests see the login text instead of the price and cannot buy until they log in."
 msgstr "Les visiteurs non connectés voient le texte de connexion à la place du prix et ne peuvent pas acheter tant qu’ils ne sont pas connectés."
 
-#: includes/Modules/HidePriceUntilLogin/Module.php:614
+#: includes/Modules/HidePriceUntilLogin/Module.php:617
 msgid "Hide price help"
 msgstr "Aide sur le masquage du prix"
 
@@ -10012,6 +10083,11 @@ msgid "Language"
 msgstr "Langue"
 
 #: includes/Modules/ProductEnhancements/Fields.php:46
+#: includes/Modules/ProductEnhancements/Fields.php:56
+msgid "Format"
+msgstr "Format"
+
+#: includes/Modules/ProductEnhancements/Fields.php:46
 msgid "Paperback"
 msgstr "Broché"
 
@@ -11194,7 +11270,7 @@ msgstr "Enregistrer la carte"
 
 #: includes/Modules/RevolutGateway/Pages.php:153
 #: templates/razorpay_gateway/checkout.php:26
-#: templates/stripe_gateway/managed-pay-page.php:148
+#: templates/stripe_gateway/managed-pay-page.php:150
 msgid "Choose another payment method"
 msgstr "Choisir un autre moyen de paiement"
 
@@ -13699,7 +13775,7 @@ msgid "Checkout · %s"
 msgstr "Paiement · %s"
 
 #: templates/paddle_gateway/pay-page.php:36
-#: templates/stripe_gateway/managed-pay-page.php:135
+#: templates/stripe_gateway/managed-pay-page.php:137
 msgid "Opening secure checkout…"
 msgstr "Ouverture de la page de paiement sécurisée…"
 
@@ -13863,19 +13939,19 @@ msgstr "À payer aujourd’hui"
 msgid "Qty %d"
 msgstr "Qté %d"
 
-#: templates/stripe_gateway/managed-pay-page.php:129
+#: templates/stripe_gateway/managed-pay-page.php:131
 msgid "Payment"
 msgstr "Paiement"
 
-#: templates/stripe_gateway/managed-pay-page.php:131
+#: templates/stripe_gateway/managed-pay-page.php:133
 msgid "Test mode: use a Stripe test card. No real payment will be taken."
 msgstr "Mode test : utilisez une carte de test Stripe. Aucun paiement réel ne sera prélevé."
 
-#: templates/stripe_gateway/managed-pay-page.php:147
+#: templates/stripe_gateway/managed-pay-page.php:149
 msgid "Try again"
 msgstr "Réessayer"
 
-#: templates/stripe_gateway/managed-pay-page.php:153
+#: templates/stripe_gateway/managed-pay-page.php:155
 msgid "Payment details go straight to Stripe and never touch this site."
 msgstr "Les informations de paiement vont directement à Stripe et ne transitent jamais par ce site."
 
