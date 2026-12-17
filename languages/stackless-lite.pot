@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for WooCommerce 2.6.0\n"
+"Project-Id-Version: Stackless Lite for WooCommerce 2.6.1\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T13:57:13+00:00\n"
+"POT-Creation-Date: 2026-12-17T12:35:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-lite\n"
@@ -117,7 +117,7 @@ msgid "Renames the add to cart button for this product only."
 msgstr ""
 
 #: includes/Admin/Documentation.php:182
-#: includes/Admin/SettingsPage.php:263
+#: includes/Admin/SettingsPage.php:261
 #: includes/Lite/ProCatalog.php:25
 #: includes/Modules/BraintreeGateway/Gateway.php:151
 #: includes/Modules/BuyLinks/Admin.php:83
@@ -325,20 +325,20 @@ msgid "Emails appear here when a module that sends them is on, such as Back-in-s
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:287
-#: includes/Admin/SettingsPage.php:483
+#: includes/Admin/SettingsPage.php:481
 msgid "Open Dashboard"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
 #: includes/Admin/EmailTemplates.php:446
 #: includes/Admin/EmailTemplates.php:564
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 #: includes/Modules/BackInStock/Module.php:647
 msgid "Email"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 msgid "Recipient"
 msgstr ""
 
@@ -347,7 +347,7 @@ msgid "Wording"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 msgid "Actions"
 msgstr ""
 
@@ -365,8 +365,8 @@ msgstr ""
 
 #: includes/Admin/EmailTemplates.php:315
 #: includes/Admin/SettingsPage.php:192
-#: includes/Admin/SettingsPage.php:327
-#: includes/Admin/SettingsPage.php:606
+#: includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:604
 #: includes/Modules/BraintreeGateway/Gateway.php:162
 msgid "Off"
 msgstr ""
@@ -651,9 +651,9 @@ msgid "Sends what you see, saved or not, to %s."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:79
-#: includes/Admin/SettingsPage.php:460
+#: includes/Admin/SettingsPage.php:458
+#: includes/Admin/SettingsPage.php:459
 #: includes/Admin/SettingsPage.php:461
-#: includes/Admin/SettingsPage.php:463
 msgid "Modules"
 msgstr ""
 
@@ -663,7 +663,7 @@ msgstr ""
 
 #: includes/Admin/SettingsPage.php:101
 #: includes/Admin/SettingsPage.php:102
-#: includes/Admin/SettingsPage.php:320
+#: includes/Admin/SettingsPage.php:318
 #: includes/Admin/UI.php:368
 #: includes/Modules/GatewayTools/Module.php:99
 msgid "Stackless"
@@ -683,8 +683,8 @@ msgid "Stackless settings"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:114
-#: includes/Admin/SettingsPage.php:396
-#: includes/Admin/SettingsPage.php:430
+#: includes/Admin/SettingsPage.php:394
+#: includes/Admin/SettingsPage.php:428
 #: includes/Admin/UI.php:280
 #: includes/Admin/UI.php:357
 msgid "Settings"
@@ -696,19 +696,20 @@ msgid "Stackless license"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:117
-#: includes/Admin/SettingsPage.php:523
+#: includes/Admin/SettingsPage.php:521
 #: includes/Admin/UI.php:360
 #: includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:191
-#: includes/Admin/SettingsPage.php:327
-#: includes/Admin/SettingsPage.php:606
+#: includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:604
 msgid "On"
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:225
 msgid "Could not save. Reload and try again."
 msgstr ""
 
@@ -726,7 +727,7 @@ msgstr ""
 
 #. translators: 1: enabled count, 2: total
 #: includes/Admin/SettingsPage.php:199
-#: includes/Admin/SettingsPage.php:332
+#: includes/Admin/SettingsPage.php:330
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr ""
@@ -741,133 +742,134 @@ msgid "You are not allowed to change modules."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:216
+#: includes/Core/ModuleRegistry.php:203
 msgid "Unknown module."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:261
+#: includes/Admin/SettingsPage.php:259
 #: includes/Lite/ProCatalog.php:24
 #: includes/Lite/ProCatalog.php:56
 #: includes/Modules/RazorpayGateway/Gateway.php:147
 msgid "Subscriptions"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:262
+#: includes/Admin/SettingsPage.php:260
 #: includes/Modules/PayPalGateway/Gateway.php:153
 msgid "Payments"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:264
+#: includes/Admin/SettingsPage.php:262
 #: includes/Lite/ProCatalog.php:26
 msgid "Sales & invoices"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:265
+#: includes/Admin/SettingsPage.php:263
 #: includes/Lite/ProCatalog.php:27
 msgid "Currency"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:266
+#: includes/Admin/SettingsPage.php:264
 #: includes/Lite/ProCatalog.php:28
 msgid "Access & licensing"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:267
+#: includes/Admin/SettingsPage.php:265
 #: includes/Lite/ProCatalog.php:29
 msgid "Catalog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:268
+#: includes/Admin/SettingsPage.php:266
 #: includes/Lite/ProCatalog.php:30
 msgid "Store tools"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:269
+#: includes/Admin/SettingsPage.php:267
 #: includes/Lite/ProCatalog.php:31
 #: includes/Modules/WooCommerceOptimizer/Module.php:59
 msgid "Admin"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:300
+#: includes/Admin/SettingsPage.php:298
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:320
-msgid "You don't need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code."
+#: includes/Admin/SettingsPage.php:318
+msgid "Switch on only the modules you use. Disabled modules do not start their features."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:324
-#: includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:322
+#: includes/Admin/SettingsPage.php:323
 msgid "Search modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:326
+#: includes/Admin/SettingsPage.php:324
 msgid "Filter modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:327
+#: includes/Admin/SettingsPage.php:325
 msgid "All"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:347
+#: includes/Admin/SettingsPage.php:345
 msgid "No modules match your search."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:373
+#: includes/Admin/SettingsPage.php:371
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:381
+#: includes/Admin/SettingsPage.php:379
 #: includes/Admin/UI.php:392
 msgid "Docs"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:389
+#: includes/Admin/SettingsPage.php:387
 #: includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/PayPalGateway/Disputes.php:107
 msgid "Open"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:430
+#: includes/Admin/SettingsPage.php:428
 msgid "Configure the modules you have switched on."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:471
+#: includes/Admin/SettingsPage.php:469
 msgid "That module is switched off or has no settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:481
+#: includes/Admin/SettingsPage.php:479
 msgid "No module settings yet"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:482
+#: includes/Admin/SettingsPage.php:480
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:493
+#: includes/Admin/SettingsPage.php:491
 #, php-format
 msgid "How to set up %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:511
+#: includes/Admin/SettingsPage.php:509
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:523
+#: includes/Admin/SettingsPage.php:521
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:536
+#: includes/Admin/SettingsPage.php:534
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 msgid "Module"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 #: includes/Modules/BackInStock/AdminScreen.php:110
 #: includes/Modules/BackInStock/Module.php:648
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:51
@@ -875,11 +877,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:601
+#: includes/Admin/SettingsPage.php:599
 msgid "Customer"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:607
+#: includes/Admin/SettingsPage.php:605
 #: includes/Modules/GatewayTools/Module.php:189
 msgid "Manage"
 msgstr ""
@@ -1010,18 +1012,24 @@ msgid "STACKLESS_LIVE_STORE in wp-config.php decides whether this site is the li
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/Core/ModuleRegistry.php:191
+#: includes/Core/ModuleRegistry.php:237
+#: includes/Core/ModuleRegistry.php:287
 #, php-format
 msgid "Paused because %s is active and does the same job."
 msgstr ""
 
 #. translators: %s: module title
-#: includes/Core/ModuleRegistry.php:199
+#: includes/Core/ModuleRegistry.php:244
+#: includes/Core/ModuleRegistry.php:295
 #, php-format
 msgid "Needs the %s module enabled."
 msgstr ""
 
-#: includes/Core/ModuleRegistry.php:208
+#: includes/Core/ModuleRegistry.php:252
+msgid "Setup failed. Check WooCommerce → Status → Logs and switch the module on again to retry."
+msgstr ""
+
+#: includes/Core/ModuleRegistry.php:304
 msgid "Failed to start. See WooCommerce → Status → Logs (stackless-*)."
 msgstr ""
 

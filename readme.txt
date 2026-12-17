@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.3
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Most WooCommerce stores collect a small plugin for every little job: one for the wishlist, one for back-in-stock emails, one for min/max quantities, one for the "Only 3 left" label. Stackless Lite puts those jobs, and payment gateways for 15 providers, into one plugin that runs on core WooCommerce alone.
 
-Switch on only what you use from Stackless → Dashboard. A switched-off module loads no code.
+Switch on only what you use from Stackless → Dashboard. Disabled modules do not start their features.
 
 Every module that touches the cart or checkout works with the Cart and Checkout blocks and with the classic checkout. HPOS is supported.
 
@@ -195,6 +195,9 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.6.1 =
+* Fixed: simultaneous Dashboard changes preserve both choices. A module that fails setup stays off and shows how to retry.
 
 = 2.6.0 =
 * New: the Dashboard's Stackless cards list White label, which puts an agency's name, icon and links in place of Stackless and tidies the WooCommerce admin on client sites. It's part of Stackless 2.6.0.

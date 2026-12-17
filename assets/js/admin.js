@@ -88,7 +88,11 @@
     fetch(cfg.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res || !res.success) { throw new Error('save'); }
+        if (!res || !res.success) {
+          var error = new Error('save');
+          error.feedback = res && res.data && res.data.message;
+          throw error;
+        }
         var on = !!res.data.enabled;
         card.classList.toggle('is-on', on);
         card.dataset.state = on ? 'on' : 'off';
@@ -100,7 +104,7 @@
         var open = card.querySelector('.stackless-card__link--open');
         if (open) { open.hidden = !on; }
         var blocked = card.querySelector('.stackless-card__blocked');
-        if (blocked && !on) { blocked.remove(); }
+        if (blocked) { blocked.remove(); }
         if (count && cfg.i18n) {
           count.textContent = cfg.i18n.count.replace('%1$d', res.data.count).replace('%2$d', res.data.total);
         }
@@ -111,9 +115,9 @@
           window.StacklessToast.success((on ? cfg.i18n.turnedOn : cfg.i18n.turnedOff).replace('%s', title.textContent.trim()));
         }
       })
-      .catch(function () {
+      .catch(function (error) {
         sw.setAttribute('aria-checked', next ? 'false' : 'true');
-        var message = (cfg.i18n && cfg.i18n.failed) || 'Could not save.';
+        var message = error.feedback || (cfg.i18n && cfg.i18n.failed) || 'Could not save.';
         if (window.StacklessToast) { window.StacklessToast.error(message); } else { window.alert(message); }
       })
       .finally(function () { sw.removeAttribute('aria-busy'); });

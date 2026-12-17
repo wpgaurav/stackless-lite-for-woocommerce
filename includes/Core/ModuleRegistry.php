@@ -6,6 +6,8 @@ defined('ABSPATH') || exit;
 
 final class ModuleRegistry
 {
+    private const TOGGLE_FAILURES = 'stackless_toggle_failures';
+
     public const OPTION = 'stackless_enabled_modules';
 
     /**
@@ -66,7 +68,18 @@ final class ModuleRegistry
             }
         } elseif (!$this->adopted) {
             $this->adopted = true;
-            $stored = $this->adoptNewDefaults($stored);
+            $known = get_option(self::KNOWN_OPTION, null);
+            if (!is_array($known) || array_diff(array_keys($this->modules), $known)) {
+                // Only the first request after an edition/module change needs a write.
+                // A busy dashboard must never take down the storefront.
+                try {
+                    $stored = $this->withLock(function () use ($stored): array {
+                        return $this->adoptNewDefaults((array) get_option(self::OPTION, $stored));
+                    });
+                } catch (\RuntimeException $error) {
+                    Logger::log('core', 'Default module adoption deferred.', 'warning');
+                }
+            }
         }
         return array_values(array_intersect($stored, array_keys($this->modules)));
     }
@@ -101,7 +114,7 @@ final class ModuleRegistry
         }
         if ($adopt) {
             $stored = array_merge($stored, $adopt);
-            update_option(self::OPTION, $stored);
+            $this->saveList($stored);
         }
         $this->rememberKnown($known);
         return $stored;
@@ -134,32 +147,115 @@ final class ModuleRegistry
      */
     public function setEnabled(array $ids): void
     {
+        $this->withLock(function () use ($ids): array {
+            $this->replaceEnabled($ids);
+            return $ids;
+        });
+    }
+
+    private function saveList(array $ids): void
+    {
+        if (!update_option(self::OPTION, $ids) && get_option(self::OPTION, null) !== $ids) {
+            throw new \RuntimeException('Module list was not saved.');
+        }
+    }
+
+    private function replaceEnabled(array $ids): void
+    {
         $known = array_keys($this->modules);
         $stored = get_option(self::OPTION, null);
         $foreign = is_array($stored) ? array_diff(array_filter(array_map('strval', $stored)), $known) : [];
-        update_option(self::OPTION, array_values(array_unique(array_merge(array_intersect($ids, $known), $foreign))));
+        $this->saveList(array_values(array_unique(array_merge(array_intersect($ids, $known), $foreign))));
         $seen = get_option(self::KNOWN_OPTION, null);
         $this->rememberKnown(is_array($seen) ? array_values(array_filter(array_map('strval', $seen))) : []);
     }
 
     /**
-     * Switch one module on or off against the freshly stored list, so two toggles sent at
-     * the same time each change only their own module instead of overwriting each other.
-     *
-     * @return string[] enabled module ids after the change
+     * Use a site-scoped MySQL/MariaDB advisory lock. The connection owns it, so
+     * even a killed installer cannot strand a lock or unlock another writer.
      */
-    public function setModuleEnabled(string $id, bool $on): array
+    private function withLock(callable $write): array
     {
-        // Another request may have saved since this one loaded its options: drop the
-        // request's cached copy and read the current value right before writing.
-        wp_cache_delete('alloptions', 'options');
-        wp_cache_delete('notoptions', 'options');
-        wp_cache_delete(self::OPTION, 'options');
-        $stored = get_option(self::OPTION, null);
-        $ids = is_array($stored) ? array_values(array_filter(array_map('strval', $stored))) : $this->enabledIds();
-        $ids = $on ? array_values(array_unique(array_merge($ids, [$id]))) : array_values(array_diff($ids, [$id]));
-        $this->setEnabled($ids);
-        return $this->enabledIds();
+        global $wpdb;
+        $key = 'stackless_modules_' . md5($wpdb->dbname . ':' . $wpdb->options);
+        if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $key)) !== 1) {
+            throw new \RuntimeException('Module list is busy.');
+        }
+        try {
+            // Discard snapshots taken before waiting, including non-autoloaded options.
+            foreach (['alloptions', 'notoptions', self::OPTION, self::KNOWN_OPTION, self::TOGGLE_FAILURES] as $name) {
+                wp_cache_delete($name, 'options');
+            }
+            return $write();
+        } finally {
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $key));
+        }
+    }
+
+    /** The dashboard runs installation before publishing a new enabled ID.
+     * Configuration-driven changes during version upgrades already run inside install().
+     * @return string[]
+     */
+    public function setModuleEnabled(string $id, bool $on, bool $install = false): array
+    {
+        $module = $this->get($id);
+        if (!$module) {
+            throw new \DomainException(__('Unknown module.', 'stackless-lite'));
+        }
+        return $this->withLock(function () use ($module, $id, $on, $install): array {
+            $ids = $this->enabledIds();
+            $failures = (array) get_option(self::TOGGLE_FAILURES, []);
+            if ($on && $install) {
+                $this->validateActivation($module, $ids, []);
+                if (!in_array($id, $ids, true)) {
+                    try {
+                        Installer::install($module);
+                    } catch (\Throwable $error) {
+                        $failures[$id] = true;
+                        update_option(self::TOGGLE_FAILURES, $failures, false);
+                        Logger::log($id, 'Install failed: ' . $error->getMessage(), 'error');
+                        throw new \DomainException(self::setupError());
+                    }
+                }
+            }
+            $ids = $on ? array_values(array_unique(array_merge($ids, [$id]))) : array_values(array_diff($ids, [$id]));
+            $this->replaceEnabled($ids);
+            if (isset($failures[$id])) {
+                unset($failures[$id]);
+                update_option(self::TOGGLE_FAILURES, $failures, false);
+            }
+            return $ids;
+        });
+    }
+
+    /** Check dependencies without booting new hooks in a half-finished request. */
+    private function validateActivation(Module $module, array $ids, array $path): void
+    {
+        $conflict = ConflictGuard::firstActive($module->conflicts());
+        if ($conflict !== null) {
+            /* translators: %s: plugin name */
+            throw new \DomainException(sprintf(__('Paused because %s is active and does the same job.', 'stackless-lite'), $conflict));
+        }
+        $path[$module->id()] = true;
+        foreach ($module->dependencies() as $id) {
+            $dep = $this->get($id);
+            if (!$dep || isset($path[$id]) || !in_array($id, $ids, true) || $this->blockedReason($id)) {
+                /* translators: %s: module title */
+                throw new \DomainException(sprintf(__('Needs the %s module enabled.', 'stackless-lite'), $dep ? $dep->title() : $id));
+            }
+            $this->validateActivation($dep, $ids, $path);
+        }
+    }
+
+    private static function setupError(): string
+    {
+        return __('Setup failed. Check WooCommerce → Status → Logs and switch the module on again to retry.', 'stackless-lite');
+    }
+
+    public function setupFailure(string $id): ?string
+    {
+        $failures = get_option(self::TOGGLE_FAILURES, []);
+        return !empty($failures[$id]) ? self::setupError() : null;
     }
 
     public function blockedReason(string $id): ?string

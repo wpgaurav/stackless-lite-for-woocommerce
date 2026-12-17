@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Stackless Lite for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
-"POT-Creation-Date: 2026-12-13T13:57:13+00:00\n"
-"PO-Revision-Date: 2026-12-13 19:30+0530\n"
+"POT-Creation-Date: 2026-12-17T12:35:25+00:00\n"
+"PO-Revision-Date: 2026-12-17 18:05+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -110,7 +110,7 @@ msgstr "Button-Text"
 msgid "Renames the add to cart button for this product only."
 msgstr "Benennt den Button „In den Warenkorb“ nur für dieses Produkt um."
 
-#: includes/Admin/Documentation.php:182 includes/Admin/SettingsPage.php:263
+#: includes/Admin/Documentation.php:182 includes/Admin/SettingsPage.php:261
 #: includes/Lite/ProCatalog.php:25
 #: includes/Modules/BraintreeGateway/Gateway.php:151
 #: includes/Modules/BuyLinks/Admin.php:83
@@ -310,17 +310,17 @@ msgstr "Noch keine Stackless-E-Mails"
 msgid "Emails appear here when a module that sends them is on, such as Back-in-stock alerts."
 msgstr "E-Mails erscheinen hier, sobald ein Modul aktiv ist, das sie sendet, etwa „Wieder-auf-Lager-Benachrichtigungen“."
 
-#: includes/Admin/EmailTemplates.php:287 includes/Admin/SettingsPage.php:483
+#: includes/Admin/EmailTemplates.php:287 includes/Admin/SettingsPage.php:481
 msgid "Open Dashboard"
 msgstr "Dashboard öffnen"
 
 #: includes/Admin/EmailTemplates.php:299 includes/Admin/EmailTemplates.php:446
-#: includes/Admin/EmailTemplates.php:564 includes/Admin/SettingsPage.php:597
+#: includes/Admin/EmailTemplates.php:564 includes/Admin/SettingsPage.php:595
 #: includes/Modules/BackInStock/Module.php:647
 msgid "Email"
 msgstr "E-Mail"
 
-#: includes/Admin/EmailTemplates.php:299 includes/Admin/SettingsPage.php:597
+#: includes/Admin/EmailTemplates.php:299 includes/Admin/SettingsPage.php:595
 msgid "Recipient"
 msgstr "Empfänger"
 
@@ -328,7 +328,7 @@ msgstr "Empfänger"
 msgid "Wording"
 msgstr "Wortlaut"
 
-#: includes/Admin/EmailTemplates.php:299 includes/Admin/SettingsPage.php:597
+#: includes/Admin/EmailTemplates.php:299 includes/Admin/SettingsPage.php:595
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -345,7 +345,7 @@ msgid "Turned off in WooCommerce → Settings → Emails"
 msgstr "In WooCommerce → Einstellungen → E-Mails ausgeschaltet"
 
 #: includes/Admin/EmailTemplates.php:315 includes/Admin/SettingsPage.php:192
-#: includes/Admin/SettingsPage.php:327 includes/Admin/SettingsPage.php:606
+#: includes/Admin/SettingsPage.php:325 includes/Admin/SettingsPage.php:604
 #: includes/Modules/BraintreeGateway/Gateway.php:162
 msgid "Off"
 msgstr "Aus"
@@ -626,8 +626,8 @@ msgstr "Test an mich senden"
 msgid "Sends what you see, saved or not, to %s."
 msgstr "Sendet, was du siehst, ob gespeichert oder nicht, an %s."
 
-#: includes/Admin/SettingsPage.php:79 includes/Admin/SettingsPage.php:460
-#: includes/Admin/SettingsPage.php:461 includes/Admin/SettingsPage.php:463
+#: includes/Admin/SettingsPage.php:79 includes/Admin/SettingsPage.php:458
+#: includes/Admin/SettingsPage.php:459 includes/Admin/SettingsPage.php:461
 msgid "Modules"
 msgstr "Module"
 
@@ -636,7 +636,7 @@ msgid "Changelog"
 msgstr "Changelog"
 
 #: includes/Admin/SettingsPage.php:101 includes/Admin/SettingsPage.php:102
-#: includes/Admin/SettingsPage.php:320 includes/Admin/UI.php:368
+#: includes/Admin/SettingsPage.php:318 includes/Admin/UI.php:368
 #: includes/Modules/GatewayTools/Module.php:99
 msgid "Stackless"
 msgstr "Stackless"
@@ -653,8 +653,8 @@ msgstr "Dashboard"
 msgid "Stackless settings"
 msgstr "Stackless-Einstellungen"
 
-#: includes/Admin/SettingsPage.php:114 includes/Admin/SettingsPage.php:396
-#: includes/Admin/SettingsPage.php:430 includes/Admin/UI.php:280
+#: includes/Admin/SettingsPage.php:114 includes/Admin/SettingsPage.php:394
+#: includes/Admin/SettingsPage.php:428 includes/Admin/UI.php:280
 #: includes/Admin/UI.php:357
 msgid "Settings"
 msgstr "Einstellungen"
@@ -663,17 +663,17 @@ msgstr "Einstellungen"
 msgid "Stackless license"
 msgstr "Stackless-Lizenz"
 
-#: includes/Admin/SettingsPage.php:117 includes/Admin/SettingsPage.php:523
+#: includes/Admin/SettingsPage.php:117 includes/Admin/SettingsPage.php:521
 #: includes/Admin/UI.php:360 includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr "Lizenz"
 
-#: includes/Admin/SettingsPage.php:191 includes/Admin/SettingsPage.php:327
-#: includes/Admin/SettingsPage.php:606
+#: includes/Admin/SettingsPage.php:191 includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:604
 msgid "On"
 msgstr "An"
 
-#: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:193 includes/Admin/SettingsPage.php:225
 msgid "Could not save. Reload and try again."
 msgstr "Speichern fehlgeschlagen. Lade die Seite neu und versuche es erneut."
 
@@ -690,7 +690,7 @@ msgid "%s is off."
 msgstr "%s ist deaktiviert."
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:199 includes/Admin/SettingsPage.php:332
+#: includes/Admin/SettingsPage.php:199 includes/Admin/SettingsPage.php:330
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr "%1$d von %2$d aktiviert"
@@ -703,124 +703,124 @@ msgstr "Kopiert"
 msgid "You are not allowed to change modules."
 msgstr "Du darfst keine Module ändern."
 
-#: includes/Admin/SettingsPage.php:216
+#: includes/Admin/SettingsPage.php:216 includes/Core/ModuleRegistry.php:203
 msgid "Unknown module."
 msgstr "Unbekanntes Modul."
 
-#: includes/Admin/SettingsPage.php:261 includes/Lite/ProCatalog.php:24
+#: includes/Admin/SettingsPage.php:259 includes/Lite/ProCatalog.php:24
 #: includes/Lite/ProCatalog.php:56
 #: includes/Modules/RazorpayGateway/Gateway.php:147
 msgid "Subscriptions"
 msgstr "Abonnements"
 
-#: includes/Admin/SettingsPage.php:262
+#: includes/Admin/SettingsPage.php:260
 #: includes/Modules/PayPalGateway/Gateway.php:153
 msgid "Payments"
 msgstr "Zahlungen"
 
-#: includes/Admin/SettingsPage.php:264 includes/Lite/ProCatalog.php:26
+#: includes/Admin/SettingsPage.php:262 includes/Lite/ProCatalog.php:26
 msgid "Sales & invoices"
 msgstr "Verkäufe & Rechnungen"
 
-#: includes/Admin/SettingsPage.php:265 includes/Lite/ProCatalog.php:27
+#: includes/Admin/SettingsPage.php:263 includes/Lite/ProCatalog.php:27
 msgid "Currency"
 msgstr "Währung"
 
-#: includes/Admin/SettingsPage.php:266 includes/Lite/ProCatalog.php:28
+#: includes/Admin/SettingsPage.php:264 includes/Lite/ProCatalog.php:28
 msgid "Access & licensing"
 msgstr "Zugriff & Lizenzierung"
 
-#: includes/Admin/SettingsPage.php:267 includes/Lite/ProCatalog.php:29
+#: includes/Admin/SettingsPage.php:265 includes/Lite/ProCatalog.php:29
 msgid "Catalog"
 msgstr "Katalog"
 
-#: includes/Admin/SettingsPage.php:268 includes/Lite/ProCatalog.php:30
+#: includes/Admin/SettingsPage.php:266 includes/Lite/ProCatalog.php:30
 msgid "Store tools"
 msgstr "Shop-Tools"
 
-#: includes/Admin/SettingsPage.php:269 includes/Lite/ProCatalog.php:31
+#: includes/Admin/SettingsPage.php:267 includes/Lite/ProCatalog.php:31
 #: includes/Modules/WooCommerceOptimizer/Module.php:59
 msgid "Admin"
 msgstr "Admin"
 
-#: includes/Admin/SettingsPage.php:300
+#: includes/Admin/SettingsPage.php:298
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: includes/Admin/SettingsPage.php:320
-msgid "You don't need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code."
-msgstr "Du brauchst keine weiteren Add-ons für WooCommerce. Schalte nur ein, was du nutzt; ausgeschaltete Module laden keinen Code."
+#: includes/Admin/SettingsPage.php:318
+msgid "Switch on only the modules you use. Disabled modules do not start their features."
+msgstr "Aktiviere nur die Module, die du verwendest. Die Funktionen deaktivierter Module werden nicht gestartet."
 
-#: includes/Admin/SettingsPage.php:324 includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:322 includes/Admin/SettingsPage.php:323
 msgid "Search modules"
 msgstr "Module suchen"
 
-#: includes/Admin/SettingsPage.php:326
+#: includes/Admin/SettingsPage.php:324
 msgid "Filter modules"
 msgstr "Module filtern"
 
-#: includes/Admin/SettingsPage.php:327
+#: includes/Admin/SettingsPage.php:325
 msgid "All"
 msgstr "Alle"
 
-#: includes/Admin/SettingsPage.php:347
+#: includes/Admin/SettingsPage.php:345
 msgid "No modules match your search."
 msgstr "Keine Module entsprechen deiner Suche."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:373
+#: includes/Admin/SettingsPage.php:371
 #, php-format
 msgid "Enable %s"
 msgstr "%s aktivieren"
 
-#: includes/Admin/SettingsPage.php:381 includes/Admin/UI.php:392
+#: includes/Admin/SettingsPage.php:379 includes/Admin/UI.php:392
 msgid "Docs"
 msgstr "Doku"
 
-#: includes/Admin/SettingsPage.php:389 includes/Modules/BuyLinks/Admin.php:83
+#: includes/Admin/SettingsPage.php:387 includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/PayPalGateway/Disputes.php:107
 msgid "Open"
 msgstr "Öffnen"
 
-#: includes/Admin/SettingsPage.php:430
+#: includes/Admin/SettingsPage.php:428
 msgid "Configure the modules you have switched on."
 msgstr "Konfiguriere die Module, die du aktiviert hast."
 
-#: includes/Admin/SettingsPage.php:471
+#: includes/Admin/SettingsPage.php:469
 msgid "That module is switched off or has no settings."
 msgstr "Dieses Modul ist ausgeschaltet oder hat keine Einstellungen."
 
-#: includes/Admin/SettingsPage.php:481
+#: includes/Admin/SettingsPage.php:479
 msgid "No module settings yet"
 msgstr "Noch keine Moduleinstellungen"
 
-#: includes/Admin/SettingsPage.php:482
+#: includes/Admin/SettingsPage.php:480
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr "Aktiviere ein Modul im Dashboard, um es hier zu konfigurieren."
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:493
+#: includes/Admin/SettingsPage.php:491
 #, php-format
 msgid "How to set up %s"
 msgstr "So richtest du %s ein"
 
-#: includes/Admin/SettingsPage.php:511
+#: includes/Admin/SettingsPage.php:509
 msgid "Save changes"
 msgstr "Änderungen speichern"
 
-#: includes/Admin/SettingsPage.php:523
+#: includes/Admin/SettingsPage.php:521
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr "Aktiviere deine Lizenz für automatische Updates und Support. Jede Funktion arbeitet auch ohne sie."
 
-#: includes/Admin/SettingsPage.php:536
+#: includes/Admin/SettingsPage.php:534
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr "Schalte das Modul „License & Updates“ im Dashboard ein, um deine Lizenz zu verwalten."
 
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 msgid "Module"
 msgstr "Modul"
 
-#: includes/Admin/SettingsPage.php:597
+#: includes/Admin/SettingsPage.php:595
 #: includes/Modules/BackInStock/AdminScreen.php:110
 #: includes/Modules/BackInStock/Module.php:648
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:51
@@ -828,11 +828,11 @@ msgstr "Modul"
 msgid "Status"
 msgstr "Status"
 
-#: includes/Admin/SettingsPage.php:601
+#: includes/Admin/SettingsPage.php:599
 msgid "Customer"
 msgstr "Kunde"
 
-#: includes/Admin/SettingsPage.php:607
+#: includes/Admin/SettingsPage.php:605
 #: includes/Modules/GatewayTools/Module.php:189
 msgid "Manage"
 msgstr "Verwalten"
@@ -960,18 +960,22 @@ msgid "STACKLESS_LIVE_STORE in wp-config.php decides whether this site is the li
 msgstr "STACKLESS_LIVE_STORE in wp-config.php legt fest, ob diese Website der Live-Shop ist."
 
 #. translators: %s: plugin name
-#: includes/Core/ModuleRegistry.php:191
+#: includes/Core/ModuleRegistry.php:237 includes/Core/ModuleRegistry.php:287
 #, php-format
 msgid "Paused because %s is active and does the same job."
 msgstr "Pausiert, weil %s aktiv ist und dieselbe Aufgabe erfüllt."
 
 #. translators: %s: module title
-#: includes/Core/ModuleRegistry.php:199
+#: includes/Core/ModuleRegistry.php:244 includes/Core/ModuleRegistry.php:295
 #, php-format
 msgid "Needs the %s module enabled."
 msgstr "Benötigt das aktivierte Modul %s."
 
-#: includes/Core/ModuleRegistry.php:208
+#: includes/Core/ModuleRegistry.php:252
+msgid "Setup failed. Check WooCommerce → Status → Logs and switch the module on again to retry."
+msgstr "Einrichtung fehlgeschlagen. Prüfe WooCommerce → Status → Protokolle und aktiviere das Modul erneut."
+
+#: includes/Core/ModuleRegistry.php:304
 msgid "Failed to start. See WooCommerce → Status → Logs (stackless-*)."
 msgstr "Start fehlgeschlagen. Siehe WooCommerce → Status → Logs (stackless-*)."
 

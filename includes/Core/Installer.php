@@ -185,7 +185,7 @@ final class Installer
      * Runs a module's install() and fails it when a table it passed to dbDelta() is missing
      * afterwards, with the database's reason for the CREATE TABLE that failed.
      */
-    private static function install(Module $module): void
+    public static function install(Module $module): void
     {
         global $wpdb;
         $tables = [];

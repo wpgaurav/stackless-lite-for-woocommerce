@@ -216,17 +216,15 @@ final class SettingsPage
             wp_send_json_error(['message' => __('Unknown module.', 'stackless-lite')], 400);
         }
         $on = !empty($_POST['enabled']) && $_POST['enabled'] !== 'false';
-        // Change only this module's entry, re-read right before the write (concurrent toggles).
-        $ids = $this->modules->setModuleEnabled($id, $on);
-        update_option('stackless_flush_rewrite', 1);
-        // Run install() for modules switched on for the first time (tables, schedules).
-        if ($on) {
-            try {
-                $module->install();
-            } catch (\Throwable $e) {
-                \Stackless\Core\Logger::log($id, 'Install failed: ' . $e->getMessage(), 'error');
-            }
+        try {
+            $ids = $this->modules->setModuleEnabled($id, $on, true);
+        } catch (\DomainException $error) {
+            wp_send_json_error(['message' => $error->getMessage()], 409);
+        } catch (\Throwable $error) {
+            \Stackless\Core\Logger::log($id, 'Toggle failed: ' . $error->getMessage(), 'error');
+            wp_send_json_error(['message' => __('Could not save. Reload and try again.', 'stackless-lite')], 503);
         }
+        update_option('stackless_flush_rewrite', 1);
         wp_send_json_success([
             'enabled' => $on,
             'settingsUrl' => ($on && $module->settingsFields()) ? self::url($id) : '',
@@ -317,7 +315,7 @@ final class SettingsPage
         $all = $this->modules->all();
         $enabled = count($this->modules->enabledIds());
         echo '<div class="wrap stackless-admin stackless-screen stackless-dashboard">';
-        $this->header(__('Stackless', 'stackless-lite'), __('You don\'t need any other add-ons for WooCommerce. Switch on only what you use; switched-off modules load no code.', 'stackless-lite'), 'dashboard');
+        $this->header(__('Stackless', 'stackless-lite'), __('Switch on only the modules you use. Disabled modules do not start their features.', 'stackless-lite'), 'dashboard');
         $this->notices();
 
         echo '<div class="stackless-toolbar">';
@@ -351,7 +349,7 @@ final class SettingsPage
     private function card(string $id, Module $module): void
     {
         $on = $this->modules->isEnabled($id);
-        $blocked = $on ? $this->modules->blockedReason($id) : null;
+        $blocked = $on ? $this->modules->blockedReason($id) : $this->modules->setupFailure($id);
         $settings = $on && $module->settingsFields() ? self::url($id) : '';
         $switchId = 'stackless-switch-' . $id;
         printf(
