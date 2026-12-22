@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.4
-Stable tag: 2.7.1
+Stable tag: 2.7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,10 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.7.4 =
+* Fix: the shorter checkout no longer erases a signed-in customer's saved address. When the Checkout block hid address fields on an order, those fields were emptied in the customer's account too: often the state, or the whole address with "Hide fields" on. They now keep what was saved. Addresses that were already erased don't come back, so those customers need to enter them again.
+* Fix: "Checkout consents" has space above it on the thank-you page and in My Account, and the gap above First name is gone when the country field is hidden.
 
 = 2.7.1 =
 * Fix: text typed at the Checkout block no longer disappears while a custom price updates the cart.

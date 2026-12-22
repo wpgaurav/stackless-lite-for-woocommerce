@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Stackless Lite for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
-"POT-Creation-Date: 2026-12-22T09:46:19+00:00\n"
-"PO-Revision-Date: 2026-12-22 15:00+0530\n"
+"POT-Creation-Date: 2026-12-22T16:44:27+00:00\n"
+"PO-Revision-Date: 2026-12-22 17:00+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -4277,8 +4277,8 @@ msgid "Remove image"
 msgstr "Rimuovi immagine"
 
 #: includes/Modules/CheckoutEnhancements/Admin.php:190
-#: includes/Modules/CheckoutEnhancements/Module.php:318
-#: includes/Modules/CheckoutEnhancements/Module.php:342
+#: includes/Modules/CheckoutEnhancements/Module.php:320
+#: includes/Modules/CheckoutEnhancements/Module.php:346
 msgid "Checkout consents"
 msgstr "Consensi del checkout"
 
@@ -4288,16 +4288,16 @@ msgstr "Per questo ordine non è stata mostrata alcuna casella di consenso."
 
 #. translators: 1: Accepted or Not accepted, 2: consent wording, 3: wording version
 #: includes/Modules/CheckoutEnhancements/Admin.php:211
-#: includes/Modules/CheckoutEnhancements/Module.php:316
-#: includes/Modules/CheckoutEnhancements/Module.php:372
+#: includes/Modules/CheckoutEnhancements/Module.php:318
+#: includes/Modules/CheckoutEnhancements/Module.php:376
 #: templates/checkout_enhancements/order-consents.php:23
 msgid "Accepted"
 msgstr "Accettato"
 
 #. translators: 1: Accepted or Not accepted, 2: consent wording, 3: wording version
 #: includes/Modules/CheckoutEnhancements/Admin.php:211
-#: includes/Modules/CheckoutEnhancements/Module.php:316
-#: includes/Modules/CheckoutEnhancements/Module.php:372
+#: includes/Modules/CheckoutEnhancements/Module.php:318
+#: includes/Modules/CheckoutEnhancements/Module.php:376
 #: templates/checkout_enhancements/order-consents.php:23
 msgid "Not accepted"
 msgstr "Non accettato"
@@ -4346,53 +4346,53 @@ msgstr "Miglioramenti del checkout"
 msgid "Consent checkboxes with stored proof, a shorter checkout for free and digital orders, your own wording and a trust block."
 msgstr "Caselle di consenso con prova conservata, un checkout più corto per ordini gratuiti e digitali, testi personalizzati e un blocco di fiducia."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:128
-#: includes/Modules/CheckoutEnhancements/Module.php:773
+#: includes/Modules/CheckoutEnhancements/Module.php:130
+#: includes/Modules/CheckoutEnhancements/Module.php:816
 msgid "Please tick this box to continue."
 msgstr "Seleziona questa casella per continuare."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:183
+#: includes/Modules/CheckoutEnhancements/Module.php:185
 msgid "Cart has a virtual or downloadable item."
 msgstr "Il carrello contiene un articolo virtuale o scaricabile."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:184
+#: includes/Modules/CheckoutEnhancements/Module.php:186
 msgid "Something in the cart ships."
 msgstr "Qualcosa nel carrello viene spedito."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:185
+#: includes/Modules/CheckoutEnhancements/Module.php:187
 msgid "Nothing in the cart ships."
 msgstr "Nulla nel carrello viene spedito."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:186
+#: includes/Modules/CheckoutEnhancements/Module.php:188
 msgid "No item price, no fees and no subscription to bill later."
 msgstr "Nessun prezzo per articolo, nessun costo e nessun abbonamento da fatturare in seguito."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:187
+#: includes/Modules/CheckoutEnhancements/Module.php:189
 msgid "Nothing to pay at checkout, after coupons, and no subscription to bill later."
 msgstr "Niente da pagare al checkout, dopo i coupon, e nessun abbonamento da fatturare in seguito."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:188
+#: includes/Modules/CheckoutEnhancements/Module.php:190
 msgid "The shorter checkout for free digital products applies."
 msgstr "Si applica il checkout più breve per i prodotti digitali gratuiti."
 
-#: includes/Modules/CheckoutEnhancements/Module.php:189
+#: includes/Modules/CheckoutEnhancements/Module.php:191
 msgid "The country field is hidden and a saved country is used."
 msgstr "Il campo paese è nascosto e viene usato un paese salvato."
 
 #. translators: %s: the consent wording the customer must accept
-#: includes/Modules/CheckoutEnhancements/Module.php:254
+#: includes/Modules/CheckoutEnhancements/Module.php:256
 #, php-format
 msgid "Please confirm: %s"
 msgstr "Conferma: %s"
 
 #. translators: 1: Accepted or Not accepted, 2: consent wording, 3: wording version
-#: includes/Modules/CheckoutEnhancements/Module.php:316
+#: includes/Modules/CheckoutEnhancements/Module.php:318
 #, php-format
 msgid "%1$s: %2$s (wording v%3$d)"
 msgstr "%1$s: %2$s (testo v%3$d)"
 
 #. translators: 1: Accepted or Not accepted, 2: date and time, 3: wording version
-#: includes/Modules/CheckoutEnhancements/Module.php:374
+#: includes/Modules/CheckoutEnhancements/Module.php:378
 #, php-format
 msgid "%1$s on %2$s (wording v%3$d)"
 msgstr "%1$s il %2$s (testo v%3$d)"

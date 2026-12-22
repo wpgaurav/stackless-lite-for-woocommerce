@@ -91,6 +91,8 @@ final class Module extends \Stackless\Core\Module
         add_action('woocommerce_store_api_cart_update_customer_from_request', [$this, 'fillCustomerCountry'], 20);
         add_action('woocommerce_store_api_checkout_update_customer_from_request', [$this, 'fillCustomerCountry'], 20);
         add_action('woocommerce_store_api_checkout_update_order_from_request', [$this, 'fillOrderCountry'], 5);
+        add_action('woocommerce_store_api_checkout_update_order_from_request', [$this, 'noteHiddenFields'], 6);
+        add_action('woocommerce_before_customer_object_save', [$this, 'keepSavedAddress'], 20);
         add_action('template_redirect', [$this, 'primeCountry'], 6);
         add_filter('woocommerce_coupons_enabled', [$this, 'couponsEnabled'], 20);
         add_filter('body_class', [$this, 'bodyClass'], 20);
@@ -339,6 +341,8 @@ final class Module extends \Stackless\Core\Module
             return;
         }
         $this->printed[$order->get_id()] = true;
+        // The thank-you page and My Account don't load the checkout's styles.
+        wp_enqueue_style(self::HANDLE, STACKLESS_PLUGIN_URL . 'assets/checkout_enhancements/checkout.css', [], STACKLESS_VERSION);
         stackless_get_template('checkout_enhancements/order-consents.php', ['order' => $order, 'records' => $records, 'heading' => __('Checkout consents', 'stackless-lite')]);
     }
 
@@ -625,6 +629,45 @@ final class Module extends \Stackless\Core\Module
         $lean = $this->lean();
         if ($lean['hide_country']) {
             $order->set_billing_country($lean['country']);
+        }
+    }
+
+    /** @var string[] Fields this request's Checkout block order went without. */
+    private $orderHid = [];
+
+    /** @param mixed $order */
+    public function noteHiddenFields($order): void
+    {
+        $this->orderHid = $order instanceof \WC_Order ? $this->hiddenFields() : [];
+    }
+
+    /**
+     * Checkout block: once the order is in, WooCommerce copies its address over the signed-in
+     * customer's saved one. The fields this checkout hid are empty there, so they keep what was saved.
+     *
+     * @param mixed $customer
+     */
+    public function keepSavedAddress($customer): void
+    {
+        // WC()->customer is this visit's copy: it is stored in the session, not in the profile.
+        if (!$this->orderHid || !$customer instanceof \WC_Customer || !$customer->get_id() || (function_exists('WC') && $customer === WC()->customer)) {
+            return;
+        }
+        $saved = new \WC_Customer($customer->get_id());
+        $read = static function (\WC_Customer $from, string $type): array {
+            $address = [];
+            foreach (['company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country', 'phone'] as $key) {
+                $address[$key] = (string) $from->{"get_{$type}_{$key}"}('edit');
+            }
+            return $address;
+        };
+        $billing = $read($customer, 'billing');
+        $kept = LeanRules::keepSaved($read($saved, 'billing'), $billing, $this->orderHid);
+        $shipping = LeanRules::keepSavedShipping($read($saved, 'shipping'), $read($customer, 'shipping'), $billing, $kept, $this->orderHid);
+        foreach (['billing' => $kept, 'shipping' => $shipping] as $type => $address) {
+            foreach ($address as $key => $value) {
+                $customer->{"set_{$type}_{$key}"}($value);
+            }
         }
     }
 

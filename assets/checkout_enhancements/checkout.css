@@ -19,6 +19,7 @@
 .stackless-trust-policy a{text-decoration:underline}
 .wp-block-woocommerce-checkout .stackless-trust{font-size:var(--wp--preset--font-size--small,.875em);line-height:1.45}
 .stackless-order-consents{margin:24px 0}
+body .stackless-order-consents.woocommerce-customer-details{margin:34px 0 24px}
 .stackless-order-consents h2{font-size:1.15em;margin:0 0 8px}
 .stackless-order-consents dl{margin:0}
 .stackless-order-consents dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.12)}
@@ -27,5 +28,9 @@
 @media (max-width:600px){.stackless-order-consents dl>div{grid-template-columns:1fr;gap:2px}.stackless-order-consents dd{text-align:left}}
 .stackless-ce-free-digital .stackless-currency-selector--checkout,.stackless-ce-free-digital .stackless-currency-selector--checkout-block{display:none!important}
 .stackless-ce-hide-country .wp-block-woocommerce-checkout .wc-block-components-address-form__country{display:none!important}
+/* The country is still the first field for WooCommerce, which leaves a gap above every later one. Beside each other, both names are first now. */
+.stackless-ce-hide-country .wp-block-woocommerce-checkout .wc-block-components-address-form .wc-block-components-address-form__first_name,
+.stackless-ce-hide-country .wp-block-woocommerce-checkout :is(.is-medium,.is-large) .wc-block-components-address-form .wc-block-components-address-form__last_name,
+.stackless-ce-hide-country .wp-block-woocommerce-checkout:is(.is-medium,.is-large) .wc-block-components-address-form .wc-block-components-address-form__last_name{margin-top:0}
 
 .stackless-business-address[hidden], .stackless-business-address .optional[hidden] { display: none !important; }

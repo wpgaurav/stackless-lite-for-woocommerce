@@ -86,6 +86,86 @@ final class LeanRules
         return $fields;
     }
 
+    private const LOCATION = ['address_1', 'address_2', 'city', 'state', 'postcode', 'country'];
+
+    /**
+     * A signed-in customer's address after an order whose checkout hid some of its fields. WooCommerce
+     * copies the order's address over the saved one, and a hidden field is empty on the order.
+     *
+     * - A checkout that didn't ask for a street can't replace a saved address: it stays whole.
+     * - With a street on the order, a hidden part (often the state) stays while the parts the customer
+     *   saw are unchanged. After a new address it is unknown, so it stays empty.
+     * - Company and phone don't depend on the place, so a hidden one always stays.
+     *
+     * @param array<string, string> $saved  The customer's stored address.
+     * @param array<string, string> $order  The address about to be saved.
+     * @param string[]              $hidden Field keys the checkout hid.
+     * @return array<string, string> $order with the saved values put back.
+     */
+    public static function keepSaved(array $saved, array $order, array $hidden): array
+    {
+        $value = static function (array $address, string $key): string {
+            return trim((string) ($address[$key] ?? ''));
+        };
+        $empty = static function (string $key) use ($order, $hidden, $value): bool {
+            return in_array($key, $hidden, true) && $value($order, $key) === '';
+        };
+        $out = $order;
+        foreach (array_diff($hidden, self::LOCATION) as $key) {
+            if ($empty($key)) {
+                $out[$key] = (string) ($saved[$key] ?? '');
+            }
+        }
+        if ($empty('address_1')) {
+            $has = array_filter(array_diff(self::LOCATION, ['country']), static function (string $key) use ($saved, $value): bool {
+                return $value($saved, $key) !== '';
+            });
+            foreach ($has ? self::LOCATION : [] as $key) {
+                $out[$key] = (string) ($saved[$key] ?? '');
+            }
+            return $out;
+        }
+        foreach (array_diff(self::LOCATION, $hidden) as $key) {
+            if (strcasecmp($value($order, $key), $value($saved, $key)) !== 0) {
+                return $out;
+            }
+        }
+        foreach (self::LOCATION as $key) {
+            if ($empty($key)) {
+                $out[$key] = (string) ($saved[$key] ?? '');
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * The same for the shipping address. An order that doesn't ship carries a copy of its billing
+     * address there, so where a street was asked the copy gets the parts billing got back.
+     *
+     * @param array<string, string> $saved   The customer's stored shipping address.
+     * @param array<string, string> $order   The shipping address about to be saved.
+     * @param array<string, string> $billing The billing address on the order, before keepSaved().
+     * @param array<string, string> $kept    The billing address after keepSaved().
+     * @param string[]              $hidden
+     * @return array<string, string>
+     */
+    public static function keepSavedShipping(array $saved, array $order, array $billing, array $kept, array $hidden): array
+    {
+        $copy = trim((string) ($order['address_1'] ?? '')) !== '';
+        foreach (self::LOCATION as $key) {
+            $copy = $copy && (string) ($order[$key] ?? '') === (string) ($billing[$key] ?? '');
+        }
+        if (!$copy) {
+            return self::keepSaved($saved, $order, $hidden);
+        }
+        foreach (array_intersect($hidden, array_keys($order)) as $key) {
+            if (trim((string) $order[$key]) === '') {
+                $order[$key] = (string) ($kept[$key] ?? '');
+            }
+        }
+        return $order;
+    }
+
     /**
      * Where the saved country for a hidden country field comes from, in order of preference:
      * a country the buyer entered on this checkout, then a signed-in customer's profile country,
