@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Stackless Lite for WooCommerce\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
-"POT-Creation-Date: 2026-12-17T15:06:59+00:00\n"
-"PO-Revision-Date: 2026-12-17 18:05+0530\n"
+"POT-Creation-Date: 2026-12-22T09:46:19+00:00\n"
+"PO-Revision-Date: 2026-12-22 15:00+0530\n"
 "Last-Translator: Gaurav Tiwari\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
@@ -2730,7 +2730,7 @@ msgstr "Borrar filtros"
 #: includes/Modules/BackInStock/AdminScreen.php:121
 #: includes/Modules/BackInStock/Module.php:646
 #: includes/Modules/CheckoutEnhancements/Admin.php:160
-#: includes/Modules/Wishlist/Module.php:797
+#: includes/Modules/Wishlist/Module.php:813
 msgid "Product"
 msgstr "Producto"
 
@@ -2931,13 +2931,13 @@ msgid "Limits abuse of the form. Store managers are never limited."
 msgstr "Limita el abuso del formulario. Los gestores de la tienda nunca tienen límite."
 
 #: includes/Modules/BackInStock/Module.php:156
-#: includes/Modules/Wishlist/Module.php:485
+#: includes/Modules/Wishlist/Module.php:486
 msgid "Something went wrong. Please try again."
 msgstr "Algo salió mal. Inténtalo de nuevo."
 
 #: includes/Modules/BackInStock/Module.php:268
 #: includes/Modules/SavedCarts/Module.php:225
-#: includes/Modules/Wishlist/Module.php:411
+#: includes/Modules/Wishlist/Module.php:412
 msgid "Your session expired. Please try again."
 msgstr "Tu sesión ha caducado. Inténtalo de nuevo."
 
@@ -2958,8 +2958,8 @@ msgid "Choose a product option and enter a valid email address."
 msgstr "Elige una opción del producto e introduce una dirección de correo electrónico válida."
 
 #: includes/Modules/BackInStock/Module.php:302
-#: includes/Modules/Wishlist/Module.php:321
-#: includes/Modules/Wishlist/Module.php:356
+#: includes/Modules/Wishlist/Module.php:322
+#: includes/Modules/Wishlist/Module.php:357
 msgid "This product is not available."
 msgstr "Este producto no está disponible."
 
@@ -3752,7 +3752,7 @@ msgid "Buy link"
 msgstr "Enlace de compra"
 
 #: includes/Modules/BuyLinks/Admin.php:37
-#: includes/Modules/Wishlist/Module.php:486
+#: includes/Modules/Wishlist/Module.php:487
 msgid "Link copied."
 msgstr "Enlace copiado."
 
@@ -13430,12 +13430,12 @@ msgstr "El cliente disputó este pago (%1$s, motivo: %2$s). Responde en el panel
 
 #: includes/Modules/Wishlist/Module.php:40
 #: includes/Modules/Wishlist/Module.php:70
-#: includes/Modules/Wishlist/Module.php:599
-#: includes/Modules/Wishlist/Module.php:721
+#: includes/Modules/Wishlist/Module.php:600
 #: includes/Modules/Wishlist/Module.php:737
-#: includes/Modules/Wishlist/Module.php:767
-#: includes/Modules/Wishlist/Module.php:777
-#: includes/Modules/Wishlist/Module.php:794 templates/wishlist/list.php:23
+#: includes/Modules/Wishlist/Module.php:753
+#: includes/Modules/Wishlist/Module.php:783
+#: includes/Modules/Wishlist/Module.php:793
+#: includes/Modules/Wishlist/Module.php:810 templates/wishlist/list.php:23
 #: assets/wishlist/wishlist-block.js:13 assets/wishlist/wishlist-block.js:20
 msgid "Wishlist"
 msgstr "Lista de deseos"
@@ -13492,66 +13492,66 @@ msgstr "Pasar al carrito"
 msgid "Remove a product from the wishlist after it is moved to the cart"
 msgstr "Quitar un producto de la lista de deseos después de pasarlo al carrito"
 
-#: includes/Modules/Wishlist/Module.php:325
+#: includes/Modules/Wishlist/Module.php:326
 msgid "Sign in to save products to your wishlist."
 msgstr "Inicia sesión para guardar productos en tu lista de deseos."
 
-#: includes/Modules/Wishlist/Module.php:329
-#: includes/Modules/Wishlist/Module.php:338
+#: includes/Modules/Wishlist/Module.php:330
+#: includes/Modules/Wishlist/Module.php:339
 msgid "Removed from your wishlist."
 msgstr "Eliminado de tu lista de deseos."
 
-#: includes/Modules/Wishlist/Module.php:341
+#: includes/Modules/Wishlist/Module.php:342
 msgid "Your wishlist is full. Remove a product before adding another."
 msgstr "Tu lista de deseos está llena. Elimina un producto antes de añadir otro."
 
-#: includes/Modules/Wishlist/Module.php:344
+#: includes/Modules/Wishlist/Module.php:345
 msgid "Saved to your wishlist."
 msgstr "Guardado en tu lista de deseos."
 
-#: includes/Modules/Wishlist/Module.php:344
+#: includes/Modules/Wishlist/Module.php:345
 msgid "Could not save this product. Please try again."
 msgstr "No se pudo guardar este producto. Inténtalo de nuevo."
 
-#: includes/Modules/Wishlist/Module.php:368
+#: includes/Modules/Wishlist/Module.php:369
 msgid "This product cannot be bought right now."
 msgstr "Este producto no se puede comprar ahora mismo."
 
-#: includes/Modules/Wishlist/Module.php:374
-#: includes/Modules/Wishlist/Module.php:379
-#: includes/Modules/Wishlist/Module.php:385
+#: includes/Modules/Wishlist/Module.php:375
+#: includes/Modules/Wishlist/Module.php:380
+#: includes/Modules/Wishlist/Module.php:386
 msgid "Choose the product options first."
 msgstr "Elige primero las opciones del producto."
 
-#: includes/Modules/Wishlist/Module.php:396
+#: includes/Modules/Wishlist/Module.php:397
 msgid "This product cannot be added to the cart."
 msgstr "Este producto no se puede añadir al carrito."
 
-#: includes/Modules/Wishlist/Module.php:401
+#: includes/Modules/Wishlist/Module.php:402
 msgid "Moved to your cart."
 msgstr "Pasado a tu carrito."
 
-#: includes/Modules/Wishlist/Module.php:429
+#: includes/Modules/Wishlist/Module.php:430
 msgid "A new share link was created. The old link no longer works."
 msgstr "Se creó un nuevo enlace para compartir. El enlace anterior ya no funciona."
 
-#: includes/Modules/Wishlist/Module.php:450
+#: includes/Modules/Wishlist/Module.php:451
 msgid "Your session expired. Reload the page and try again."
 msgstr "Tu sesión caducó. Recarga la página e inténtalo de nuevo."
 
-#: includes/Modules/Wishlist/Module.php:462
+#: includes/Modules/Wishlist/Module.php:463
 msgid "Unknown wishlist action."
 msgstr "Acción de la lista de deseos desconocida."
 
-#: includes/Modules/Wishlist/Module.php:483 templates/wishlist/button.php:16
+#: includes/Modules/Wishlist/Module.php:484 templates/wishlist/button.php:16
 msgid "Save to wishlist"
 msgstr "Guardar en la lista de deseos"
 
-#: includes/Modules/Wishlist/Module.php:484 templates/wishlist/button.php:16
+#: includes/Modules/Wishlist/Module.php:485 templates/wishlist/button.php:16
 msgid "Saved to wishlist"
 msgstr "Guardado en la lista de deseos"
 
-#: includes/Modules/Wishlist/Module.php:651
+#: includes/Modules/Wishlist/Module.php:652
 msgid "This wishlist link is no longer available."
 msgstr "Este enlace de la lista de deseos ya no está disponible."
 

@@ -156,6 +156,7 @@ class Module extends \Stackless\Core\Module
 
         // My Account tab.
         add_filter('woocommerce_get_query_vars', [$this, 'queryVars']);
+        add_action('parse_request', [$this, 'shareRequest'], 1);
         add_filter('woocommerce_account_menu_items', [$this, 'menuItems']);
         add_action('woocommerce_account_' . self::ENDPOINT_KEY . '_endpoint', [$this, 'accountEndpoint']);
         add_filter('woocommerce_endpoint_' . self::ENDPOINT_KEY . '_title', [$this, 'endpointTitle']);
@@ -705,6 +706,21 @@ class Module extends \Stackless\Core\Module
             $vars[self::ENDPOINT_KEY] = $slug;
         }
         return (array) $vars;
+    }
+
+    /**
+     * A share link is /page/?wishlist=KEY. With the My Account endpoint also called "wishlist",
+     * WooCommerce reads it as that endpoint on the wrong page and answers 404.
+     *
+     * @param mixed $wp
+     */
+    public function shareRequest($wp): void
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only link.
+        $key = isset($_GET['wishlist']) && is_string($_GET['wishlist']) ? sanitize_text_field(wp_unslash($_GET['wishlist'])) : '';
+        if ($wp instanceof \WP && $this->endpointSlug() === 'wishlist' && preg_match('/^[A-Za-z0-9]{20}$/', $key)) {
+            unset($wp->query_vars[self::ENDPOINT_KEY], $wp->query_vars['wishlist']);
+        }
     }
 
     private function endpointSlug(): string

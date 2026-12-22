@@ -389,6 +389,22 @@ function stackless_agent(string $command, array $input = []): array
  * Templates
  * ------------------------------------------------------------------------- */
 
+/**
+ * Whether the money for an order has arrived. Pay-on-delivery orders go to Processing, which
+ * WooCommerce counts as paid, before anyone has paid; they count once they are Completed or have a
+ * paid date.
+ */
+function stackless_order_payment_received(\WC_Order $order): bool
+{
+    $received = (bool) $order->get_date_paid()
+        || ($order->is_paid() && ($order->get_payment_method() !== 'cod' || $order->has_status('completed')));
+    /**
+     * @param bool      $received
+     * @param \WC_Order $order
+     */
+    return (bool) apply_filters('stackless_order_payment_received', $received, $order);
+}
+
 /** Load a template, overridable from the theme at /stackless/{name}. */
 function stackless_get_template(string $name, array $args = []): void
 {

@@ -36,6 +36,7 @@ final class Plugin
         Assets::register();
         OrderQuery::boot();
         LiveStore::boot();
+        CartUpdates::boot();
         $this->modules->discover();
         Installer::maybeUpgrade($this->modules);
         OptionCache::prime($this->modules);

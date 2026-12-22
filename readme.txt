@@ -2,11 +2,11 @@
 Contributors: gauravtiwari
 Tags: woocommerce, stripe, paypal, wishlist, back in stock
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.4
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,9 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.7.1 =
+* Fix: text typed at the Checkout block no longer disappears while a custom price updates the cart.
 
 = 2.7.0 =
 * Improve email previews, show unsaved changes and handle missing placeholders.
