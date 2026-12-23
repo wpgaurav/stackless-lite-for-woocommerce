@@ -133,7 +133,7 @@ final class Health
                 /* translators: %d: number of orders */
                 'title' => sprintf(_n('%d Braintree charge needs a look', '%d Braintree charges need a look', count($waiting), 'stackless-lite'), count($waiting)),
                 /* translators: %s: order numbers */
-                'detail' => sprintf(__('These orders wait on a charge with no known result or a payment that does not match, so they are not charged again: %s', 'stackless-lite'), implode(', ', $waiting)),
+                'detail' => sprintf(_n('This order waits on a charge with no known result or a payment that does not match, so it is not charged again: %s', 'These orders wait on a charge with no known result or a payment that does not match, so they are not charged again: %s', count($waiting), 'stackless-lite'), implode(', ', $waiting)),
                 'url' => admin_url('admin.php?page=wc-orders'),
             ];
         }

@@ -69,7 +69,7 @@ final class Health
                 /* translators: %d: number of orders */
                 'title' => sprintf(_n('%d Revolut charge has been unresolved for over two days', '%d Revolut charges have been unresolved for over two days', count($stuck), 'stackless-lite'), count($stuck)),
                 /* translators: %s: order numbers */
-                'detail' => sprintf(__('Check these orders in Revolut Business before charging them another way: %s', 'stackless-lite'), implode(', ', $stuck)),
+                'detail' => sprintf(_n('Check this order in Revolut Business before charging it another way: %s', 'Check these orders in Revolut Business before charging them another way: %s', count($stuck), 'stackless-lite'), implode(', ', $stuck)),
                 'url' => Platform::ordersUrl(),
             ];
         }

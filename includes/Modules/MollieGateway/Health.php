@@ -77,7 +77,7 @@ final class Health
                 /* translators: %d: number of orders */
                 'title' => sprintf(_n('%d Mollie charge has been pending for over two weeks', '%d Mollie charges have been pending for over two weeks', count($stuck), 'stackless-lite'), count($stuck)),
                 /* translators: %s: order numbers */
-                'detail' => sprintf(__('Check these orders in Mollie: %s', 'stackless-lite'), implode(', ', $stuck)),
+                'detail' => sprintf(_n('Check this order in Mollie: %s', 'Check these orders in Mollie: %s', count($stuck), 'stackless-lite'), implode(', ', $stuck)),
                 'url' => admin_url('admin.php?page=wc-orders&status=wc-pending'),
             ];
         }

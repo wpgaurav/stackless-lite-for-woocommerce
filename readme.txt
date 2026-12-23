@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.4
-Stable tag: 2.7.5
+Stable tag: 2.7.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,9 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.7.6 =
+* Fix: a module's page in My Account opens as soon as the module is on, and after you change the page's address. Before, customers could get a 404 until someone opened a Stackless screen. This affected Saved carts and Wishlist. A store that has the 404 is repaired by this update.
 
 = 2.7.5 =
 * Fix: with pay on delivery, a service product shows its instructions and booking link once the order is paid or completed. Before, customers saw them as soon as the order was placed. The "Before payment" note now shows without saving the settings first.

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackless Lite for WooCommerce 2.7.5\n"
+"Project-Id-Version: Stackless Lite for WooCommerce 2.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/wpgaurav/stackless-lite-for-woocommerce/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T04:04:58+00:00\n"
+"POT-Creation-Date: 2026-12-23T17:14:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackless-lite\n"
@@ -117,7 +117,7 @@ msgid "Renames the add to cart button for this product only."
 msgstr ""
 
 #: includes/Admin/Documentation.php:182
-#: includes/Admin/SettingsPage.php:261
+#: includes/Admin/SettingsPage.php:262
 #: includes/Lite/ProCatalog.php:25
 #: includes/Modules/BraintreeGateway/Gateway.php:151
 #: includes/Modules/BuyLinks/Admin.php:83
@@ -210,7 +210,7 @@ msgid "Help"
 msgstr ""
 
 #: includes/Admin/Documentation.php:277
-#: includes/Admin/SettingsPage.php:91
+#: includes/Admin/SettingsPage.php:92
 #: includes/Admin/UI.php:302
 #: includes/Admin/UI.php:393
 #: includes/Core/WebhookSetup.php:51
@@ -282,7 +282,7 @@ msgstr ""
 
 #: includes/Admin/EmailTemplates.php:205
 #: includes/Admin/EmailTemplates.php:214
-#: includes/Admin/SettingsPage.php:115
+#: includes/Admin/SettingsPage.php:116
 #: includes/Modules/ServiceProducts/Module.php:66
 msgid "Emails"
 msgstr ""
@@ -325,19 +325,19 @@ msgid "Emails appear here when a module that sends them is on, such as Back-in-s
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:287
-#: includes/Admin/SettingsPage.php:489
+#: includes/Admin/SettingsPage.php:480
 msgid "Open Dashboard"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
 #: includes/Admin/EmailTemplates.php:446
-#: includes/Admin/SettingsPage.php:603
+#: includes/Admin/SettingsPage.php:594
 #: includes/Modules/BackInStock/Module.php:647
 msgid "Email"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
-#: includes/Admin/SettingsPage.php:603
+#: includes/Admin/SettingsPage.php:594
 msgid "Recipient"
 msgstr ""
 
@@ -346,7 +346,7 @@ msgid "Wording"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:299
-#: includes/Admin/SettingsPage.php:603
+#: includes/Admin/SettingsPage.php:594
 msgid "Actions"
 msgstr ""
 
@@ -363,9 +363,9 @@ msgid "Turned off in WooCommerce → Settings → Emails"
 msgstr ""
 
 #: includes/Admin/EmailTemplates.php:315
-#: includes/Admin/SettingsPage.php:192
-#: includes/Admin/SettingsPage.php:325
-#: includes/Admin/SettingsPage.php:612
+#: includes/Admin/SettingsPage.php:193
+#: includes/Admin/SettingsPage.php:317
+#: includes/Admin/SettingsPage.php:603
 #: includes/Modules/BraintreeGateway/Gateway.php:162
 msgid "Off"
 msgstr ""
@@ -657,234 +657,234 @@ msgstr ""
 msgid "Sends what you see, saved or not, to %s."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:79
-#: includes/Admin/SettingsPage.php:458
-#: includes/Admin/SettingsPage.php:459
-#: includes/Admin/SettingsPage.php:461
+#: includes/Admin/SettingsPage.php:80
+#: includes/Admin/SettingsPage.php:449
+#: includes/Admin/SettingsPage.php:450
+#: includes/Admin/SettingsPage.php:452
 msgid "Modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:91
+#: includes/Admin/SettingsPage.php:92
 msgid "Changelog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:101
 #: includes/Admin/SettingsPage.php:102
-#: includes/Admin/SettingsPage.php:318
+#: includes/Admin/SettingsPage.php:103
+#: includes/Admin/SettingsPage.php:310
 #: includes/Admin/UI.php:368
 #: includes/Modules/GatewayTools/Module.php:99
 msgid "Stackless"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:109
+#: includes/Admin/SettingsPage.php:110
 msgid "Stackless modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:109
+#: includes/Admin/SettingsPage.php:110
 #: includes/Admin/UI.php:356
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:114
+#: includes/Admin/SettingsPage.php:115
 msgid "Stackless settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:114
-#: includes/Admin/SettingsPage.php:394
-#: includes/Admin/SettingsPage.php:428
+#: includes/Admin/SettingsPage.php:115
+#: includes/Admin/SettingsPage.php:386
+#: includes/Admin/SettingsPage.php:419
 #: includes/Admin/UI.php:280
 #: includes/Admin/UI.php:357
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:117
-#: includes/Admin/SettingsPage.php:152
+#: includes/Admin/SettingsPage.php:118
+#: includes/Admin/SettingsPage.php:153
 msgid "Stackless license"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:117
-#: includes/Admin/SettingsPage.php:529
+#: includes/Admin/SettingsPage.php:118
+#: includes/Admin/SettingsPage.php:520
 #: includes/Admin/UI.php:360
 #: includes/Modules/ProductEnhancements/Fields.php:39
 msgid "License"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:191
-#: includes/Admin/SettingsPage.php:325
-#: includes/Admin/SettingsPage.php:612
+#: includes/Admin/SettingsPage.php:192
+#: includes/Admin/SettingsPage.php:317
+#: includes/Admin/SettingsPage.php:603
 msgid "On"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:193
-#: includes/Admin/SettingsPage.php:225
+#: includes/Admin/SettingsPage.php:194
+#: includes/Admin/SettingsPage.php:226
 msgid "Could not save. Reload and try again."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:195
+#: includes/Admin/SettingsPage.php:196
 #, php-format
 msgid "%s is on."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:197
+#: includes/Admin/SettingsPage.php:198
 #, php-format
 msgid "%s is off."
 msgstr ""
 
 #. translators: 1: enabled count, 2: total
-#: includes/Admin/SettingsPage.php:199
-#: includes/Admin/SettingsPage.php:330
+#: includes/Admin/SettingsPage.php:200
+#: includes/Admin/SettingsPage.php:322
 #, php-format
 msgid "%1$d of %2$d on"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:200
+#: includes/Admin/SettingsPage.php:201
 #: includes/Admin/UI.php:447
 msgid "Copied"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:211
+#: includes/Admin/SettingsPage.php:212
 msgid "You are not allowed to change modules."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:216
+#: includes/Admin/SettingsPage.php:217
 #: includes/Core/ModuleRegistry.php:203
 msgid "Unknown module."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:259
+#: includes/Admin/SettingsPage.php:260
 #: includes/Lite/ProCatalog.php:24
 #: includes/Lite/ProCatalog.php:56
 #: includes/Modules/RazorpayGateway/Gateway.php:147
 msgid "Subscriptions"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:260
+#: includes/Admin/SettingsPage.php:261
 #: includes/Modules/PayPalGateway/Gateway.php:153
 msgid "Payments"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:262
+#: includes/Admin/SettingsPage.php:263
 #: includes/Lite/ProCatalog.php:26
 msgid "Sales & invoices"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:263
+#: includes/Admin/SettingsPage.php:264
 #: includes/Lite/ProCatalog.php:27
 msgid "Currency"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:264
+#: includes/Admin/SettingsPage.php:265
 #: includes/Lite/ProCatalog.php:28
 msgid "Access & licensing"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:265
+#: includes/Admin/SettingsPage.php:266
 #: includes/Lite/ProCatalog.php:29
 msgid "Catalog"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:266
+#: includes/Admin/SettingsPage.php:267
 #: includes/Lite/ProCatalog.php:30
 msgid "Store tools"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:267
+#: includes/Admin/SettingsPage.php:268
 #: includes/Lite/ProCatalog.php:31
 #: includes/Modules/WooCommerceOptimizer/Module.php:59
 msgid "Admin"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:298
+#: includes/Admin/SettingsPage.php:299
 msgid "Settings saved."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:318
+#: includes/Admin/SettingsPage.php:310
 msgid "Switch on only the modules you use. Disabled modules do not start their features."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:322
-#: includes/Admin/SettingsPage.php:323
+#: includes/Admin/SettingsPage.php:314
+#: includes/Admin/SettingsPage.php:315
 msgid "Search modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:324
+#: includes/Admin/SettingsPage.php:316
 msgid "Filter modules"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:325
+#: includes/Admin/SettingsPage.php:317
 msgid "All"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:345
+#: includes/Admin/SettingsPage.php:337
 msgid "No modules match your search."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:371
+#: includes/Admin/SettingsPage.php:363
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:379
+#: includes/Admin/SettingsPage.php:371
 #: includes/Admin/UI.php:392
 msgid "Docs"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:387
+#: includes/Admin/SettingsPage.php:379
 #: includes/Modules/BuyLinks/Admin.php:83
 #: includes/Modules/PayPalGateway/Disputes.php:107
 msgid "Open"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:428
+#: includes/Admin/SettingsPage.php:419
 msgid "Configure the modules you have switched on."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:469
+#: includes/Admin/SettingsPage.php:460
 msgid "That module is switched off or has no settings."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:484
+#: includes/Admin/SettingsPage.php:475
 msgid "Nothing to set up here yet"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:484
+#: includes/Admin/SettingsPage.php:475
 msgid "Settings appear here when a feature that has them is switched on."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:487
+#: includes/Admin/SettingsPage.php:478
 msgid "No module settings yet"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:488
+#: includes/Admin/SettingsPage.php:479
 msgid "Switch on a module from the Dashboard to configure it here."
 msgstr ""
 
 #. translators: %s: module name
-#: includes/Admin/SettingsPage.php:499
+#: includes/Admin/SettingsPage.php:490
 #, php-format
 msgid "How to set up %s"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:517
+#: includes/Admin/SettingsPage.php:508
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:529
+#: includes/Admin/SettingsPage.php:520
 msgid "Activate your license for automatic updates and support. Every feature works without it."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:542
+#: includes/Admin/SettingsPage.php:533
 msgid "Turn on the License & Updates module on the Dashboard to manage your license."
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:603
+#: includes/Admin/SettingsPage.php:594
 msgid "Module"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:603
+#: includes/Admin/SettingsPage.php:594
 #: includes/Modules/BackInStock/AdminScreen.php:110
 #: includes/Modules/BackInStock/Module.php:648
 #: includes/Modules/PayPalGateway/DisputeAdmin.php:51
@@ -892,11 +892,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:607
+#: includes/Admin/SettingsPage.php:598
 msgid "Customer"
 msgstr ""
 
-#: includes/Admin/SettingsPage.php:613
+#: includes/Admin/SettingsPage.php:604
 #: includes/Modules/GatewayTools/Module.php:189
 msgid "Manage"
 msgstr ""
@@ -2395,8 +2395,10 @@ msgstr[1] ""
 #. translators: %s: order numbers
 #: includes/Modules/AirwallexGateway/Health.php:96
 #, php-format
-msgid "Check these in Airwallex before charging again: %s"
-msgstr ""
+msgid "Check this order in Airwallex before charging it again: %s"
+msgid_plural "Check these in Airwallex before charging again: %s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: number of events
 #: includes/Modules/AirwallexGateway/Health.php:105
@@ -3518,8 +3520,10 @@ msgstr[1] ""
 #. translators: %s: order numbers
 #: includes/Modules/BraintreeGateway/Health.php:136
 #, php-format
-msgid "These orders wait on a charge with no known result or a payment that does not match, so they are not charged again: %s"
-msgstr ""
+msgid "This order waits on a charge with no known result or a payment that does not match, so it is not charged again: %s"
+msgid_plural "These orders wait on a charge with no known result or a payment that does not match, so they are not charged again: %s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: number of orders
 #: includes/Modules/BraintreeGateway/Health.php:147
@@ -7033,8 +7037,10 @@ msgstr[1] ""
 #. translators: %s: order numbers
 #: includes/Modules/MollieGateway/Health.php:80
 #, php-format
-msgid "Check these orders in Mollie: %s"
-msgstr ""
+msgid "Check this order in Mollie: %s"
+msgid_plural "Check these orders in Mollie: %s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: number of events
 #: includes/Modules/MollieGateway/Health.php:89
@@ -10794,8 +10800,10 @@ msgstr[1] ""
 #. translators: %s: order numbers
 #: includes/Modules/RazorpayGateway/Health.php:87
 #, php-format
-msgid "Check these orders in the Razorpay dashboard and make sure the webhook is active: %s"
-msgstr ""
+msgid "Check this order in the Razorpay dashboard and make sure the webhook is active: %s"
+msgid_plural "Check these orders in the Razorpay dashboard and make sure the webhook is active: %s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: number of events
 #: includes/Modules/RazorpayGateway/Health.php:96
@@ -11257,8 +11265,10 @@ msgstr[1] ""
 #. translators: %s: order numbers
 #: includes/Modules/RevolutGateway/Health.php:72
 #, php-format
-msgid "Check these orders in Revolut Business before charging them another way: %s"
-msgstr ""
+msgid "Check this order in Revolut Business before charging it another way: %s"
+msgid_plural "Check these orders in Revolut Business before charging them another way: %s"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %d: number of orders
 #: includes/Modules/RevolutGateway/Health.php:81

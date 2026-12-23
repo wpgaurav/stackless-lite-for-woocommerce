@@ -84,7 +84,7 @@ final class Health
                 /* translators: %d: number of orders */
                 'title' => sprintf(_n('%d Razorpay debit has been pending for over five days', '%d Razorpay debits have been pending for over five days', count($stuck), 'stackless-lite'), count($stuck)),
                 /* translators: %s: order numbers */
-                'detail' => sprintf(__('Check these orders in the Razorpay dashboard and make sure the webhook is active: %s', 'stackless-lite'), implode(', ', $stuck)),
+                'detail' => sprintf(_n('Check this order in the Razorpay dashboard and make sure the webhook is active: %s', 'Check these orders in the Razorpay dashboard and make sure the webhook is active: %s', count($stuck), 'stackless-lite'), implode(', ', $stuck)),
                 'url' => admin_url('admin.php?page=wc-orders&status=wc-pending'),
             ];
         }

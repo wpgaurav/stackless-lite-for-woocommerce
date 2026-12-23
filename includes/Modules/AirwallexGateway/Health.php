@@ -93,7 +93,7 @@ final class Health
                 /* translators: %d: number of orders */
                 'title' => sprintf(_n('%d Airwallex charge has had no result for over two days', '%d Airwallex charges have had no result for over two days', count($stuck), 'stackless-lite'), count($stuck)),
                 /* translators: %s: order numbers */
-                'detail' => sprintf(__('Check these in Airwallex before charging again: %s', 'stackless-lite'), implode(', ', $stuck)),
+                'detail' => sprintf(_n('Check this order in Airwallex before charging it again: %s', 'Check these in Airwallex before charging again: %s', count($stuck), 'stackless-lite'), implode(', ', $stuck)),
                 'url' => OrderLists::url(),
             ];
         }

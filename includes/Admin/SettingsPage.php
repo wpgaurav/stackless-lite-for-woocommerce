@@ -5,6 +5,7 @@ namespace Stackless\Admin;
 use Stackless\Core\Module;
 use Stackless\Core\ModuleRegistry;
 use Stackless\Core\OptionCache;
+use Stackless\Core\Rewrites;
 
 defined('ABSPATH') || exit;
 
@@ -224,7 +225,6 @@ final class SettingsPage
             \Stackless\Core\Logger::log($id, 'Toggle failed: ' . $error->getMessage(), 'error');
             wp_send_json_error(['message' => __('Could not save. Reload and try again.', 'stackless-lite')], 503);
         }
-        update_option('stackless_flush_rewrite', 1);
         wp_send_json_success([
             'enabled' => $on,
             'settingsUrl' => ($on && $module->settingsFields()) ? self::url($id) : '',
@@ -246,6 +246,7 @@ final class SettingsPage
         }
         \WC_Admin_Settings::save_fields($module->settingsFields());
         OptionCache::flush(); // a module's fields can depend on its saved settings
+        Rewrites::refreshSoon(); // the address of an account page is a setting
         do_action('stackless_settings_saved_' . $module->id());
         wp_safe_redirect(self::url($id, ['updated' => '1']));
         exit;
@@ -299,19 +300,10 @@ final class SettingsPage
         }
     }
 
-    private function maybeFlush(): void
-    {
-        if (get_option('stackless_flush_rewrite')) {
-            delete_option('stackless_flush_rewrite');
-            flush_rewrite_rules(false);
-        }
-    }
-
     /* ---------------------------- Dashboard --------------------------- */
 
     public function renderDashboard(): void
     {
-        $this->maybeFlush();
         $all = $this->modules->all();
         $enabled = count($this->modules->enabledIds());
         echo '<div class="wrap stackless-admin stackless-screen stackless-dashboard">';
@@ -401,7 +393,6 @@ final class SettingsPage
 
     public function renderSettings(): void
     {
-        $this->maybeFlush();
         $configurable = $this->byGroup(function (Module $m) {
             return $m->id() !== self::LICENSE_MODULE && $this->modules->isEnabled($m->id()) && $m->settingsFields();
         });

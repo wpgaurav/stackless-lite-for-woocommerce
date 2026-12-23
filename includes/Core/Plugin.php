@@ -41,6 +41,7 @@ final class Plugin
         Installer::maybeUpgrade($this->modules);
         OptionCache::prime($this->modules);
         $this->modules->bootEnabled();
+        Rewrites::boot($this->modules);
 
         if (is_admin()) {
             (new \Stackless\Admin\SettingsPage($this->modules))->register();
