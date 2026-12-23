@@ -95,6 +95,7 @@ class Module extends \Stackless\Core\Module
             add_action('woocommerce_after_cart', [$this, 'cartForm']);
             add_filter('render_block_woocommerce/cart', [$this, 'cartBlockForm'], 10, 2);
         }
+        add_filter('render_block_woocommerce/cart', [$this, 'cartBlockNotices'], 5);
 
         add_filter('wp_privacy_personal_data_exporters', [$this, 'registerExporter']);
         add_filter('wp_privacy_personal_data_erasers', [$this, 'registerEraser']);
@@ -215,7 +216,8 @@ class Module extends \Stackless\Core\Module
         if (empty($_POST['stackless_saved_carts_op']) || empty($_POST['_stackless_saved_carts_nonce'])) {
             return;
         }
-        $back = wp_get_referer() ?: wc_get_page_permalink('myaccount');
+        // The raw referer: the forms post to their own page, and wp_get_referer() is empty for that.
+        $back = wp_validate_redirect((string) wp_get_raw_referer(), '') ?: ($this->accountUrl() ?: wc_get_page_permalink('myaccount'));
         if (!is_user_logged_in()) {
             wc_add_notice(__('Sign in to manage saved carts.', 'stackless-lite'), 'error');
             wp_safe_redirect($back);
@@ -439,6 +441,21 @@ class Module extends \Stackless\Core\Module
     public function cartBlockForm($content, $parsed = []): string
     {
         return $content . $this->saveForm();
+    }
+
+    /**
+     * Restore cart and Order again send the customer to the cart with a message. The Cart block
+     * doesn't print waiting messages, so they turned up on the next account page instead.
+     *
+     * @param mixed $content
+     */
+    public function cartBlockNotices($content): string
+    {
+        $content = (string) $content;
+        if (is_admin() || !function_exists('wc_notice_count') || !wc_notice_count()) {
+            return $content;
+        }
+        return '<div class="woocommerce">' . wc_print_notices(true) . '</div>' . $content;
     }
 
     /* ------------------------------------------------------------------

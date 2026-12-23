@@ -246,8 +246,7 @@ final class ProductCheckout
         foreach (self::gateways($chosen) as $id => $gateway) {
             echo '<li><label><input type="checkbox" name="stackless_checkout_methods[]" value="' . esc_attr($id) . '" ' . checked(in_array($id, $chosen, true), true, false) . '> ' . esc_html($gateway['title']) . ($gateway['enabled'] ? '' : ' <em>(' . esc_html__('off', 'stackless-lite') . ')</em>') . '</label></li>';
         }
-        echo '</ul></fieldset>';
-        echo '<p class="form-field description" style="margin-top:0">' . esc_html__('Leave all unticked to allow every payment method. If a cart has products with different choices, buyers see only the methods they all allow.', 'stackless-lite') . '</p>';
+        echo '</ul><span class="description">' . esc_html__('Leave all unticked to allow every payment method. If a cart has products with different choices, buyers see only the methods they all allow.', 'stackless-lite') . '</span></fieldset>';
         woocommerce_wp_text_input([
             'id' => 'stackless_checkout_thank_you_url',
             'label' => __('After payment, send buyers to', 'stackless-lite'),

@@ -475,6 +475,14 @@ final class SettingsPage
 
     private function noSettings(): string
     {
+        /**
+         * Whether this user can open the module Dashboard. White label closes it to the client.
+         *
+         * @param bool $open
+         */
+        if (!apply_filters('stackless_dashboard_open', true)) {
+            return UI::emptyState(__('Nothing to set up here yet', 'stackless-lite'), __('Settings appear here when a feature that has them is switched on.', 'stackless-lite'));
+        }
         return UI::emptyState(
             __('No module settings yet', 'stackless-lite'),
             __('Switch on a module from the Dashboard to configure it here.', 'stackless-lite'),

@@ -58,7 +58,7 @@ final class Module extends \Stackless\Core\Module
         ];
         foreach ($this->types() as $key => $label) {
             $fields[] = ['type' => 'text', 'id' => $p . $key . '_loop', 'title' => $label, 'desc' => __('Shop grids and product blocks', 'stackless-lite'), 'placeholder' => $this->placeholder($key, 'loop'), 'css' => 'min-width:260px'];
-            $fields[] = ['type' => 'text', 'id' => $p . $key . '_single', 'title' => '', 'desc' => __('Product page', 'stackless-lite'), 'placeholder' => $this->placeholder($key, 'single'), 'css' => 'min-width:260px'];
+            $fields[] = ['type' => 'text', 'id' => $p . $key . '_single', 'title' => '', 'desc' => $key === 'out_of_stock' ? __('Product page. WooCommerce shows no button there for a sold-out simple product.', 'stackless-lite') : __('Product page', 'stackless-lite'), 'placeholder' => $this->placeholder($key, 'single'), 'css' => 'min-width:260px'];
         }
         $fields[] = ['type' => 'sectionend', 'id' => $p . 'section'];
         return $fields;

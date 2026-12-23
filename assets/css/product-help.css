@@ -94,6 +94,14 @@ body.stackless-wr .woocommerce_options_panel p.form-field:has(> strong:first-chi
 body.stackless-wr .woocommerce_options_panel p.form-field:has(> strong:first-child) > .woocommerce-help-tip.stackless-wr-help-tip--inline { display: none; }
 #woocommerce-product-data .stackless-provider-ids__help { display: flex; align-items: center; gap: 8px; padding: 4px 24px 8px calc(24px + var(--swr-label-w, 184px) + var(--swr-label-gap, 16px)); }
 
+/* Checkout tab: the hint under the payment methods. */
+#stackless_checkout_options fieldset.form-field > .description { display: block; clear: both; margin: 0; line-height: 1.5; }
+/* Labels that take two lines: WooCommerce gives each line the height of the field. */
+#woocommerce-product-data .form-field:is(.stackless_checkout_thank_you_url_field, ._stackless_custom_cart_text_single_field) > label { padding-top: 3px; line-height: 1.4; }
+/* A hint in a row of its own keeps to the field column. */
+.woocommerce_options_panel p.form-field.stackless-field-hint { display: block; margin: 0 0 12px; line-height: 1.5; }
+body.stackless-wr .woocommerce_options_panel p.form-field.stackless-field-hint { min-height: 0; padding-left: calc(var(--swr-row-pad-x) + var(--swr-label-w) + var(--swr-label-gap)) !important; }
+
 /* Licensing → per-variation terms */
 #woocommerce-product-data .stackless-sl-variations__wrap { padding: 4px 24px 8px; overflow-x: auto; }
 #woocommerce-product-data .stackless-sl-variations__table { border: 1px solid #dcdcde; border-radius: 2px; border-collapse: separate; border-spacing: 0; box-shadow: none; }

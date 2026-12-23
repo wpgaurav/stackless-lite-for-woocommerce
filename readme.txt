@@ -6,7 +6,7 @@ Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.9
 WC tested up to: 11.4
-Stable tag: 2.7.4
+Stable tag: 2.7.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,12 @@ Yes. Every module that touches the cart or checkout supports the Cart and Checko
 Through the normal WordPress update screens, from gauravtiwari.org. No license key or account is needed.
 
 == Changelog ==
+
+= 2.7.5 =
+* Fix: with pay on delivery, a service product shows its instructions and booking link once the order is paid or completed. Before, customers saw them as soon as the order was placed. The "Before payment" note now shows without saving the settings first.
+* Fix: after Restore cart, the Cart block says the cart is back and names any product that was left out. Removing a saved cart, or a save that fails, keeps the customer on the Saved carts tab.
+* Fix: the Cart and Checkout blocks show a product's own free price text, not only the store's.
+* Improved: hints and long labels line up on the product screen, affiliate buttons have space below them, and the settings for sold count, custom Add to cart text and free price text are clearer.
 
 = 2.7.4 =
 * Fix: the shorter checkout no longer erases a signed-in customer's saved address. When the Checkout block hid address fields on an order, those fields were emptied in the customer's account too: often the state, or the whole address with "Hide fields" on. They now keep what was saved. Addresses that were already erased don't come back, so those customers need to enter them again.

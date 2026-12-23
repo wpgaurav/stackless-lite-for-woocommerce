@@ -40,6 +40,12 @@ class Module extends \Stackless\Core\Module
         return 'store';
     }
 
+    /** Shown on unpaid orders until the store changes it. */
+    private static function pendingNote(): string
+    {
+        return __('Instructions for your service appear here as soon as your payment is confirmed.', 'stackless-lite');
+    }
+
     public function settingsFields(): array
     {
         return [
@@ -67,7 +73,8 @@ class Module extends \Stackless\Core\Module
                 'title' => __('Before payment', 'stackless-lite'),
                 'desc' => __('Shown instead of the instructions while an order is unpaid (for example bank transfer). Leave empty to show nothing.', 'stackless-lite'),
                 'desc_tip' => true,
-                'default' => __('Instructions for your service appear here as soon as your payment is confirmed.', 'stackless-lite'),
+                'css' => 'width:100%;max-width:640px',
+                'default' => self::pendingNote(),
             ],
             ['type' => 'sectionend', 'id' => 'stackless_service_products_options'],
         ];
@@ -163,6 +170,7 @@ class Module extends \Stackless\Core\Module
     {
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
         if ($screen && $screen->id === 'product') {
+            wp_enqueue_style('stackless-service_products-admin', STACKLESS_PLUGIN_URL . 'assets/service_products/admin.css', [], STACKLESS_VERSION);
             wp_enqueue_script('stackless-service_products-admin', STACKLESS_PLUGIN_URL . 'assets/service_products/admin.js', ['jquery'], STACKLESS_VERSION, true);
         }
     }
@@ -176,15 +184,17 @@ class Module extends \Stackless\Core\Module
         }
         echo '<div id="stackless_service_data" class="panel woocommerce_options_panel hidden">';
         echo \Stackless\Admin\Documentation::helpField('service_products'); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in Documentation::link().
-        echo '<div class="options_group"><p class="form-field"><label for="stackless_service_instructions">' . esc_html__('After-payment instructions', 'stackless-lite') . '</label></p><div style="padding:0 20px 12px 162px;">';
+        echo '<div class="options_group stackless-service-instructions"><p class="form-field"><label for="stackless_service_instructions">' . esc_html__('After-payment instructions', 'stackless-lite') . '</label></p><div class="stackless-service-instructions__editor">';
         wp_editor((string) $product->get_meta(self::META_INSTRUCTIONS, true), 'stackless_service_instructions', [
             'textarea_name' => 'stackless_service_instructions',
             'textarea_rows' => 8,
+            // The tab is hidden while the editor starts, so it can't measure its rows.
+            'editor_height' => 200,
             'media_buttons' => false,
             'teeny' => true,
         ]);
         echo '<p class="description">' . esc_html__('How the customer books, sends a brief or receives the service. Shown on the thank-you page, in paid order emails and in My Account once the order is paid.', 'stackless-lite') . '</p></div></div>';
-        echo '<div class="options_group">';
+        echo '<div class="options_group stackless-service-link">';
         woocommerce_wp_text_input([
             'id' => 'stackless_service_link',
             'value' => (string) $product->get_meta(self::META_LINK, true),
@@ -315,8 +325,8 @@ class Module extends \Stackless\Core\Module
             return;
         }
         $this->printed[$order->get_id()] = true;
-        if (!$order->is_paid()) {
-            $note = (string) $this->option('pending_note', '');
+        if (!stackless_order_payment_received($order)) {
+            $note = (string) $this->option('pending_note', self::pendingNote());
             if ($note !== '' && !$order->has_status(['cancelled', 'failed', 'refunded']) && $this->hasServices($order)) {
                 echo '<p class="stackless-service-pending woocommerce-info">' . esc_html($note) . '</p>';
             }
@@ -341,7 +351,7 @@ class Module extends \Stackless\Core\Module
             return;
         }
         $id = $email instanceof \WC_Email ? (string) $email->id : '';
-        if (!in_array($id, ['customer_processing_order', 'customer_completed_order', 'customer_invoice', 'customer_note'], true) || !$order->is_paid()) {
+        if (!in_array($id, ['customer_processing_order', 'customer_completed_order', 'customer_invoice', 'customer_note'], true) || !stackless_order_payment_received($order)) {
             return;
         }
         $blocks = $this->blocks($order);

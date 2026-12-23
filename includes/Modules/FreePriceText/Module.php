@@ -45,7 +45,7 @@ final class Module extends \Stackless\Core\Module
         $p = 'stackless_free_price_text_';
         return [
             ['type' => 'title', 'id' => $p . 'section', 'title' => __('Free price text', 'stackless-lite'), 'desc' => __('Products with a price of exactly zero show this text instead. Products with no price at all are left alone, because WooCommerce cannot sell them.', 'stackless-lite')],
-            ['type' => 'text', 'id' => $p . 'text', 'title' => __('Text', 'stackless-lite'), 'default' => __('Free', 'stackless-lite'), 'desc_tip' => __('Shown in place of the zero price. Each product can override it under Product data → General.', 'stackless-lite'), 'css' => 'min-width:260px'],
+            ['type' => 'text', 'id' => $p . 'text', 'title' => __('Text', 'stackless-lite'), 'default' => __('Free', 'stackless-lite'), 'desc_tip' => __('Shown in place of the zero price. Each product can override it under Product data → Advanced.', 'stackless-lite'), 'css' => 'min-width:260px'],
             ['type' => 'checkbox', 'id' => $p . 'ranges', 'title' => __('Price ranges', 'stackless-lite'), 'desc' => __('Use the text at the low end of a range, for example "Free – $19"', 'stackless-lite'), 'default' => 'yes'],
             ['type' => 'checkbox', 'id' => $p . 'show_regular', 'title' => __('Free on sale', 'stackless-lite'), 'desc' => __('Keep the regular price struck through when a sale makes the product free', 'stackless-lite'), 'default' => 'yes'],
             ['type' => 'checkbox', 'id' => $p . 'cart', 'title' => __('Cart and checkout', 'stackless-lite'), 'desc' => __('Also show the text for free items in the cart, mini-cart, checkout and order details', 'stackless-lite'), 'default' => 'yes'],
@@ -234,13 +234,19 @@ final class Module extends \Stackless\Core\Module
             'data_callback' => function ($cartItem) {
                 $product = is_array($cartItem) ? ($cartItem['data'] ?? null) : null;
                 $free = $product instanceof \WC_Product && Price::isZero($product->get_price()) && !stackless_is_subscription_product($product);
-                return ['free' => $free];
+                return ['free' => $free, 'text' => $free ? $this->text($product) : ''];
             },
             'schema_callback' => function () {
                 return [
                     'free' => [
                         'description' => __('Whether the item is free and should show the free price text.', 'stackless-lite'),
                         'type' => 'boolean',
+                        'context' => ['view', 'edit'],
+                        'readonly' => true,
+                    ],
+                    'text' => [
+                        'description' => __('The text to show: the product\'s own, or the store\'s.', 'stackless-lite'),
+                        'type' => 'string',
                         'context' => ['view', 'edit'],
                         'readonly' => true,
                     ],
@@ -262,7 +268,8 @@ final class Module extends \Stackless\Core\Module
         wp_enqueue_script(self::HANDLE . '-blocks', STACKLESS_PLUGIN_URL . 'assets/free_price_text/blocks.js', ['wc-blocks-checkout'], STACKLESS_VERSION, true);
         wp_register_style(self::HANDLE, false, [], STACKLESS_VERSION);
         wp_enqueue_style(self::HANDLE);
-        $label = (string) wp_json_encode($this->text());
+        // A CSS string: letters such as "ü" stay as they are, because CSS reads JSON's \u escapes differently.
+        $label = (string) wp_json_encode(str_replace('<', '', $this->text()), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         wp_add_inline_style(self::HANDLE, ':root{--stackless-free-price-text:' . $label . '}'
             . '.stackless-free-price-item .wc-block-components-product-price>*{display:none!important}'
             . '.stackless-free-price-item .wc-block-components-product-price::before{content:var(--stackless-free-price-text);font-weight:600}');

@@ -244,6 +244,10 @@ final class Module extends \Stackless\Core\Module
         }
         $themeClass = function_exists('wc_wp_theme_get_element_class_name') ? (string) wc_wp_theme_get_element_class_name('button') : '';
 
+        // WooCommerce prints a form here, and themes space the form.cart. This link needs no form.
+        wp_register_style(self::HANDLE, false, [], STACKLESS_VERSION);
+        wp_enqueue_style(self::HANDLE);
+        wp_add_inline_style(self::HANDLE, '.stackless-external-product{margin-bottom:24px}');
         do_action('woocommerce_before_add_to_cart_form'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, fired the way WooCommerce does.
         echo '<div class="cart stackless-external-product">';
         do_action('woocommerce_before_add_to_cart_button'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's own hook, fired the way WooCommerce does.
